@@ -89,6 +89,7 @@
     @mixin transition color;
 
     position: relative;
+    display: block;
     z-index: 11;
     cursor: pointer;
     color: var(--color-green-1);
