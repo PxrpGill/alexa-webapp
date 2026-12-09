@@ -1,5 +1,6 @@
 import AppointmentSchedulingSection from "@/features/appointment-scheduling-section";
 import { Alexik3D } from "@/shared/ui/alexik-3d";
+import Picture from "@/shared/ui/picture";
 import CertificatesSection from "@/widgets/certificates-section";
 import ChildWhatIncludesServices from "@/widgets/child-what-includes-services";
 import CostOfServices from "@/widgets/cost-of-services";
@@ -8,6 +9,7 @@ import Hero from "@/widgets/hero";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import OurPeopleSection from "@/widgets/our-people-section";
 import RecommendsForChildren from "@/widgets/recommends-for-children";
+import css from "./index.module.css";
 import {
 	CERTIFICATES_SECTION,
 	CHILD_WHAT_INCLUDES_SERVICES,
@@ -23,7 +25,24 @@ export default function ChildTherapyPage() {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
-			<Hero {...HERO_DATA} className="section" />
+			<Hero
+				posterWrapperClassname={css.posterWrapper}
+				{...{
+					...HERO_DATA,
+					alternativePicture: (
+						<Picture
+							className={css.posterMockup}
+							poster={{
+								webp: {
+									src: "/mock/child-therapy/hero-mockup-therapy.webp",
+									mobile: "/mock/child-therapy/hero-mobile.webp",
+								},
+							}}
+						/>
+					),
+				}}
+				className="section"
+			/>
 			<ChildWhatIncludesServices
 				className="section"
 				{...CHILD_WHAT_INCLUDES_SERVICES}

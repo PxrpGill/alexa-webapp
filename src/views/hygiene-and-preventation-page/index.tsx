@@ -39,7 +39,7 @@ export default function HygieneAndPreventionPage() {
 							webp: {
 								src: "/mock/hygiene-and-preventation/child-hygiene.webp",
 								mobile:
-									"/mock/hygiene-and-preventation/child-hygiene-mobile.webp",
+									"/mock/hygiene-and-preventation/hero-mobile.webp",
 							},
 						}}
 					/>

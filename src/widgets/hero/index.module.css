@@ -1,6 +1,3 @@
-.root {
-}
-
 .wrapper {
      @mixin responsive --first-col, 0, 590;
     @mixin responsive gap, 20;
@@ -11,7 +8,7 @@
 
     @media (max-width: $mobile) {
         display: flex;
-        flex-direction: column;
+        flex-direction: column-reverse;
     }
 }
 
@@ -24,6 +21,12 @@
     @mixin responsive --border-radius, 30, 30;
 
     background-color: var(--color-white-0);
+}
+
+.posterWrapper {
+    @media (max-width: $mobile) {
+        background-color: unset;
+    }
 }
 
 .content {

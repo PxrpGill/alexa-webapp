@@ -1,0 +1,28 @@
+.posterMockup[class],
+.posterMockup[class] img {
+    @mixin responsive width, 0, 797;
+
+    overflow: visible;
+    left: unset;
+    right: -1.8%;
+    /* height: auto; */
+    top: 6%;
+
+    @media (max-width: $mobile) {
+        width: 100%;
+        height: auto;
+        right: unset;
+        left: 0;
+        top: 0;
+
+        img {
+            left: 0;
+        }
+    }
+}
+
+.posterWrapper {
+    @media (max-width: $mobile) {
+        @mixin responsive height, 255;
+    }
+}

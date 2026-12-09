@@ -5,21 +5,28 @@
 }
 
 .alternativePicture[class] {
-    @mixin responsive width, 357, 929;
-    @mixin responsive height, 281, 498;
+    @mixin responsive width, 357, 735;
+    @mixin responsive height, 255, 469;
 
     position: absolute;
     left: unset;
     right: 0;
     bottom: 0;
     top: unset;
-    translate: 3.3% 4.8%;
 
     img {
         height: auto;
     }
 
     @media (max-width: $mobile) {
-        translate: 3% 9%;
+        width: 100%;
+        top: 0;
+        bottom: unset;
+    }
+}
+
+.posterWrapper {
+    @media (max-width: $mobile) {
+        @mixin responsive height, 255;
     }
 }

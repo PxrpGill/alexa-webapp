@@ -1,0 +1,22 @@
+.heroMockup[class],
+.heroMockup[class] img {
+    @mixin responsive width, 0, 735;
+
+    overflow: visible;
+    left: unset;
+    right: 0;
+    top: 1.2%;
+
+    @media (max-width: $mobile) {
+        width: 100%;
+        height: auto;
+        top: 0;
+        left: 0;
+    }
+}
+
+.posterWrapper {
+    @media (max-width: $mobile) {
+        @mixin responsive height, 334;
+    }
+}

@@ -10,6 +10,13 @@
     translate: 3.3% 4.8%;
 
     @media (max-width: $mobile) {
-        translate: 3% 9%;
+        translate: 0;
+        top: 0;
+        left: 0;
+        width: 100%;
+
+        img {
+            height: auto;
+        }
     }
 }

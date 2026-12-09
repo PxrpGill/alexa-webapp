@@ -20,7 +20,7 @@ export const HERO_DATA: HeroProps = {
     poster: {
         webp: {
             src: '/mock/pediatric-dental-consultation/child-consultation-hero.webp',
-            mobile: '/mock/pediatric-dental-consultation/child-consultation-hero-mobile.webp',
+            mobile: '/mock/pediatric-dental-consultation/hero-mobile.webp',
         },
     },
     button: {

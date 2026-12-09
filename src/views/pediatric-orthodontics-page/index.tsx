@@ -40,18 +40,18 @@ export default function PediatricOrthodonticsPage() {
 			<PageFilterContentProvider categories={PAGE_FILTERS}>
 				<Hero
 					className="section"
+					posterWrapperClassname={css.posterWrapper}
 					{...HERO_MOCK}
 					alternativePicture={
 						<Picture
 							withoutSkeleton
+							className={css.alternativePicture}
 							poster={{
 								webp: {
-									src: "/mock/pediatric-orthodontics/child-orthodontics.webp",
-									mobile:
-										"/mock/pediatric-orthodontics/child-orthodontics-mobile.webp",
+									src: "/mock/pediatric-orthodontics/hero-alt-desktop.webp",
+									mobile: "/mock/pediatric-orthodontics/hero-alt-mobile.webp",
 								},
 							}}
-							className={css.alternativePicture}
 						/>
 					}
 				/>

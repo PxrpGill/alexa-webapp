@@ -15,13 +15,13 @@ import type { OurPeopleSectionProps } from '@/widgets/our-people-section/types/o
 import type { RecommendsForChildrenProps } from '@/widgets/recommends-for-children/types/recommends-for-children.types';
 
 export const HERO_DATA: HeroProps = {
-    title: 'Помогаем сохранить здоровые зубы и&nbsp;привить ребёнку правильные привычки',
-    description:
-        'Профессионально очищаем зубы, оцениваем состояние полости рта и&nbsp;рассказываем ребёнку и&nbsp;родителям, как правильно ухаживать за&nbsp;улыбкой дома.',
-    button: {
-        title: 'Записать ребёнка на приём',
-        href: APPOINTMENT_ID.id,
-    },
+	title: "Гигиена полости рта для детей",
+	description:
+		"Профессионально очищаем зубы, оцениваем состояние полости рта и&nbsp;рассказываем ребёнку и&nbsp;родителям, как правильно ухаживать за&nbsp;улыбкой дома.",
+	button: {
+		title: "Записать ребёнка на приём",
+		href: APPOINTMENT_ID.id,
+	},
 };
 
 export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {

@@ -38,7 +38,7 @@ export default function PediatricSurgeryPage() {
 						poster={{
 							webp: {
 								src: "/mock/pediatric-surgery/child-hirurgia.webp",
-								mobile: "/mock/pediatric-surgery/child-hirurgia-mobile.webp",
+								mobile: "/mock/pediatric-surgery/hero-mobile.webp",
 							},
 						}}
 					/>
