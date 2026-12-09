@@ -65,6 +65,7 @@
 .timeLeft {
     @mixin text-md;
     @mixin responsive gap, 10, 10;
+    @mixin responsive padding-block-end, 10, 15;
 
     display: flex;
     align-items: center;

@@ -18,23 +18,24 @@ export const MAKE_APPOINTMENT_BUTTON: SiteButtonProps = {
 
 export const HERO_SLIDES: HeroSliderSectionProps = {
 	slides: [
-		// {
-		// 	title: "алекса",
-		// 	legend:
-		// 		"<b>С&nbsp;2009 года</b> предоставляем весь спектр стоматологических услуг для взрослых и&nbsp;детей",
-		// 	subtitle: "Семейная стоматологическая клиника в&nbsp;Ростове-на-Дону",
-		// 	card: {
-		// 		title: "День улыбки 28&nbsp;ноября",
-		// 		content:
-		// 			"<p>Брекеты или элайнеры: диагностика 0&nbsp;₽ и&nbsp;подарки при записи</p>",
-		// 		button: MAKE_APPOINTMENT_BUTTON,
-		// 	},
-		// 	poster: {
-		// 		webp: {
-		// 			src: "/mock/home/hero-slider/smile-day.webp",
-		// 		},
-		// 	},
-		// },
+		{
+			title: "алекса",
+			legend:
+				"<b>С&nbsp;2009 года</b> предоставляем весь спектр стоматологических услуг для взрослых и&nbsp;детей",
+			subtitle: "Семейная стоматологическая клиника в&nbsp;Ростове-на-Дону",
+			card: {
+				title: "Вернем сияние вашей улыбке",
+				content:
+					"<p>-10% до&nbsp;конца декабря на&nbsp;профгигиену любой сложности</p><p>*действует только в&nbsp;филиале на&nbsp;ул. Волкова, 22</p>",
+				button: MAKE_APPOINTMENT_BUTTON,
+			},
+			poster: {
+				webp: {
+					src: "/mock/home/hero-slider/smile-banner.webp",
+					mobile: "/mock/home/hero-slider/smile-banner-mobile.webp",
+				},
+			},
+		},
 		{
 			title: "алекса",
 			legend:
