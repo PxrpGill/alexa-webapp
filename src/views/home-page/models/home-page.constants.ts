@@ -26,12 +26,13 @@ export const HERO_SLIDES: HeroSliderSectionProps = {
 			card: {
 				title: "Вернем сияние вашей улыбке",
 				content:
-					"<p>-10% до&nbsp;конца декабря на&nbsp;профгигиену любой сложности</p><br /><ul><li>Простая гигиена&nbsp;&mdash; 3&nbsp;960&nbsp;₽</li><li>Сложная гигиена&nbsp;&mdash; 5&nbsp;670&nbsp;₽</li></ul><br /><p>*действует только в&nbsp;филиале на&nbsp;ул. Волкова, 22</p>",
+					"<p>-10% до&nbsp;конца декабря на&nbsp;профгигиену любой сложности</p><p>*действует только в&nbsp;филиале на&nbsp;ул. Волкова, 22</p>",
 				button: MAKE_APPOINTMENT_BUTTON,
 			},
 			poster: {
 				webp: {
-					src: "/mock/home/hero-slider/smile-day.webp",
+					src: "/mock/home/hero-slider/smile-banner.webp",
+					mobile: "/mock/home/hero-slider/smile-banner-mobile.webp",
 				},
 			},
 		},
