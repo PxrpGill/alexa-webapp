@@ -448,9 +448,9 @@ export const THIRD_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
 
 export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
 	descriptionCard: {
-		title: "Как меняется улыбка ребёнка после&nbsp;лечения",
+		title: "Как меняется состояние дёсен после&nbsp;лечения пародонтита",
 		description:
-			"Потяните ползунок, чтобы сравнить снимки одного пациента до&nbsp;и&nbsp;после.",
+			"Потяните ползунок, чтобы сравнить снимки одного пациента до&nbsp;и&nbsp;после терапии.",
 	},
 	beforeAfterCard: {
 		pairs: [
