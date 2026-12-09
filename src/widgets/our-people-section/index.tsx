@@ -12,12 +12,13 @@ import { Swiper, SwiperSlide } from "swiper/react";
 
 import type { EmployeeCardProps } from "@/entities/employee/types/employee-card.types";
 import AboutEmployeeModal from "@/entities/employee/ui/about-employee-modal";
+import AccreditationModal from "@/entities/employee/ui/accreditation-modal";
 import EmployeeCard from "@/entities/employee/ui/employee-card";
 import ButtonIconsSVG from "@/public/icons/button-teeth.svg";
 import { useOneHeightOfCards } from "@/shared/hooks/use-one-height-of-cards";
 import { AnimationWrapper } from "@/shared/ui/animation-wrapper";
 import Button from "@/shared/ui/button";
-
+import { useOurPeopleControls } from "./hooks/our-people-controls";
 import css from "./index.module.css";
 import type { OurPeopleSectionProps } from "./types/our-people-section.types";
 import SectionHeader from "./ui/section-header";
@@ -30,38 +31,15 @@ export default function OurPeopleSection({
 	isSlider,
 }: OurPeopleSectionProps) {
 	const { contentsRef, maxContentHeight } = useOneHeightOfCards();
-	const [isAboutEmployeeModalOpen, toggleAboutEmployeeModalOpen] =
-		useState<boolean>(false);
-	const [selectedEmployee, selectEmployee] = useState<
-		EmployeeCardProps | undefined
-	>(undefined);
-	const openModalTimeoutRef = useRef<number>(0);
-	const clearEmployeeStateTimeoutRef = useRef<number>(0);
-
-	const toggleAboutEmployeeModalClose = useCallback(() => {
-		if (clearEmployeeStateTimeoutRef.current)
-			clearTimeout(clearEmployeeStateTimeoutRef.current);
-
-		toggleAboutEmployeeModalOpen(false);
-
-		clearEmployeeStateTimeoutRef.current = Number(
-			setTimeout(() => selectEmployee(undefined), 375),
-		);
-	}, []);
-
-	const handleAboutEmployeeClick = useCallback(
-		(employee: EmployeeCardProps) => {
-			if (openModalTimeoutRef.current)
-				clearTimeout(openModalTimeoutRef.current);
-
-			selectEmployee(employee);
-
-			openModalTimeoutRef.current = Number(
-				setTimeout(() => toggleAboutEmployeeModalOpen(true), 67),
-			);
-		},
-		[],
-	);
+	const {
+		handleAboutEmployeeClick,
+		handleAccreditationEmployeeClick,
+		toggleAboutEmployeeModalClose,
+		toggleAccreditationModalClose,
+		selectedEmployee,
+		isAboutEmployeeModalOpen,
+		isAccreditationModalOpen,
+	} = useOurPeopleControls();
 
 	if (!employees?.length) return null;
 
@@ -92,6 +70,9 @@ export default function OurPeopleSection({
 									contentsRef.current[employeeIndex] = el;
 								}}
 								onAboutButtonClick={() => handleAboutEmployeeClick(employee)}
+								onAccreditationButtonClick={() =>
+									handleAccreditationEmployeeClick(employee)
+								}
 								contentsStyle={{
 									minHeight: maxContentHeight
 										? `${maxContentHeight}px`
@@ -117,6 +98,9 @@ export default function OurPeopleSection({
 									contentsRef.current[index] = el;
 								}}
 								onAboutButtonClick={() => handleAboutEmployeeClick(employee)}
+								onAccreditationButtonClick={() =>
+									handleAccreditationEmployeeClick(employee)
+								}
 								contentsStyle={{
 									minHeight: maxContentHeight
 										? `${maxContentHeight}px`
@@ -143,6 +127,13 @@ export default function OurPeopleSection({
 					fullname={selectedEmployee.fullname}
 					position={selectedEmployee.position}
 					{...selectedEmployee.aboutEmployee}
+				/>
+			)}
+			{selectedEmployee?.accreditation && (
+				<AccreditationModal
+					isOpen={isAccreditationModalOpen}
+					toggleClose={toggleAccreditationModalClose}
+					accreditation={selectedEmployee.accreditation}
 				/>
 			)}
 		</AnimationWrapper>

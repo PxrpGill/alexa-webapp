@@ -1,0 +1,67 @@
+.content {
+    @mixin responsive width, 0, 555;
+    @mixin responsive height, 0, 676;
+
+    @media (max-width: $mobile) {
+        width: 100%;
+        height: 100%;
+    }
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+.button {
+    @mixin transition opacity;
+    @mixin responsive width, 40, 40;
+    @mixin responsive height, 40, 40;
+
+    position: absolute;
+    top: 50%;
+    z-index: 10;
+
+    &.prevButton {
+        left: 0;
+        translate: 50% -50%;
+        rotate: 90deg;
+    }
+
+    &.nextButton {
+        right: 0;
+        translate: -50% -50%;
+        rotate: -90deg;
+    }
+
+    @media (hover:hover) {
+        &:hover {
+            opacity: 0.6;
+        }
+    }
+}
+
+.arrow {
+    width: 100%;
+    height: 100%;
+
+    path {
+        fill: var(--color-green-1);
+    }
+}
+
+.poster {
+    @mixin transitionOptions;
+
+    opacity: 0;
+    visibility: hidden;
+    transition-property: opacity visibility;
+
+    &.active {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+.poster[class] img {
+    object-fit: contain;
+}
