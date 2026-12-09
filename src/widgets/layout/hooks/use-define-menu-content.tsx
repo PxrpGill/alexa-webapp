@@ -17,7 +17,7 @@ import { INFORMATION_TAB, SERVICES_TAB } from '../models/menu-constants';
 import type { MainTabsProps } from '../ui/menu/main-tabs';
 import TabsContentColumns from '../ui/menu/tabs-content-columns';
 
-const NEWS_MAX_COUNT = 10;
+const NEWS_MAX_COUNT = 5;
 
 export const useDefineMenuContent = (
     isMenuOpen: boolean,
