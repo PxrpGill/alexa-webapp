@@ -9,8 +9,10 @@ import TitleDescriptionSlider from "@/widgets/title-description-slider";
 // import WhatServiceIncludes from "@/widgets/what-service-includes";
 // import WhyChooseUs from "@/widgets/why-choose-us";
 
+import BeforeAfterSection from "@/widgets/before-after-section";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import {
+	BEFORE_AFTER_SECTION,
 	COST_OF_SERVICES,
 	DIAGNOSTICS_SECTION_MOCK,
 	EMPLOYEES_SECTION,
@@ -38,6 +40,7 @@ export default function PeriodontologyPage() {
 				className="section"
 				{...DIAGNOSTICS_SECTION_MOCK}
 			/>
+			<BeforeAfterSection className="section" {...BEFORE_AFTER_SECTION} />
 			{/* <WhyChooseUs className="section" {...WHY_CHOOSE_US} /> */}
 			<TitleDescriptionSlider
 				{...FIRST_TITLE_DESCRIPTION_SLIDER}
