@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useIntersectionObserver } from "@/shared/hooks/use-intersection-observer";
 import AdditionalTabs from "@/shared/ui/additional-tabs";
 import { AnimationWrapper } from "@/shared/ui/animation-wrapper";
 import TabsBlock from "@/shared/ui/tabs-block";
@@ -14,6 +15,7 @@ export default function TabsFilterContentSection({
 	additionalTabs,
 	tabsContent,
 }: TabsFilterContentSectionProps) {
+	const { ref, isIntersecting } = useIntersectionObserver({ threshold: 0.3 });
 	const [activeTabKey, setActiveTabKey] = useState<string>(
 		tabsBlock?.tabs?.length ? (tabsBlock.tabs[0].slug ?? "") : "",
 	);
@@ -28,7 +30,7 @@ export default function TabsFilterContentSection({
 
 	return (
 		<AnimationWrapper className={`${className}`}>
-			<div className={`${css.wrapper} ${wrapperClassname}`}>
+			<div className={`${css.wrapper} ${wrapperClassname}`} ref={ref}>
 				{tabsBlock && (
 					<div className="container">
 						<TabsBlock
@@ -43,7 +45,7 @@ export default function TabsFilterContentSection({
 				{additionalTabs && (
 					<AdditionalTabs
 						{...additionalTabs}
-						isChangePanelVisible
+						isChangePanelVisible={isIntersecting}
 						activeKey={activeTabKey}
 						setActiveKey={handleChangeTabKey}
 					/>
