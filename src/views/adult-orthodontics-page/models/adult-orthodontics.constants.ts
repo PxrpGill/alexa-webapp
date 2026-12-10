@@ -5,6 +5,7 @@ import {
 	GLOBAL_EMPLOYEES,
 } from "@/shared/config/global-constants.constants";
 import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
+import type { BeforeAfterSectionProps } from "@/widgets/before-after-section/types/before-after-section.types";
 import type { CertificatesSectionProps } from "@/widgets/certificates-section/types/certificates-section.types";
 import type { DiagnosticProcessSectionProps } from "@/widgets/diagnostic-process-section/types/diagnostic-process-section.types";
 import type { HealthForFamilyProps } from "@/widgets/health-for-family/types/health-for-family.types";
@@ -13,7 +14,6 @@ import type { QuadroSectionProps } from "@/widgets/quadro-section/types/quadro-s
 import type { TableImageSectionProps } from "@/widgets/table-image-section/types/table-image-section.types";
 import type { TitleStickySectionProps } from "@/widgets/tilte-sticky-section/types/title-sticky-section.types";
 import type { TitleDescriptionSliderProps } from "@/widgets/title-description-slider/types/title-description-slider.types";
-
 import type { InfoTabsProps } from "../types/info-tabs.types";
 
 export const FIRST_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
@@ -885,4 +885,46 @@ export const CERTIFICATES_SECTION: CertificatesSectionProps = {
 			},
 		},
 	],
+};
+
+export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
+	beforeAfterCard: {
+		pairs: [
+			{
+				beforePoster: {
+					webp: {
+						src: "/mock/before-after/child-ortho-1-before.webp",
+					},
+				},
+				afterPoster: {
+					webp: {
+						src: "/mock/before-after/child-ortho-1-after.webp",
+					},
+				},
+				beforeAlt: "Улыбка пациента до лечения",
+				afterAlt: "Улыбка пациента после лечения",
+			},
+			{
+				beforePoster: {
+					webp: {
+						src: "/mock/before-after/ortho-2-before.webp",
+					},
+				},
+				afterPoster: {
+					webp: {
+						src: "/mock/before-after/ortho-2-after.webp",
+					},
+				},
+				beforeAlt: "Улыбка пациента до лечения",
+				afterAlt: "Улыбка пациента после лечения",
+			},
+		],
+		beforeLabel: "До",
+		afterLabel: "После",
+	},
+	descriptionCard: {
+		title: "Как меняется улыбка пациента после&nbsp;лечения",
+		description:
+			"Потяните ползунок, чтобы сравнить снимки одного пациента до&nbsp;и&nbsp;после.",
+	},
 };
