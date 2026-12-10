@@ -3,14 +3,14 @@
 import { useCallback, useState } from "react";
 import { useIntersectionObserver } from "@/shared/hooks/use-intersection-observer";
 import { AnimationWrapper } from "@/shared/ui/animation-wrapper";
+import TabsBlock from "@/shared/ui/tabs-block";
 import CostOfServices from "@/widgets/cost-of-services";
 import DiagnosticProcessSection from "@/widgets/diagnostic-process-section";
-import TabsBlock from "@/widgets/health-for-family/ui/tabs-block";
 import StepsForPerfectSmile from "@/widgets/steps-for-perfect-smile";
 import TitleStickySection from "@/widgets/tilte-sticky-section";
 import WhatServiceIncludes from "@/widgets/what-service-includes";
+import AdditionalTabs from "../../../../shared/ui/additional-tabs";
 import type { InfoTabsProps } from "../../types/info-tabs.types";
-import AdditionalTabs from "../additional-tabs";
 import ElinersTable from "../eliners-table";
 import css from "./index.module.css";
 

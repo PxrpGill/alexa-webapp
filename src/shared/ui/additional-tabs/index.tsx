@@ -1,8 +1,8 @@
 /** biome-ignore-all lint/security/noDangerouslySetInnerHtml: <explanation> */
 /** biome-ignore-all lint/suspicious/noArrayIndexKey: <explanation> */
 
+import type { AdditionalTabsProps } from "@/shared/types/additional-tabs.types";
 import Button from "@/shared/ui/button";
-import type { AdditionalTabsProps } from "../../types/additional-tabs.types";
 import css from "./index.module.css";
 
 export default function AdditionalTabs({

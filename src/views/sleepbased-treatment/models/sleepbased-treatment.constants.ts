@@ -1,3 +1,4 @@
+import { createElement } from "react";
 import type { AppointmentSchedulingProps } from "@/features/appointment-scheduling-section/types/appointment-scheduling.types";
 import {
 	APPOINTMENT_ID,
@@ -5,6 +6,9 @@ import {
 	GLOBAL_EMPLOYEES,
 } from "@/shared/config/global-constants.constants";
 import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
+import type { AdditionalTabsProps } from "@/shared/types/additional-tabs.types";
+import type { TabsBlockProps, TabType } from "@/shared/types/tabs-block.types";
+import Picture from "@/shared/ui/picture";
 import type { BeforeAfterSectionProps } from "@/widgets/before-after-section/types/before-after-section.types";
 import type { CertificatesSectionProps } from "@/widgets/certificates-section/types/certificates-section.types";
 import type { ChildWhatIncludesServicesProps } from "@/widgets/child-what-includes-services/types/child-what-includes-services.types";
@@ -13,8 +17,10 @@ import type { CtaHelpSectionProps } from "@/widgets/cta-help-section/types/cta-h
 import type { FirstVisitSectionProps } from "@/widgets/first-visit-section/types/first-visit-section.types";
 import type { HeroProps } from "@/widgets/hero/types/hero.types";
 import type { HowItWorksSliderProps } from "@/widgets/how-it-works-slider/types/how-it-works-slider.types";
+import type { OrthoHowItWorksProps } from "@/widgets/ortho-how-it-works/models/ortho-how-it-works.types";
 import type { OurPeopleSectionProps } from "@/widgets/our-people-section/types/our-people-section.types";
 import type { RecommendsForChildrenProps } from "@/widgets/recommends-for-children/types/recommends-for-children.types";
+import type { StepsSectionProps } from "@/widgets/steps-section/types/steps-section.types";
 
 export const HERO_DATA: HeroProps = {
 	title: "Лечим зубы во&nbsp;сне&nbsp;&mdash; без слёз, страха и&nbsp;уговоров",
@@ -434,4 +440,98 @@ export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
 		description:
 			"Потяните ползунок, чтобы сравнить снимки одного пациента до&nbsp;и&nbsp;после. Это работы наших врачей&nbsp;&mdash; публикуем их&nbsp;с&nbsp;согласия родителей.",
 	},
+};
+
+const TABS: TabType[] = [
+	{ title: "Седация", slug: "sedation" },
+	{ title: "Наркоз", slug: "narkoz" },
+];
+
+export const STATIC_TABS: TabsBlockProps = {
+	title: "Что подойдёт ребенку?",
+	tabs: TABS,
+};
+
+export const STICKY_TABS: AdditionalTabsProps = {
+	additionalTabsTitle: "Способ лечения:",
+	tabs: TABS,
+};
+
+export const SEVORAN_ORTHO_HOW_IT_WORKS: OrthoHowItWorksProps = {
+	leftLabel: "Как работает седация?",
+	rightLabel: "Преимущества седации:",
+	description:
+		"Расслабление и&nbsp;эйфория: Закись азота, или &laquo;веселящий газ&raquo;, поступает через специальную маску и&nbsp;вызывает чувство расслабленности и&nbsp;лёгкой эйфории. Ребёнок не&nbsp;испытывает страха и&nbsp;беспокойства, оставаясь в&nbsp;сознании. Быстрое усвоение и&nbsp;выведение: Закись азота легко усваивается организмом и&nbsp;быстро выводится после процедуры без каких‑либо негативных последствий.",
+	chips: [
+		"Быстрое восстановление",
+		"Ребенок быстро приходит в&nbsp;сознание и&nbsp;возвращается к&nbsp;своей обычной жизни",
+		"Ребенок не&nbsp;акцентирует свое внимание на&nbsp;манипуляциях врача",
+	],
+};
+
+export const NARKOZ_ORTHO_HOW_IT_WORKS: OrthoHowItWorksProps = {
+	leftLabel: "Как это работает",
+	rightLabel: "Как это работает",
+	description:
+		"Наркоз погружает ребёнка в&nbsp;состояние глубокого медикаментозного сна. Во&nbsp;время лечения ребёнок находится без сознания, не&nbsp;испытывает боли, страха и&nbsp;беспокойства. На&nbsp;протяжении всей процедуры его состояние контролирует врач-анестезиолог. После завершения лечения подача анестетиков прекращается, и&nbsp;ребёнок постепенно просыпается. Восстановление проходит под наблюдением медицинских специалистов до&nbsp;стабилизации его состояния.",
+	chips: [
+		"После завершения лечения ребёнок постепенно просыпается и&nbsp;возвращается к&nbsp;привычному образу жизни",
+		"Ребёнок не&nbsp;ощущает манипуляций врача и&nbsp;не&nbsp;помнит процесс лечения.",
+	],
+};
+
+export const SEVORAN_STEPS_SECTION: StepsSectionProps = {
+	title: "Седация проходит в&nbsp;3&nbsp;этапа",
+	isTripleFactoids: true,
+	steps: [
+		{
+			title:
+				"Пациенты могут наслаждаться просмотром мультиков/фильмов, общением с&nbsp;доктором, комфортно располагаясь в&nbsp;специальном кресле и&nbsp;примеряя кислородную маску.",
+		},
+		{
+			title:
+				"Через специальную маску поступает смесь кислорода с&nbsp;добавлением закиси азота. Для каждого пациента индивидуально подбирается оптимальная концентрация. Уже спустя некоторое время возникает успокаивающее воздействие.",
+		},
+		{
+			title:
+				"Пациент остается в&nbsp;сознании, продолжает общаться с&nbsp;доктором и&nbsp;следовать необходимым инструкциям. После того как он&nbsp;успокаивается и&nbsp;перестает испытывать страх, требуется введение местного обезболивания и&nbsp;начало лечения.",
+		},
+	],
+};
+
+export const NARKOZ_STEPS_SECTION: StepsSectionProps = {
+	title: "Введение в&nbsp;наркоз протекает в&nbsp;5&nbsp;этапов",
+	steps: [
+		{
+			title:
+				"В&nbsp;спокойной атмосфере врач и&nbsp;сестра&nbsp;&mdash; анестезист говорят о&nbsp;всех важных моментах и&nbsp;подготавливают вашего ребенка к&nbsp;процедуре.",
+		},
+		{
+			title:
+				"Ребенок спокойно вдыхает наркозный газ &laquo;Севоран&raquo;, который постепенно притупляет сознание и&nbsp;обеспечивает комфортное состояние.",
+		},
+		{
+			title:
+				"Ребенок находится в&nbsp;спокойном и&nbsp;безопасном состоянии глубокого наркоза, пока врач проводит лечение.",
+		},
+		{
+			title:
+				"После завершения лечения подача газа прекращается, и&nbsp;ребенок быстро приходит в&nbsp;сознание.",
+		},
+		{
+			title:
+				"Пробуждение происходит постепенно, и&nbsp;ребенок возвращается к&nbsp;своему обычному состоянию.",
+		},
+		{
+			button: {
+				title: "Записаться на приём",
+				href: APPOINTMENT_ID.id,
+			},
+			mockup: {
+				webp: {
+					src: "/mock/pediatric-surgery/hero-mobile.webp",
+				},
+			},
+		},
+	],
 };

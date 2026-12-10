@@ -1,25 +1,10 @@
 import type { SiteLinkProps } from "@/shared/types/button.types";
 import type { PropsWithClassName } from "@/shared/types/props-with-classname";
+import type { TabsBlockProps } from "@/shared/types/tabs-block.types";
 import type { TitleDescriptionSliderProps } from "@/widgets/title-description-slider/types/title-description-slider.types";
-
 import type { AdvantagesSectionProps } from "./advantages-section.types";
 import type { PriceCardsProps } from "./price-cards.types";
 import type { StepperSectionProps } from "./stepper-section.types";
-
-export type TabType = {
-	title?: string;
-	slug?: string;
-	icon?: string;
-};
-
-export type TabsBlockProps = {
-	title?: string;
-	additionalTabsTitle?: string;
-	description?: string;
-	tabs?: TabType[];
-	activeKey?: string;
-	setActiveKey?: (arg?: string) => void;
-} & PropsWithClassName;
 
 export type FactoidCardsProps = {
 	title?: string;
