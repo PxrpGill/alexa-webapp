@@ -1215,6 +1215,35 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 			},
 		},
 	},
+	zakaryan: {
+		poster: {
+			webp: {
+				src: "/mock/employees/zakaryan.webp",
+			},
+		},
+		position: "Стоматолог-гигиенист",
+		fullname: "Закарян Анна Игоревна",
+		aboutEmployee: {
+			tabs: [
+				{
+					tabKey: "education",
+					tabTitle: "Образование",
+				},
+			],
+			content: {
+				education: {
+					title: "Образование",
+					content: [
+						{
+							title: "Ростовский базовый медицинский колледж",
+							year: 2004,
+							description: "Базовое образование",
+						},
+					],
+				},
+			},
+		},
+	},
 	palamarchuk: {
 		poster: {
 			webp: {
