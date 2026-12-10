@@ -1,4 +1,5 @@
 import AppointmentSchedulingSection from "@/features/appointment-scheduling-section";
+import BeforeAfterSection from "@/widgets/before-after-section";
 import CertificatesSection from "@/widgets/certificates-section";
 import DiagnosticProcessSection from "@/widgets/diagnostic-process-section";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
@@ -7,6 +8,7 @@ import QuadroSection from "@/widgets/quadro-section";
 import TitleStickySection from "@/widgets/tilte-sticky-section";
 import TitleDescriptionSlider from "@/widgets/title-description-slider";
 import {
+	BEFORE_AFTER_SECTION,
 	CERTIFICATES_SECTION,
 	DIAGNOSTICS_SECTION_MOCK,
 	FIRST_TITLE_DESCRIPTION_SLIDER,
@@ -51,6 +53,7 @@ export default function AdultOrthodonticsPage() {
 				className="section"
 				textBlockPosition="right"
 			/>
+			<BeforeAfterSection className="section" {...BEFORE_AFTER_SECTION} />
 			<OurPeopleSection className="section" isSlider {...OUR_PEOPLE} />
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 		</main>
