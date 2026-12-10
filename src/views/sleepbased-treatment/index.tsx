@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import AppointmentSchedulingSection from "@/features/appointment-scheduling-section";
 import { Alexik3D } from "@/shared/ui/alexik-3d";
 import Picture from "@/shared/ui/picture";
@@ -6,11 +7,12 @@ import CertificatesSection from "@/widgets/certificates-section";
 import ChildWhatIncludesServices from "@/widgets/child-what-includes-services";
 import CostOfServices from "@/widgets/cost-of-services";
 // import CtaHelpSection from "@/widgets/cta-help-section";
-import FirstVisitSection from "@/widgets/first-visit-section";
 import Hero from "@/widgets/hero";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
+import OrthoHowItWorks from "@/widgets/ortho-how-it-works";
 import OurPeopleSection from "@/widgets/our-people-section";
 import RecommendsForChildren from "@/widgets/recommends-for-children";
+import StepsSection from "@/widgets/steps-section";
 import TabsFilterContentSection from "@/widgets/tabs-filter-content-section";
 import css from "./index.module.css";
 import {
@@ -20,10 +22,13 @@ import {
 	COST_OF_SERVICES,
 	// CTA_HELP_SECTION,
 	EMPLOYEES_SECTION,
-	FIRST_VISIT_SECTION_DATA,
 	FORM_DATA,
 	HERO_DATA,
+	NARKOZ_ORTHO_HOW_IT_WORKS,
+	NARKOZ_STEPS_SECTION,
 	RECOMMENDS_FOR_CHILDREN_DATA,
+	SEVORAN_ORTHO_HOW_IT_WORKS,
+	SEVORAN_STEPS_SECTION,
 	STATIC_TABS,
 	STICKY_TABS,
 } from "./models/sleepbased-treatment.constants";
@@ -57,15 +62,34 @@ export default function SleepbasedTreatmentPage() {
 			<TabsFilterContentSection
 				className="section"
 				tabsBlock={STATIC_TABS}
-				tabsContent={{ sevoran: <>fewfwe</>, narkoz: <>fewfwefgergerg</> }}
+				tabsContent={{
+					sedation: (
+						<Fragment key="sedation">
+							<OrthoHowItWorks
+								{...SEVORAN_ORTHO_HOW_IT_WORKS}
+								className="section"
+							/>
+							<StepsSection {...SEVORAN_STEPS_SECTION} className="section" />
+						</Fragment>
+					),
+					narkoz: (
+						<Fragment key="narkoz">
+							<OrthoHowItWorks
+								{...NARKOZ_ORTHO_HOW_IT_WORKS}
+								className="section"
+							/>
+							<RecommendsForChildren
+								className="section"
+								{...RECOMMENDS_FOR_CHILDREN_DATA}
+							/>
+							<StepsSection {...NARKOZ_STEPS_SECTION} className="section" />
+						</Fragment>
+					),
+				}}
 				additionalTabs={STICKY_TABS}
 			/>
-			<RecommendsForChildren
-				className="section"
-				{...RECOMMENDS_FOR_CHILDREN_DATA}
-			/>
+
 			{/* <HowItWorksSlider className="section" {...HOW_IT_WORKS_SLIDER} /> */}
-			<FirstVisitSection className="section" {...FIRST_VISIT_SECTION_DATA} />
 			<BeforeAfterSection className="section" {...BEFORE_AFTER_SECTION} />
 			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
 			<CostOfServices className="section" {...COST_OF_SERVICES} />

@@ -16,11 +16,10 @@
 }
 
 .label {
-    @mixin text-base;
+    @mixin text-xl;
     @mixin responsive padding-block-end, 20, 20;
 
     font-weight: 600;
-    text-transform: uppercase;
 }
 
 .description {
@@ -40,7 +39,7 @@
     @mixin text-base;
 
     font-weight: 600;
-    background-color: var(--color-green-1);
+    background-color: var(--color-blue-2);
     color: var(--color-white-0);
 
     @media (max-width: $mobile) {

@@ -27,20 +27,23 @@ export default function TabsFilterContentSection({
 	if (!tabsContent) return;
 
 	return (
-		<AnimationWrapper className={`${className} container`}>
+		<AnimationWrapper className={`${className}`}>
 			<div className={`${css.wrapper} ${wrapperClassname}`}>
 				{tabsBlock && (
-					<TabsBlock
-						{...tabsBlock}
-						className="section"
-						activeKey={activeTabKey}
-						setActiveKey={handleChangeTabKey}
-					/>
+					<div className="container">
+						<TabsBlock
+							{...tabsBlock}
+							className={`section ${css.tabs}`}
+							activeKey={activeTabKey}
+							setActiveKey={handleChangeTabKey}
+						/>
+					</div>
 				)}
 				{tabsContent[activeTabKey]}
 				{additionalTabs && (
 					<AdditionalTabs
 						{...additionalTabs}
+						isChangePanelVisible
 						activeKey={activeTabKey}
 						setActiveKey={handleChangeTabKey}
 					/>
