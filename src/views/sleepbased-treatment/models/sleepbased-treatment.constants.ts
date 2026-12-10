@@ -5,6 +5,8 @@ import {
 	GLOBAL_EMPLOYEES,
 } from "@/shared/config/global-constants.constants";
 import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
+import type { AdditionalTabsProps } from "@/shared/types/additional-tabs.types";
+import type { TabsBlockProps, TabType } from "@/shared/types/tabs-block.types";
 import type { BeforeAfterSectionProps } from "@/widgets/before-after-section/types/before-after-section.types";
 import type { CertificatesSectionProps } from "@/widgets/certificates-section/types/certificates-section.types";
 import type { ChildWhatIncludesServicesProps } from "@/widgets/child-what-includes-services/types/child-what-includes-services.types";
@@ -434,4 +436,19 @@ export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
 		description:
 			"Потяните ползунок, чтобы сравнить снимки одного пациента до&nbsp;и&nbsp;после. Это работы наших врачей&nbsp;&mdash; публикуем их&nbsp;с&nbsp;согласия родителей.",
 	},
+};
+
+const TABS: TabType[] = [
+	{ title: "Севоран", slug: "sevoran" },
+	{ title: "Наркоз", slug: "narkoz" },
+];
+
+export const STATIC_TABS: TabsBlockProps = {
+	title: "Что подойдёт ребенку?",
+	tabs: TABS,
+};
+
+export const STICKY_TABS: AdditionalTabsProps = {
+	title: "Способ лечения:",
+	tabs: TABS,
 };

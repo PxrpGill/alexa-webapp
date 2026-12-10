@@ -11,6 +11,7 @@ import Hero from "@/widgets/hero";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import OurPeopleSection from "@/widgets/our-people-section";
 import RecommendsForChildren from "@/widgets/recommends-for-children";
+import TabsFilterContentSection from "@/widgets/tabs-filter-content-section";
 import css from "./index.module.css";
 import {
 	BEFORE_AFTER_SECTION,
@@ -23,6 +24,8 @@ import {
 	FORM_DATA,
 	HERO_DATA,
 	RECOMMENDS_FOR_CHILDREN_DATA,
+	STATIC_TABS,
+	STICKY_TABS,
 } from "./models/sleepbased-treatment.constants";
 
 export default function SleepbasedTreatmentPage() {
@@ -50,6 +53,12 @@ export default function SleepbasedTreatmentPage() {
 			<ChildWhatIncludesServices
 				className="section"
 				{...CHILD_WHAT_INCLUDES_SERVICES}
+			/>
+			<TabsFilterContentSection
+				className="section"
+				tabsBlock={STATIC_TABS}
+				tabsContent={{ sevoran: <>fewfwe</>, narkoz: <>fewfwefgergerg</> }}
+				additionalTabs={STICKY_TABS}
 			/>
 			<RecommendsForChildren
 				className="section"
