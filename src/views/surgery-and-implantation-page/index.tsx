@@ -37,6 +37,7 @@ export default function SurgeryAndImplantationPage() {
 				{...WHAT_SERVICE_INCLUDES}
 			/> */}
 			<TitleStickySection {...TITLE_STICKY_SECTION_MOCK} className="section" />
+			<ImplantTable className="section" {...IMPLANT_TABLE} />
 			{/* <DiagnosticProcessSection
 				className="section"
 				{...DIAGNOSTICS_SECTION_MOCK}
@@ -58,7 +59,6 @@ export default function SurgeryAndImplantationPage() {
 			/>
 			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
-			<ImplantTable className="section" {...IMPLANT_TABLE} />
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 		</main>
 	);
