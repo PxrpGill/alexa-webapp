@@ -76,7 +76,7 @@ export const FIRST_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
 
 export const SECOND_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
     textBlock: {
-        title: 'Куратор на&nbsp;каждом этапе:',
+        title: 'Куратор на&nbsp;каждом этапе',
         description:
             'После консультации вас сопровождает персональный куратор. Он&nbsp;подскажет, что делать дальше, напомнит о&nbsp;визите, поможет с&nbsp;организацией и&nbsp;ответит на&nbsp;вопросы между приёмами.',
     },
@@ -91,7 +91,7 @@ export const SECOND_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
 
 export const THIRD_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
     textBlock: {
-        title: 'Команда профессионалов:',
+        title: 'Команда профессионалов',
         description:
             '13&nbsp;докторов с&nbsp;многолетним опытом нашей клиники в&nbsp;ответе за&nbsp;здоровье ваших зубов.',
     },
