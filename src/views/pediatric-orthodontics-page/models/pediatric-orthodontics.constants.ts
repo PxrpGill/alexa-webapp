@@ -757,43 +757,43 @@ export const ORTHO_BRACKETS_CARDS: OrthoPriceCardsSectionProps = {
 
 export const ORTHO_ELINERS_CARDS: OrthoPriceCardsSectionProps = {
     cards: [
-        {
-            title: 'EUROKAPPA',
-            poster: {
-                webp: {
-                    src: '/mock/pediatric-orthodontics/eliners.webp',
-                },
-            },
-            indications: [
-                {
-                    label: 'Показания',
-                    description:
-                        'Скученность зубов, промежутки между зубами, нарушения прикуса лёгкой и&nbsp;средней степени',
-                },
-                {
-                    label: 'Стоимость',
-                    description:
-                        'За&nbsp;курс кап: Junior First&nbsp;&mdash; от&nbsp;99&nbsp;000&nbsp;₽, Junior Full&nbsp;&mdash; 259&nbsp;000&nbsp;₽',
-                },
-            ],
-            chips: ['Россия', 'Дети · подростки · взрослые'],
-            price: 99_000,
-            advantages: [
-                'Доступная стоимость при высоком качестве',
-                'Незаметны на&nbsp;зубах',
-                'Не&nbsp;мешают учёбе, спорту и&nbsp;общению',
-            ],
-            peculiarities: [
-                'Отечественная система элайнеров',
-                'Быстрое изготовление&nbsp;&mdash; обычно 7&ndash;14 дней',
-                'Цифровое планирование лечения',
-                'Оптимальное сочетание цены и&nbsp;качества',
-            ],
-            button: {
-                title: 'Записаться на консультацию',
-                isOpenConsultationModal: true,
-            },
-        },
+        // {
+        //     title: 'EUROKAPPA',
+        //     poster: {
+        //         webp: {
+        //             src: '/mock/pediatric-orthodontics/eliners.webp',
+        //         },
+        //     },
+        //     indications: [
+        //         {
+        //             label: 'Показания',
+        //             description:
+        //                 'Скученность зубов, промежутки между зубами, нарушения прикуса лёгкой и&nbsp;средней степени',
+        //         },
+        //         {
+        //             label: 'Стоимость',
+        //             description:
+        //                 'За&nbsp;курс кап: Junior First&nbsp;&mdash; от&nbsp;99&nbsp;000&nbsp;₽, Junior Full&nbsp;&mdash; 259&nbsp;000&nbsp;₽',
+        //         },
+        //     ],
+        //     chips: ['Россия', 'Дети · подростки · взрослые'],
+        //     price: 99_000,
+        //     advantages: [
+        //         'Доступная стоимость при высоком качестве',
+        //         'Незаметны на&nbsp;зубах',
+        //         'Не&nbsp;мешают учёбе, спорту и&nbsp;общению',
+        //     ],
+        //     peculiarities: [
+        //         'Отечественная система элайнеров',
+        //         'Быстрое изготовление&nbsp;&mdash; обычно 7&ndash;14 дней',
+        //         'Цифровое планирование лечения',
+        //         'Оптимальное сочетание цены и&nbsp;качества',
+        //     ],
+        //     button: {
+        //         title: 'Записаться на консультацию',
+        //         isOpenConsultationModal: true,
+        //     },
+        // },
         {
             title: 'Angel Aligner',
             poster: {

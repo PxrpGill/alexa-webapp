@@ -760,14 +760,14 @@ export const INFO_TABS: InfoTabsProps = {
 						wearingComfort: "Более удобные, проверенные материалы",
 						specialCases: "Нет детских элайнеров, только взрослые пациенты",
 					},
-					{
-						name: "Eurokappa",
-						country: "Россия",
-						deliveryTime: "~1 неделя с&nbsp;момента оплаты",
-						stepsTime: "Моделирование лечения дольше",
-						wearingComfort: "Стандартный комфорт",
-						specialCases: "Подходят детям, подросткам, взрослым",
-					},
+					// {
+					// 	name: "Eurokappa",
+					// 	country: "Россия",
+					// 	deliveryTime: "~1 неделя с&nbsp;момента оплаты",
+					// 	stepsTime: "Моделирование лечения дольше",
+					// 	wearingComfort: "Стандартный комфорт",
+					// 	specialCases: "Подходят детям, подросткам, взрослым",
+					// },
 					{
 						name: "Angel Aligner",
 						country: "Китай",
