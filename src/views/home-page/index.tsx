@@ -1,6 +1,6 @@
 import CtaSection from '@/widgets/cta-section';
 import DescriptionSection from '@/widgets/description-section';
-import FaqSection from '@/widgets/faq-section';
+// import FaqSection from '@/widgets/faq-section';
 import HealthForFamily from '@/widgets/health-for-family';
 import HeroSliderSection from '@/widgets/hero-slider-section';
 import OurWork from '@/widgets/our-work';
@@ -16,7 +16,7 @@ import {
     FIRST_TITLE_DESCRIPTION_SLIDER,
     HEALTH_FOR_FAMILY,
     HERO_SLIDES,
-    MOCK_FAQ_SECTION,
+    // MOCK_FAQ_SECTION,
     OUR_WORK,
     PARENT_NEWS_SECTION_MOCK,
     REVIEWS_WIDGET,
@@ -54,7 +54,7 @@ export default function HomePage({
             />
             <HealthForFamily {...HEALTH_FOR_FAMILY} className="section" />
             <OurWork className="section" {...OUR_WORK} />
-            <FaqSection {...MOCK_FAQ_SECTION} className="section" />
+            {/* <FaqSection {...MOCK_FAQ_SECTION} className="section" /> */}
             <ReviewsWidget {...REVIEWS_WIDGET} className="section" />
             <StillQuestions {...STILL_QUESTIONS} className="section" />
             <ParentNewsSection
