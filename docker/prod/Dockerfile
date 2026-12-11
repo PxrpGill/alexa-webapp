@@ -20,6 +20,9 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # сборки, поэтому домен обязан быть известен здесь, а не только в рантайме.
 ARG NEXT_PUBLIC_SITE_URL=https://aleksa-dent.ru
 ENV NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+# Номер счётчика Яндекс.Метрики вшивается в HTML на сборке (NEXT_PUBLIC_*).
+ARG NEXT_PUBLIC_YA_METRIKA_ID
+ENV NEXT_PUBLIC_YA_METRIKA_ID=$NEXT_PUBLIC_YA_METRIKA_ID
 # Адрес бэкенда тоже нужен на сборке: пререндер ходит в API за данными
 # (без него все страницы запекаются пустыми, а generateStaticParams отдаёт []),
 # а NEXT_PUBLIC_API_URL вшивается в клиентский бандл. .env.local в образ
