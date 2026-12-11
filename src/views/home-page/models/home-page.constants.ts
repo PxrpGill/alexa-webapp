@@ -36,24 +36,24 @@ export const HERO_SLIDES: HeroSliderSectionProps = {
 				},
 			},
 		},
-		{
-			title: "алекса",
-			legend:
-				"<b>С&nbsp;2009 года</b> предоставляем весь спектр стоматологических услуг для взрослых и&nbsp;детей",
-			subtitle: "Семейная стоматологическая клиника в&nbsp;Ростове-на-Дону",
-			card: {
-				title: "Четверг заботы",
-				content:
-					"<p>Тарасова Ярослава Игоревна, детский прием с&nbsp;особой атмосферой для каждого ребёнка. Каждый четверг&nbsp;&minus;10% на&nbsp;любую услугу</p>",
-				button: MAKE_APPOINTMENT_BUTTON,
-			},
-			poster: {
-				webp: {
-					src: "/mock/home/hero-slider/tarasova-hero.webp",
-					mobile: "/mock/home/hero-slider/tarasova-hero-mobile.webp",
-				},
-			},
-		},
+		// {
+		// 	title: "алекса",
+		// 	legend:
+		// 		"<b>С&nbsp;2009 года</b> предоставляем весь спектр стоматологических услуг для взрослых и&nbsp;детей",
+		// 	subtitle: "Семейная стоматологическая клиника в&nbsp;Ростове-на-Дону",
+		// 	card: {
+		// 		title: "Четверг заботы",
+		// 		content:
+		// 			"<p>Тарасова Ярослава Игоревна, детский прием с&nbsp;особой атмосферой для каждого ребёнка. Каждый четверг&nbsp;&minus;10% на&nbsp;любую услугу</p>",
+		// 		button: MAKE_APPOINTMENT_BUTTON,
+		// 	},
+		// 	poster: {
+		// 		webp: {
+		// 			src: "/mock/home/hero-slider/tarasova-hero.webp",
+		// 			mobile: "/mock/home/hero-slider/tarasova-hero-mobile.webp",
+		// 		},
+		// 	},
+		// },
 		{
 			title: "алекса",
 			legend:
@@ -127,23 +127,23 @@ export const HERO_SLIDES: HeroSliderSectionProps = {
 				button: MAKE_APPOINTMENT_BUTTON,
 			},
 		},
-		{
-			title: "алекса",
-			subtitle: "Семейная стоматологическая клиника в&nbsp;Ростове-на-Дону",
-			legend:
-				"<b>С&nbsp;2009 года</b> предоставляем весь спектр стоматологических услуг для взрослых и&nbsp;детей",
-			poster: {
-				webp: {
-					src: "/mock/home/hero-slider/4-banner-desktop.webp",
-				},
-			},
-			card: {
-				title: "Разные системы&nbsp;&mdash; один точный результат",
-				content:
-					"<p>Брекеты или элайнеры&nbsp;&mdash; выбираем путь, который будет эффективнее в&nbsp;вашем случае</p>",
-				button: MAKE_APPOINTMENT_BUTTON,
-			},
-		},
+		// {
+		// 	title: "алекса",
+		// 	subtitle: "Семейная стоматологическая клиника в&nbsp;Ростове-на-Дону",
+		// 	legend:
+		// 		"<b>С&nbsp;2009 года</b> предоставляем весь спектр стоматологических услуг для взрослых и&nbsp;детей",
+		// 	poster: {
+		// 		webp: {
+		// 			src: "/mock/home/hero-slider/4-banner-desktop.webp",
+		// 		},
+		// 	},
+		// 	card: {
+		// 		title: "Разные системы&nbsp;&mdash; один точный результат",
+		// 		content:
+		// 			"<p>Брекеты или элайнеры&nbsp;&mdash; выбираем путь, который будет эффективнее в&nbsp;вашем случае</p>",
+		// 		button: MAKE_APPOINTMENT_BUTTON,
+		// 	},
+		// },
 		// {
 		// 	title: "алекса",
 		// 	subtitle: "Семейная стоматологическая клиника в&nbsp;Ростове-на-Дону",
