@@ -34,6 +34,8 @@
 
     @media (max-width: $mobile) {
         @mixin h4;
+        
+        max-width: unset;
     }
 }
 
@@ -43,6 +45,10 @@
 
     text-align: center;
     line-height: 1.5;
+
+    @media (max-width: $mobile) {
+        max-width: unset;
+    }
 }
 
 .tab.tab[class] {

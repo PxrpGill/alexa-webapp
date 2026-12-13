@@ -10,7 +10,6 @@ export type IndicationsType = {
 export type OrthoPriceCardProps = {
     poster?: PictureFormatType;
     title?: string;
-    chips?: Array<string>;
     price?: number;
     indications?: Array<IndicationsType>;
     advantages?: Array<string>;

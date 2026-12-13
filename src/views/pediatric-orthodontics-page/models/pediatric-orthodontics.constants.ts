@@ -6,6 +6,7 @@ import {
 	GLOBAL_EMPLOYEES,
 } from "@/shared/config/global-constants.constants";
 import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
+import type { AdditionalTabsProps } from "@/shared/types/additional-tabs.types";
 import type { TabsBlockProps } from "@/shared/types/tabs-block.types";
 import type { BeforeAfterSectionProps } from "@/widgets/before-after-section/types/before-after-section.types";
 import type { ChildWhatIncludesServicesProps } from "@/widgets/child-what-includes-services/types/child-what-includes-services.types";
@@ -721,7 +722,7 @@ export const ORTHO_BRACKETS_CARDS: OrthoPriceCardsSectionProps = {
 			},
 			poster: {
 				webp: {
-					src: "/mock/pediatric-orthodontics/metal-brackets.webp",
+					src: "/mock/pediatric-orthodontics/ortho-price-brackets-1.webp",
 				},
 			},
 		},
@@ -760,7 +761,7 @@ export const ORTHO_BRACKETS_CARDS: OrthoPriceCardsSectionProps = {
 			},
 			poster: {
 				webp: {
-					src: "/mock/pediatric-orthodontics/keramik-brackets-new.webp",
+					src: "/mock/pediatric-orthodontics/ortho-price-brackets-2.webp",
 				},
 			},
 		},
@@ -769,77 +770,37 @@ export const ORTHO_BRACKETS_CARDS: OrthoPriceCardsSectionProps = {
 
 export const ORTHO_ELINERS_CARDS: OrthoPriceCardsSectionProps = {
 	cards: [
-		// {
-		//     title: 'EUROKAPPA',
-		//     poster: {
-		//         webp: {
-		//             src: '/mock/pediatric-orthodontics/eliners.webp',
-		//         },
-		//     },
-		//     indications: [
-		//         {
-		//             label: 'Показания',
-		//             description:
-		//                 'Скученность зубов, промежутки между зубами, нарушения прикуса лёгкой и&nbsp;средней степени',
-		//         },
-		//         {
-		//             label: 'Стоимость',
-		//             description:
-		//                 'За&nbsp;курс кап: Junior First&nbsp;&mdash; от&nbsp;99&nbsp;000&nbsp;₽, Junior Full&nbsp;&mdash; 259&nbsp;000&nbsp;₽',
-		//         },
-		//     ],
-		//     chips: ['Россия', 'Дети · подростки · взрослые'],
-		//     price: 99_000,
-		//     advantages: [
-		//         'Доступная стоимость при высоком качестве',
-		//         'Незаметны на&nbsp;зубах',
-		//         'Не&nbsp;мешают учёбе, спорту и&nbsp;общению',
-		//     ],
-		//     peculiarities: [
-		//         'Отечественная система элайнеров',
-		//         'Быстрое изготовление&nbsp;&mdash; обычно 7&ndash;14 дней',
-		//         'Цифровое планирование лечения',
-		//         'Оптимальное сочетание цены и&nbsp;качества',
-		//     ],
-		//     button: {
-		//         title: 'Записаться на консультацию',
-		//         isOpenConsultationModal: true,
-		//     },
-		// },
 		{
-			title: "Angel Aligner",
+			title: "Элайнеры",
 			poster: {
 				webp: {
-					src: "/mock/pediatric-orthodontics/eliners.webp",
+					src: "/mock/pediatric-orthodontics/eliners-background.webp",
 				},
 			},
 			indications: [
 				{
-					label: "Показания",
+					label: "Возраст",
 					description:
-						"Скученность зубов, промежутки между зубами, нарушения прикуса лёгкой, средней и&nbsp;высокой сложности",
+						"Дети со&nbsp;сменным прикусом, подростки и&nbsp;взрослые",
+				},
+				{
+					label: "Показания",
+					description: "Нарушения прикуса различной степени сложности",
 				},
 				{
 					label: "Стоимость",
 					description:
-						"За&nbsp;курс кап: KID&nbsp;I&nbsp;&mdash; от&nbsp;195&nbsp;000&nbsp;₽, Select&nbsp;10&nbsp;&mdash; 210&nbsp;000&nbsp;₽",
+						"Зависит от&nbsp;сложности случая и&nbsp;количества элайнеров",
 				},
 			],
-			chips: ["Китай", "Дети · подростки · взрослые"],
 			price: 195_000,
 			advantages: [
-				"Подходит для широкого спектра клинических случаев",
-				"Высокая прозрачность и&nbsp;эстетика",
-				"Комфорт при ношении",
-				"Можно заранее увидеть результат лечения",
+				"Практически незаметны на&nbsp;зубах",
+				"Можно снимать во&nbsp;время еды и&nbsp;чистки зубов",
 			],
 			peculiarities: [
-				"Одна из&nbsp;крупнейших систем элайнеров в&nbsp;мире",
-				"Современный многослойный материал с&nbsp;высокой прозрачностью",
-				"Гладкая поверхность и&nbsp;точная посадка",
-				"Быстрое изготовление&nbsp;&mdash; обычно 7&ndash;14 дней",
-				"Для простых и&nbsp;сложных клинических случаев",
-				"Цифровой план лечения с&nbsp;визуализацией результата до&nbsp;начала терапии",
+				"Необходимо носить 20&ndash;22 часа в&nbsp;сутки",
+				"Требуют дисциплины и&nbsp;регулярной смены капп по&nbsp;графику",
 			],
 			button: {
 				title: "Записаться на консультацию",
@@ -886,4 +847,12 @@ export const TABS_BLOCK: TabsBlockProps = {
 		{ title: "Элайнеры", slug: "eliners" },
 	],
 	// withButtonsWrapper: true,
+};
+
+export const ADDITIONAL_TABS: AdditionalTabsProps = {
+	additionalTabsTitle: "Способ лечения:",
+	tabs: [
+		{ title: "Брекеты", slug: "brackets" },
+		{ title: "Элайнеры", slug: "eliners" },
+	],
 };
