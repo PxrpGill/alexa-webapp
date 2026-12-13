@@ -12,6 +12,10 @@
     &.withDescription {
         @mixin responsive gap, 20, 40;
     }
+
+    &.withButtonsWrapper {
+        @mixin responsive padding-block-end, 30, 130;
+    }
 }
 
 .titleBlock {
@@ -24,6 +28,7 @@
 
 .title {
     @mixin h2;
+    @mixin responsive max-width, 0, 870;
 
     text-align: center;
 
@@ -33,10 +38,11 @@
 }
 
 .description {
-    @mixin text-xl;
+    @mixin text-md;
+    @mixin responsive max-width, 0, 718;
 
     text-align: center;
-    line-height: 1.22;
+    line-height: 1.5;
 }
 
 .tab.tab[class] {

@@ -25,65 +25,67 @@ export const HERO_DATA: HeroProps = {
 };
 
 export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
-    sectionHeader: {
-        title: 'Что включает детская хирургия',
-        description:
-            'Перед процедурой врач оценивает состояние ребёнка и&nbsp;определяет, действительно&nbsp;ли необходимо хирургическое вмешательство.',
-    },
-    cards: [
-        {
-            title: 'Осмотр',
-            description:
-                'Врач оценивает состояние зубов, дёсен, слизистой и&nbsp;тканей полости рта.',
-            poster: {
-                webp: {
-                    src: '/mock/pediatric-surgery/what-includes-services/first.webp',
-                },
-            },
-        },
-        {
-            title: 'Диагностика',
-            description:
-                'При необходимости назначаем дополнительное исследование, чтобы уточнить особенности ситуации.',
-            cardType: 'vertical-alexik',
-            poster: {
-                original: {
-                    src: '/mock/pediatric-surgery/what-includes-services/happy-alexik.png',
-                },
-            },
-        },
-        {
-            title: 'Планирование',
-            description:
-                'Определяем оптимальный способ лечения с&nbsp;учётом возраста и&nbsp;состояния ребёнка.',
-            poster: {
-                webp: {
-                    src: '/mock/pediatric-surgery/what-includes-8.webp',
-                },
-            },
-        },
-        {
-            title: 'Хирургическое лечение',
-            description:
-                'Проводим необходимую процедуру бережно и&nbsp;под местной анестезией.',
-            poster: {
-                webp: {
-                    src: '/mock/pediatric-surgery/what-includes-9.webp',
-                },
-            },
-        },
-        {
-            title: 'Рекомендации',
-            description:
-                'После процедуры врач объясняет родителям, как ухаживать за&nbsp;областью вмешательства и&nbsp;на&nbsp;что обратить внимание.',
-            cardType: 'horizontal-alexik',
-            poster: {
-                original: {
-                    src: '/mock/pediatric-surgery/what-includes-services/alexik-with-heart.png',
-                },
-            },
-        },
-    ],
+	sectionHeader: {
+		title: "Что включает детская хирургия",
+		description:
+			"Перед процедурой врач оценивает состояние ребёнка и&nbsp;определяет, действительно&nbsp;ли необходимо хирургическое вмешательство.",
+	},
+	cards: [
+		{
+			title: "Осмотр",
+			description:
+				"Врач оценивает состояние зубов, дёсен, слизистой и&nbsp;тканей полости рта.",
+			poster: {
+				webp: {
+					src: "/mock/pediatric-surgery/hirurgiya-first.webp",
+				},
+			},
+		},
+		{
+			title: "Диагностика",
+			description:
+				"При необходимости назначаем дополнительное исследование, чтобы уточнить особенности ситуации.",
+			cardType: "vertical-alexik",
+			poster: {
+				original: {
+					src: "/mock/pediatric-surgery/what-includes-services/happy-alexik.png",
+				},
+			},
+		},
+		{
+			title: "Планирование",
+			description:
+				"Определяем оптимальный способ лечения с&nbsp;учётом возраста и&nbsp;состояния ребёнка.",
+			poster: {
+				webp: {
+					src: "/mock/pediatric-surgery/hirurgiya-second.webp",
+				},
+			},
+		},
+		{
+			title: "Хирургическое лечение",
+			description:
+				"Проводим необходимую процедуру бережно и&nbsp;под местной анестезией.",
+			poster: {
+				webp: {
+					src: "/mock/pediatric-surgery/what-includes-9.webp",
+				},
+			},
+		},
+		{
+			title: "Рекомендации",
+			description:
+				"После процедуры врач объясняет родителям, как ухаживать за&nbsp;областью вмешательства и&nbsp;на&nbsp;что обратить внимание.",
+			cardType: "horizontal-alexik",
+			poster: {
+				original: {
+					src: "/mock/pediatric-surgery/what-includes-services/alexik-hirurgiya.webp",
+					mobile:
+						"/mock/pediatric-surgery/what-includes-services/alexik-with-heart.png",
+				},
+			},
+		},
+	],
 };
 
 export const EMPLOYEES_SECTION: OurPeopleSectionProps = {
