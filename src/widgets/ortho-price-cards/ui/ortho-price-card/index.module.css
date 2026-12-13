@@ -37,6 +37,8 @@
     max-width: 45%;
 
     @media (max-width: $mobile) {
+        @mixin responsive font-size, 36;
+
         max-width: unset;
     }
 }
@@ -60,11 +62,11 @@
 }
 
 .posterWrapper {
-    @mixin responsive min-height, 300, 238;
+    @mixin responsive min-height, 238, 238;
     @mixin responsive padding-block, 30, 40;
     @mixin responsive gap, 20;
     @mixin responsive border-radius, 30, 30;
-    @mixin responsive margin-block-end, 0, 20;
+    @mixin responsive margin-block-end, 20, 20;
 
     display: flex;
     flex-direction: column;
@@ -81,10 +83,6 @@
     @mixin responsive padding-inline, 20, 20;
 }
 
-.controls {
-    /* margin-block-start: auto; */
-}
-
 .indicationsWrapper {
     @mixin responsive gap, 20, 15;
     @mixin responsive padding-block-end, 20, 30;
@@ -95,6 +93,11 @@
 
     .indicationBlock:nth-child(3) {
         grid-column: span 2;
+    }
+
+    @media (max-width: $mobile) {
+        display: flex;
+        flex-direction: column;
     }
 }
 
@@ -179,5 +182,5 @@
 }
 
 .peculiaritiesWrapper {
-    @mixin responsive padding-block-end, 20, 30;
+    @mixin responsive padding-block-end, 30, 30;
 }

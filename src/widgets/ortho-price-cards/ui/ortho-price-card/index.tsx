@@ -14,7 +14,6 @@ import type { OrthoPriceCardProps } from "../../types/ortho-price-cards.types";
 import css from "./index.module.css";
 
 export default function OrthoPriceCard({
-	chips,
 	className,
 	title,
 	peculiarities,
@@ -27,17 +26,6 @@ export default function OrthoPriceCard({
 	return (
 		<article className={`${css.root} ${className}`}>
 			<div className={css.posterWrapper}>
-				{Array.isArray(chips) && (
-					<ul className={`${css.chips}`}>
-						{chips.map((chip, index) => (
-							<li
-								key={index}
-								dangerouslySetInnerHTML={{ __html: chip }}
-								className={css.chip}
-							/>
-						))}
-					</ul>
-				)}
 				{title && (
 					<strong
 						dangerouslySetInnerHTML={{ __html: title }}
