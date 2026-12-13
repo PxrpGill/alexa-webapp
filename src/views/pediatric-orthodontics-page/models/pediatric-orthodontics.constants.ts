@@ -721,7 +721,7 @@ export const ORTHO_BRACKETS_CARDS: OrthoPriceCardsSectionProps = {
 			},
 			poster: {
 				webp: {
-					src: "/mock/pediatric-orthodontics/metal-brackets.webp",
+					src: "/mock/pediatric-orthodontics/ortho-price-brackets-1.webp",
 				},
 			},
 		},
@@ -760,7 +760,7 @@ export const ORTHO_BRACKETS_CARDS: OrthoPriceCardsSectionProps = {
 			},
 			poster: {
 				webp: {
-					src: "/mock/pediatric-orthodontics/keramik-brackets-new.webp",
+					src: "/mock/pediatric-orthodontics/ortho-price-brackets-2.webp",
 				},
 			},
 		},

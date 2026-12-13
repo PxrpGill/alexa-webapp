@@ -1,9 +1,7 @@
 .root {
     @mixin responsive border-radius, 30, 30;
     @mixin responsive padding-block-end, 30, 30;
-    @mixin responsive gap, 20, 40;
 
-    overflow: hidden;
     background-color: var(--color-white-0);
     display: flex;
     flex-direction: column;
@@ -31,8 +29,11 @@
     z-index: 10;
 }
 
-.title,
-.price {
+.title {
+    @mixin text-4xl;
+
+    font-weight: 600;
+    display: block;
     max-width: 45%;
 
     @media (max-width: $mobile) {
@@ -40,18 +41,13 @@
     }
 }
 
-.title {
-    @mixin text-3xl;
-
-    font-weight: 700;
-    text-transform: uppercase;
-    display: block;
-}
-
 .price {
     @mixin text-3xl;
+    @mixin responsive padding-block-end, 10, 10;
+    @mixin responsive padding-inline, 20, 20;
 
-    font-weight: 700;
+    font-weight: 600;
+    color: var(--color-green-1);
 }
 
 .icon {
@@ -60,18 +56,19 @@
 }
 
 .button[class] {
-    width: fit-content;
+    width: 100%;
 }
 
 .posterWrapper {
-    @mixin responsive min-height, 300, 300;
+    @mixin responsive min-height, 300, 238;
     @mixin responsive padding-block, 30, 40;
     @mixin responsive gap, 20;
     @mixin responsive border-radius, 30, 30;
+    @mixin responsive margin-block-end, 0, 20;
 
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: center;
     position: relative;
     background-color: var(--color-blue-2);
 }
@@ -81,47 +78,30 @@
 .advantagesWrapper,
 .posterWrapper,
 .indicationsWrapper {
-    @mixin responsive padding-inline, 20, 30;
+    @mixin responsive padding-inline, 20, 20;
 }
 
 .controls {
-    margin-block-start: auto;
+    /* margin-block-start: auto; */
 }
 
 .indicationsWrapper {
     @mixin responsive gap, 20, 15;
+    @mixin responsive padding-block-end, 20, 30;
 
-    display: flex;
-    overflow-x: scroll;
+    margin-block-start: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
 
-    &::-webkit-scrollbar {
-        display: none;
-    }
-
-     &.grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-
-        .indicationBlock[class] {
-            width: 100%;
-            max-width: unset;
-        }
-
-        @media (max-width: $mobile) {
-            display: flex;
-
-            .indicationBlock[class] {
-                @mixin responsive max-width, 240, 290;
-            }
-        }
+    .indicationBlock:nth-child(3) {
+        grid-column: span 2;
     }
 }
 
 .indicationBlock {
-    @mixin responsive border-radius, 10, 10;
-    @mixin responsive padding, 15, 15;
-    @mixin responsive gap, 10, 10;
-    @mixin responsive max-width, 240, 290;
+    @mixin responsive border-radius, 30, 30;
+    @mixin responsive padding, 15, 30;
+    @mixin responsive gap, 10, 5;
 
     flex-shrink: 0;
     display: flex;
@@ -147,6 +127,10 @@
     flex-direction: column;
 }
 
+.advantagesWrapper {
+    @mixin responsive padding-block-end, 20, 20;
+}
+
 .blockLabel {
     @mixin text-lg;
 
@@ -170,24 +154,30 @@
     @mixin text-base;
 }
 
-.poster[class] {
-    @mixin responsive margin-inline-end, 20, 30;
-}
-
 .poster[class],
 .poster[class] img {
-    width: auto;
-    height: 85%;
-    right: 0;
-    left: unset;
-    top: 50%;
-    translate: 0 -50%;
+    @mixin responsive width, 0, 315;
+    @mixin responsive height, 0, 286;    
 
-    @media (max-width: $mobile) {
-        position: static;
-        width: 100%;
-        height: auto;
-        top: unset;
-        translate: 0;
-    }
+    overflow: visible;
+    top: unset;
+    left: unset;
+    right: 0;
+    bottom: 0;
+}
+
+.hrWrapper {
+    @mixin responsive padding-inline, 20, 20;
+    @mixin responsive padding-block-end, 10, 10;
+}
+
+.hr {
+    @mixin responsive height, 1, 1;
+
+    background-color: var(--color-gray-12);
+    width: 100%;
+}
+
+.peculiaritiesWrapper {
+    @mixin responsive padding-block-end, 20, 30;
 }
