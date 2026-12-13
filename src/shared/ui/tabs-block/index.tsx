@@ -14,6 +14,7 @@ export default function TabsBlock({
 	className,
 	description,
 	activeKey,
+	withButtonsWrapper,
 	setActiveKey,
 }: TabsBlockProps) {
 	const handleButtonClick = useCallback(
@@ -25,10 +26,12 @@ export default function TabsBlock({
 		[setActiveKey, activeKey],
 	);
 
+	if (!tabs?.length) return null;
+
 	return (
 		<AnimationWrapper
 			as="nav"
-			className={`${css.root} ${className} ${description && css.withDescription}`}
+			className={`${css.root} ${className} ${description && css.withDescription} ${withButtonsWrapper && css.withButtonsWrapper}`}
 		>
 			<div className={css.titleBlock}>
 				{title && (
@@ -44,7 +47,7 @@ export default function TabsBlock({
 					/>
 				)}
 			</div>
-			{tabs?.length && (
+			{!withButtonsWrapper && (
 				<div className={css.tabs}>
 					{tabs.map((tab, index) => (
 						<Button
