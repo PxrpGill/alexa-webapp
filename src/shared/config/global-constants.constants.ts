@@ -604,7 +604,7 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 		accreditation: [
 			{
 				webp: {
-					src: "/home/eugene/projects/alexa-webapp/src/public/mock/employees/accreditation/ramazan.webp",
+					src: "/mock/employees/accreditation/ramazan.webp",
 				},
 			},
 		],
