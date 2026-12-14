@@ -66,7 +66,7 @@ export const STOMATOLOGY_PROGRAM: StomatologyProgramProps = {
 	},
 	poster: {
 		webp: {
-			src: "/mock/volkovo/instruments.webp",
+			src: "/mock/volkovo/new-instruments.webp",
 		},
 	},
 };
