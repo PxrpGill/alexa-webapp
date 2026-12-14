@@ -57,6 +57,8 @@
     }
 
     figure:has(> table) {
+        @mixin responsive padding-block, 30, 30;
+        
         @media (max-width: $mobile) {
             overflow-x: scroll;
         }
