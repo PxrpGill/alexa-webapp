@@ -38,7 +38,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 				"Осматриваем полость рта, при необходимости делаем снимок и&nbsp;определяем, насколько глубоко зашёл процесс.",
 			poster: {
 				webp: {
-					src: "/mock/pediatric-surgery/what-includes-services/first.webp",
+					src: "/mock/child-therapy/child-therapy-first.webp",
 				},
 			},
 		},
@@ -59,7 +59,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 				"Убираем поражённые ткани и&nbsp;восстанавливаем форму зуба пломбой или коронкой, чтобы он&nbsp;полноценно жевал до&nbsp;смены.",
 			poster: {
 				webp: {
-					src: "/mock/pediatric-surgery/what-includes-8.webp",
+					src: "/mock/child-therapy/child-therapy-second.webp",
 				},
 			},
 		},
@@ -69,7 +69,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 				"Если воспаление дошло до&nbsp;нерва, лечим пульпит или периодонтит&nbsp;&mdash; работаем в&nbsp;коффердаме и&nbsp;под микроскопом.",
 			poster: {
 				webp: {
-					src: "/mock/pediatric-surgery/what-includes-9.webp",
+					src: "/mock/child-therapy/child-therapy-third.webp",
 				},
 			},
 		},
@@ -80,7 +80,9 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 			cardType: "horizontal-alexik",
 			poster: {
 				original: {
-					src: "/mock/pediatric-surgery/what-includes-services/alexik-with-heart.png",
+					src: "/mock/pediatric-surgery/what-includes-services/alexik-hirurgiya.webp",
+					mobile:
+						"/mock/pediatric-surgery/what-includes-services/alexik-with-heart.png",
 				},
 			},
 		},

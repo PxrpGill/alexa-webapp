@@ -46,7 +46,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 				"Детский стоматолог оценивает состояние зубов и&nbsp;объём работы и&nbsp;решает, нужен&nbsp;ли ребёнку сон или достаточно обычной анестезии.",
 			poster: {
 				webp: {
-					src: "/mock/pediatric-surgery/what-includes-services/first.webp",
+					src: "/mock/treatment-in-dream/child-sleepbasement-first.webp",
 				},
 			},
 		},
@@ -67,7 +67,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 				"Ребёнок дышит смесью кислорода и&nbsp;закиси азота через маску: остаётся в&nbsp;сознании и&nbsp;общается с&nbsp;врачом, но&nbsp;не&nbsp;чувствует тревоги.",
 			poster: {
 				webp: {
-					src: "/mock/pediatric-surgery/what-includes-8.webp",
+					src: "/mock/treatment-in-dream/child-sleepbasement-second.webp",
 				},
 			},
 		},
@@ -77,7 +77,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 				"Ребёнок спит всю процедуру. Подходит, когда нужно вылечить сразу несколько зубов или малыш совсем не&nbsp;даёт себя осмотреть.",
 			poster: {
 				webp: {
-					src: "/mock/pediatric-surgery/what-includes-9.webp",
+					src: "/mock/treatment-in-dream/child-sleepbasement-third.webp",
 				},
 			},
 		},
@@ -470,7 +470,7 @@ export const SEVORAN_ORTHO_HOW_IT_WORKS: OrthoHowItWorksProps = {
 };
 
 export const NARKOZ_ORTHO_HOW_IT_WORKS: OrthoHowItWorksProps = {
-	leftLabel: "Как это работает",
+	leftLabel: "Преимущества наркоза",
 	rightLabel: "Как это работает",
 	description:
 		"Наркоз погружает ребёнка в&nbsp;состояние глубокого медикаментозного сна. Во&nbsp;время лечения ребёнок находится без сознания, не&nbsp;испытывает боли, страха и&nbsp;беспокойства. На&nbsp;протяжении всей процедуры его состояние контролирует врач-анестезиолог. После завершения лечения подача анестетиков прекращается, и&nbsp;ребёнок постепенно просыпается. Восстановление проходит под наблюдением медицинских специалистов до&nbsp;стабилизации его состояния.",
