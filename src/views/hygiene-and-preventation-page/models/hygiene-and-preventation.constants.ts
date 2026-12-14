@@ -25,65 +25,65 @@ export const HERO_DATA: HeroProps = {
 };
 
 export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
-    sectionHeader: {
-        title: 'Что входит в&nbsp;детскую гигиену',
-        description:
-            'Профессиональная гигиена&nbsp;&mdash; это не&nbsp;только очищение зубов. Врач помогает понять, где скапливается налёт, и&nbsp;показывает, как правильно ухаживать за&nbsp;зубами каждый день.',
-    },
-    cards: [
-        {
-            title: 'Осмотр',
-            description:
-                'Оцениваем состояние зубов, дёсен и&nbsp;качество домашней гигиены.',
-            poster: {
-                webp: {
-                    src: '/mock/pediatric-surgery/what-includes-services/first.webp',
-                },
-            },
-        },
-        {
-            title: 'Очищение',
-            description:
-                'Удаляем мягкий налёт и&nbsp;отложения с&nbsp;поверхности зубов.',
-            cardType: 'vertical-alexik',
-            poster: {
-                original: {
-                    src: '/mock/pediatric-surgery/what-includes-services/happy-alexik.png',
-                },
-            },
-        },
-        {
-            title: 'Полировка',
-            description:
-                'Делаем поверхность зубов более гладкой, чтобы налёту было сложнее на&nbsp;ней задерживаться.',
-            poster: {
-                webp: {
-                    src: '/mock/hygiene-and-preventation/what-includes-6.webp',
-                },
-            },
-        },
-        {
-            title: 'Обучение уходу',
-            description:
-                'Показываем ребёнку правильную технику чистки зубов и&nbsp;помогаем подобрать средства для ухода.',
-            poster: {
-                webp: {
-                    src: '/mock/hygiene-and-preventation/what-includes-7.webp',
-                },
-            },
-        },
-        {
-            title: 'Рекомендации',
-            description:
-                'Рассказываем родителям, на&nbsp;что обратить внимание дома и&nbsp;как поддерживать результат.',
-            cardType: 'horizontal-alexik',
-            poster: {
-                original: {
-                    src: '/mock/pediatric-surgery/what-includes-services/alexik-with-heart.png',
-                },
-            },
-        },
-    ],
+	sectionHeader: {
+		title: "Что входит в&nbsp;детскую гигиену",
+		description:
+			"Профессиональная гигиена&nbsp;&mdash; это не&nbsp;только очищение зубов. Врач помогает понять, где скапливается налёт, и&nbsp;показывает, как правильно ухаживать за&nbsp;зубами каждый день.",
+	},
+	cards: [
+		{
+			title: "Осмотр",
+			description:
+				"Оцениваем состояние зубов, дёсен и&nbsp;качество домашней гигиены.",
+			poster: {
+				webp: {
+					src: "/mock/pediatric-surgery/child-higiene-first.webp",
+				},
+			},
+		},
+		{
+			title: "Очищение",
+			description:
+				"Удаляем мягкий налёт и&nbsp;отложения с&nbsp;поверхности зубов.",
+			cardType: "vertical-alexik",
+			poster: {
+				original: {
+					src: "/mock/pediatric-surgery/what-includes-services/happy-alexik.png",
+				},
+			},
+		},
+		{
+			title: "Полировка",
+			description:
+				"Делаем поверхность зубов более гладкой, чтобы налёту было сложнее на&nbsp;ней задерживаться.",
+			poster: {
+				webp: {
+					src: "/mock/hygiene-and-preventation/what-includes-6.webp",
+				},
+			},
+		},
+		{
+			title: "Обучение уходу",
+			description:
+				"Показываем ребёнку правильную технику чистки зубов и&nbsp;помогаем подобрать средства для ухода.",
+			poster: {
+				webp: {
+					src: "/mock/hygiene-and-preventation/what-includes-7.webp",
+				},
+			},
+		},
+		{
+			title: "Рекомендации",
+			description:
+				"Рассказываем родителям, на&nbsp;что обратить внимание дома и&nbsp;как поддерживать результат.",
+			cardType: "horizontal-alexik",
+			poster: {
+				original: {
+					src: "/mock/pediatric-surgery/what-includes-services/alexik-with-heart.png",
+				},
+			},
+		},
+	],
 };
 
 export const RECOMMENDS_FOR_CHILDREN_DATA: RecommendsForChildrenProps = {
