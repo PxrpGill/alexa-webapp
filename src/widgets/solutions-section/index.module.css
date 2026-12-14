@@ -8,10 +8,15 @@
 .list {
     @mixin responsive gap, 20, 20;
 
-    display: flex;
-    overflow: scroll;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
 
-    &::-webkit-scrollbar {
-        display: none;
+    @media (max-width: $mobile) {
+        grid-template-columns: 1fr;
     }
+}
+
+.card[class] {
+    width: 100%;
+    height: 100%;
 }
