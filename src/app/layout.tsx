@@ -21,6 +21,7 @@ import {
     SITE_URL,
     TITLE_TEMPLATE,
 } from '@/shared/config/seo/seo.constants';
+import YaMetrika from '@/shared/config/seo/ya-metrika';
 import { toJsonLd } from '@/shared/helpers/to-json-ld';
 import Layout from '@/widgets/layout';
 
@@ -72,6 +73,7 @@ export default async function RootLayout({
                 <ReactQueryCustomProvider>
                     <Layout>{children}</Layout>
                 </ReactQueryCustomProvider>
+                <YaMetrika />
             </body>
         </html>
     );

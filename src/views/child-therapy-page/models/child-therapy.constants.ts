@@ -89,7 +89,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 
 export const RECOMMENDS_FOR_CHILDREN_DATA: RecommendsForChildrenProps = {
 	sectionHeader: {
-		title: "Когда ребёнка пора показать стоматологу&#8209;терапевту?",
+		title: "Когда ребёнка пора показать стоматологу-терапевту?",
 		description:
 			"Детский кариес развивается быстрее, чем у&nbsp;взрослых, и&nbsp;долго не&nbsp;болит. Чем раньше мы&nbsp;его заметим, тем проще и&nbsp;дешевле лечение.",
 		mockup: "/system/alexik-wash.png",
