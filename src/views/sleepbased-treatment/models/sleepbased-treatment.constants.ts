@@ -431,6 +431,34 @@ export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
 				beforeAlt: "Улыбка пациента до лечения",
 				afterAlt: "Улыбка пациента после лечения",
 			},
+			{
+				beforePoster: {
+					webp: {
+						src: "/before-after/sleepbasement-before-5.webp",
+					},
+				},
+				afterPoster: {
+					webp: {
+						src: "/before-after/sleepbasement-after-5.webp",
+					},
+				},
+				beforeAlt: "Улыбка пациента до лечения",
+				afterAlt: "Улыбка пациента после лечения",
+			},
+			{
+				beforePoster: {
+					webp: {
+						src: "/before-after/sleepbasement-before-6.webp",
+					},
+				},
+				afterPoster: {
+					webp: {
+						src: "/before-after/sleepbasement-after-6.webp",
+					},
+				},
+				beforeAlt: "Улыбка пациента до лечения",
+				afterAlt: "Улыбка пациента после лечения",
+			},
 		],
 		beforeLabel: "До",
 		afterLabel: "После",

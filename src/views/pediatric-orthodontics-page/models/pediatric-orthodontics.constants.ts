@@ -827,6 +827,20 @@ export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
 				beforeAlt: "Улыбка пациента до лечения",
 				afterAlt: "Улыбка пациента после лечения",
 			},
+			{
+				beforePoster: {
+					webp: {
+						src: "/before-after/ortho-before-3.webp",
+					},
+				},
+				afterPoster: {
+					webp: {
+						src: "/before-after/ortho-after-3.webp",
+					},
+				},
+				beforeAlt: "Улыбка пациента до лечения",
+				afterAlt: "Улыбка пациента после лечения",
+			},
 		],
 		beforeLabel: "До",
 		afterLabel: "После",

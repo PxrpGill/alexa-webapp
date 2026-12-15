@@ -9,8 +9,10 @@ import TitleDescriptionSlider from "@/widgets/title-description-slider";
 // import WhatServiceIncludes from "@/widgets/what-service-includes";
 // import WhyChooseUs from "@/widgets/why-choose-us";
 
+import BeforeAfterSection from "@/widgets/before-after-section";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import {
+	BEFORE_AFTER_SECTION,
 	COST_OF_SERVICES,
 	DIAGNOSTICS_SECTION_MOCK,
 	EMPLOYEES_SECTION,
@@ -49,6 +51,7 @@ export default function AdultTherapyPage() {
 				{...THIRD_TITLE_DESCRIPTION_SLIDER}
 				className="section"
 			/>
+			<BeforeAfterSection {...BEFORE_AFTER_SECTION} className="section" />
 			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
