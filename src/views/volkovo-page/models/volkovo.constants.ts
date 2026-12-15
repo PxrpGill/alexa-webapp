@@ -5,13 +5,13 @@ import {
 } from "@/shared/config/global-constants.constants";
 import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
 import type { AnnualCareProgramsProps } from "@/widgets/annual-care-programs/types/annual-care-programs.types";
+import type { DiagnosticProcessSectionProps } from "@/widgets/diagnostic-process-section/types/diagnostic-process-section.types";
 import type { OurPeopleSectionProps } from "@/widgets/our-people-section/types/our-people-section.types";
 import type { PreventionSectionProps } from "@/widgets/prevention-section/types/prevention-section.types";
 import type { QuadroSectionProps } from "@/widgets/quadro-section/types/quadro-section.types";
 import type { ReviewsWidgetProps } from "@/widgets/reviews-widget/types/reviews-widget.types";
 import type { SolutionsSectionProps } from "@/widgets/solutions-section/types/solutions-section.types";
 import type { StomatologyProgramProps } from "@/widgets/stomatology-program/types/stomatology-program.types";
-
 import type { CtaGreenProps } from "../types/cta-green.types";
 
 export const GREEN_CTA: CtaGreenProps = {
@@ -137,7 +137,7 @@ export const PREVENTION_SECTION: PreventionSectionProps = {
 		"<p>Большинство стоматологий помогают решить проблему. Мы&nbsp;помогаем не&nbsp;допустить её&nbsp;появления.</p><br /><p>Наша задача&nbsp;&mdash; выявить изменения на&nbsp;ранних стадиях и&nbsp;сохранить ваши зубы здоровыми без сложного лечения.</p>",
 };
 
-export const SOLUTIONS_SECTION_MOCK: SolutionsSectionProps = {
+export const SOLUTIONS_SECTION_MOCK: DiagnosticProcessSectionProps = {
 	sectionHeader: {
 		title: "С&nbsp;каким запросом вы&nbsp;пришли сегодня?",
 		description:
@@ -147,43 +147,55 @@ export const SOLUTIONS_SECTION_MOCK: SolutionsSectionProps = {
 		{
 			title: "Пародонтология",
 			description: "Лечение воспаления дёсен и&nbsp;кровоточивости",
-			href: APPOINTMENT_ID.id,
 			poster: {
 				webp: {
-					src: "/mock/volkovo/services/services-first.webp",
+					src: "/mock/volkovo/services/first-service.webp",
 				},
+			},
+			hoverElements: {
+				title: "Записаться на приём",
+				href: APPOINTMENT_ID.id,
 			},
 		},
 		{
 			title: "Профессиональная гигиена",
 			description:
 				"Глубокая чистка и&nbsp;полировка для здоровых и&nbsp;чистых зубов",
-			href: APPOINTMENT_ID.id,
 			poster: {
 				webp: {
-					src: "/mock/volkovo/services/services-second.webp",
+					src: "/mock/volkovo/services/second-service.webp",
 				},
+			},
+			hoverElements: {
+				title: "Записаться на приём",
+				href: APPOINTMENT_ID.id,
 			},
 		},
 		{
 			title: "Лечение начального кариеса",
 			description:
 				"Лечим кариес на&nbsp;ранней стадии, пока он&nbsp;не&nbsp;стал глубоким",
-			href: APPOINTMENT_ID.id,
 			poster: {
 				webp: {
-					src: "/mock/volkovo/services/services-third.webp",
+					src: "/mock/volkovo/services/third-service.webp",
 				},
+			},
+			hoverElements: {
+				title: "Записаться на приём",
+				href: APPOINTMENT_ID.id,
 			},
 		},
 		{
 			title: "Отбеливание",
 			description: "Безопасно осветляем эмаль на&nbsp;несколько тонов",
-			href: APPOINTMENT_ID.id,
 			poster: {
 				webp: {
-					src: "/mock/volkovo/services/services-fourth.webp",
+					src: "/mock/volkovo/services/fourth-service.webp",
 				},
+			},
+			hoverElements: {
+				title: "Записаться на приём",
+				href: APPOINTMENT_ID.id,
 			},
 		},
 	],
