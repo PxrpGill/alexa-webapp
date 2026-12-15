@@ -1,3 +1,4 @@
+import { AppointmentSchedulingProps } from "@/features/appointment-scheduling-section/types/appointment-scheduling.types";
 import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
 import type { SiteButtonProps } from "@/shared/types/button.types";
 import type { CtaSectionProps } from "@/widgets/cta-section/types/cta-section.types";
@@ -627,4 +628,15 @@ export const OUR_WORK: OurWorkProps = {
 
 export const REVIEWS_WIDGET: ReviewsWidgetProps = {
 	title: "Пациенты о нас",
+};
+
+export const FORM_DATA: AppointmentSchedulingProps = {
+	title: "Запись на&nbsp;приём",
+	description:
+		"Оставьте свои контактные данные и&nbsp;мы&nbsp;свяжемся с&nbsp;вами в&nbsp;ближайшее время",
+	poster: {
+		webp: {
+			src: "/mock/appointment-scheduling-section/form-checklist.webp",
+		},
+	},
 };
