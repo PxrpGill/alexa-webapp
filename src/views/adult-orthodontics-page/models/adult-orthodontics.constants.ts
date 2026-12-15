@@ -907,12 +907,12 @@ export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
 			{
 				beforePoster: {
 					webp: {
-						src: "/mock/before-after/ortho-2-before.webp",
+						src: "/before-after/ortho-before.webp",
 					},
 				},
 				afterPoster: {
 					webp: {
-						src: "/mock/before-after/ortho-2-after.webp",
+						src: "/before-after/ortho-after.webp",
 					},
 				},
 				beforeAlt: "Улыбка пациента до лечения",
