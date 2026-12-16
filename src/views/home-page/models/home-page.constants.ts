@@ -517,7 +517,7 @@ export const OUR_WORK: OurWorkProps = {
 			size: "standart",
 			poster: {
 				webp: {
-					src: "/mock/our-work/1-desktop.webp",
+					src: "/mock/our-work/1-work.webp",
 				},
 			},
 		},
@@ -525,7 +525,7 @@ export const OUR_WORK: OurWorkProps = {
 			size: "standart",
 			poster: {
 				webp: {
-					src: "/mock/our-work/2-desktop.webp",
+					src: "/mock/our-work/2-work.webp",
 				},
 			},
 		},
@@ -533,7 +533,7 @@ export const OUR_WORK: OurWorkProps = {
 			size: "big",
 			poster: {
 				webp: {
-					src: "/mock/our-work/our-work-3.webp",
+					src: "/mock/our-work/3-work.webp",
 				},
 			},
 		},
@@ -541,68 +541,68 @@ export const OUR_WORK: OurWorkProps = {
 			size: "standart",
 			poster: {
 				webp: {
-					src: "/mock/our-work/our-work-4.webp",
+					src: "/mock/our-work/4-work.webp",
 				},
 			},
 		},
 		{
 			size: "standart",
 			poster: {
-				webp: { src: "/mock/our-work/our-work-5.webp" },
+				webp: { src: "/mock/our-work/5-work.webp" },
 			},
 		},
 		{
 			size: "standart",
 			poster: {
-				webp: { src: "/mock/our-work/our-work-6.webp" },
+				webp: { src: "/mock/our-work/6-work.webp" },
 			},
 		},
 		{
 			size: "standart",
 			poster: {
-				webp: { src: "/mock/our-work/7-desktop.webp" },
+				webp: { src: "/mock/our-work/10-work.webp" },
 			},
 		},
 		{
 			size: "big",
 			poster: {
-				webp: { src: "/mock/our-work/our-work-8.webp" },
+				webp: { src: "/mock/our-work/7-work.webp" },
 			},
 		},
 		{
 			size: "big",
 			poster: {
-				webp: { src: "/mock/our-work/our-work-9.webp" },
+				webp: { src: "/mock/our-work/8-work.webp" },
 			},
 		},
 		{
 			size: "standart",
 			poster: {
-				webp: { src: "/mock/our-work/our-work-10.webp" },
+				webp: { src: "/mock/our-work/9-work.webp" },
 			},
 		},
 		{
 			size: "big",
 			poster: {
-				webp: { src: "/mock/our-work/our-work-11.webp" },
+				webp: { src: "/mock/our-work/14-work.webp" },
 			},
 		},
 		{
 			size: "standart",
 			poster: {
-				webp: { src: "/mock/our-work/our-work-12.webp" },
+				webp: { src: "/mock/our-work/11-work.webp" },
 			},
 		},
 		{
 			size: "big",
 			poster: {
-				webp: { src: "/mock/our-work/our-work-13.webp" },
+				webp: { src: "/mock/our-work/12-work.webp" },
 			},
 		},
 		{
 			size: "standart",
 			poster: {
-				webp: { src: "/mock/our-work/our-work-14.webp" },
+				webp: { src: "/mock/our-work/13-work.webp" },
 			},
 		},
 		undefined,
@@ -610,7 +610,7 @@ export const OUR_WORK: OurWorkProps = {
 			size: "big",
 			poster: {
 				webp: {
-					src: "/mock/our-work/our-work-16.webp",
+					src: "/mock/our-work/16-work.webp",
 				},
 			},
 		},
@@ -619,7 +619,7 @@ export const OUR_WORK: OurWorkProps = {
 			size: "big",
 			poster: {
 				webp: {
-					src: "/mock/our-work/our-work-15.webp",
+					src: "/mock/our-work/15-work.webp",
 				},
 			},
 		},
