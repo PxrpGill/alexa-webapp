@@ -22,7 +22,7 @@ import type { OrthoPriceCardsSectionProps } from "@/widgets/ortho-price-cards/ty
 import type { OurPeopleSectionProps } from "@/widgets/our-people-section/types/our-people-section.types";
 
 export const HERO_MOCK: HeroProps = {
-	title: "Ровная улыбка&nbsp;&mdash;<br /> с&nbsp;заботой о&nbsp;ребёнке",
+	title: "Ровная улыбка<br /> с&nbsp;заботой о&nbsp;ребёнке",
 	description:
 		"Помогаем детям и&nbsp;подросткам сформировать правильный прикус и&nbsp;красивую улыбку. Бережно, понятно и&nbsp;без страха&nbsp;&mdash; с&nbsp;индивидуальным планом лечения для каждого ребёнка.",
 	button: {
@@ -41,7 +41,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 		{
 			title: "Скученность",
 			description:
-				"Зубам не&nbsp;хватает места&nbsp;&mdash; они стоят тесно и&nbsp;заходят друг за&nbsp;друга. Создаём место, пока челюсть растёт.",
+				"Зубы стоят тесно и&nbsp;заходят друг за&nbsp;друга. Создаём место, пока челюсть растёт.",
 			poster: {
 				webp: {
 					src: "/mock/pediatric-orthodontics/child-orthodontics-first.webp",

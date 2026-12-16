@@ -12,6 +12,7 @@ export type FirstVisitCardProps = {
     title?: string;
     description?: string;
     poster?: PictureFormatType;
+    overlay?: PictureFormatType;
 } & PropsWithClassName;
 
 export type FirstVisitListProps = {
