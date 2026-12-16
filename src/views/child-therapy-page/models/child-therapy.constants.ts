@@ -344,12 +344,12 @@ export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
 			{
 				beforePoster: {
 					webp: {
-						src: "/mock/before-after/nikitin-before-1.webp",
+						src: "/mock/before-after/nikitin-before-11.webp",
 					},
 				},
 				afterPoster: {
 					webp: {
-						src: "/mock/before-after/nikitin-after-1.webp",
+						src: "/mock/before-after/nikitin-after-11.webp",
 					},
 				},
 				beforeAlt: "Улыбка пациента до лечения",
