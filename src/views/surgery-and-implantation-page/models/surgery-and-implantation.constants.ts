@@ -19,20 +19,21 @@ import type { WhatServiceIncludesProps } from '@/widgets/what-service-includes/t
 import type { WhyChooseUsProps } from '@/widgets/why-choose-us/types/why-choose-us.types';
 
 export const HERO_MOCK: QuadroSectionProps = {
-    sectionHeader: {
-        title: 'Имплантация зубов спокойно, точно, без боли',
-        underDescription:
-            'Удаление, восстановление и&nbsp;установка имплантов&nbsp;&mdash; всё в&nbsp;одной клинике, под контролем опытных хирургов с&nbsp;пожизненной гарантией на&nbsp;импланты!<br /> Работаем только с&nbsp;проверенными системами и&nbsp;остаёмся на&nbsp;связи&nbsp;&mdash; до&nbsp;и&nbsp;после лечения.',
-        poster: {
-            webp: {
-                src: '/mock/surgery-and-implantation/hirurgiya-hero.webp',
-            },
-        },
-        card: {
-            title: 'Позаботимся о&nbsp;вашей улыбке с&nbsp;пожизненной гарантией на&nbsp;импланты от&nbsp;производителя',
-            button: { title: 'Записаться на прием', href: APPOINTMENT_ID.id },
-        },
-    },
+	sectionHeader: {
+		title: "Имплантация зубов спокойно, точно, без боли",
+		underDescription:
+			"Удаление, восстановление и&nbsp;установка имплантов&nbsp;&mdash; всё в&nbsp;одной клинике, под контролем опытных хирургов с&nbsp;пожизненной гарантией на&nbsp;импланты!<br /><br /> Работаем только с&nbsp;проверенными системами и&nbsp;остаёмся на&nbsp;связи до&nbsp;и&nbsp;после лечения.",
+		poster: {
+			webp: {
+				src: "/mock/surgery-and-implantation/hirurgiya-hero.webp",
+			},
+		},
+		card: {
+			title:
+				"Позаботимся о&nbsp;вашей улыбке с&nbsp;пожизненной гарантией на&nbsp;импланты от&nbsp;производителя",
+			button: { title: "Записаться на прием", href: APPOINTMENT_ID.id },
+		},
+	},
 };
 
 export const TITLE_STICKY_SECTION_MOCK: TitleStickySectionProps = {

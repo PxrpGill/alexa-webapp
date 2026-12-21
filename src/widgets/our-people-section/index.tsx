@@ -6,11 +6,9 @@
 import "swiper/css";
 import "swiper/css/navigation";
 
-import { useCallback, useEffect, useRef, useState } from "react";
 import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
-import type { EmployeeCardProps } from "@/entities/employee/types/employee-card.types";
 import AboutEmployeeModal from "@/entities/employee/ui/about-employee-modal";
 import AccreditationModal from "@/entities/employee/ui/accreditation-modal";
 import EmployeeCard from "@/entities/employee/ui/employee-card";

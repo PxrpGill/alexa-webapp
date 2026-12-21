@@ -5,16 +5,11 @@
     flex-direction: column;
 }
 
-.cards[class] {
-    @mixin responsive gap, 20, 20;
+.slider[class] {
     @mixin responsive padding-inline, 20, 40;
-
-    display: flex;
+    width: 100%;
     margin: 0;
-
-    &::-webkit-scrollbar {
-        display: none;
-    }
+    display: flex;
 
     :global(.swiper-button-prev)[class],
     :global(.swiper-button-next)[class] {
@@ -63,6 +58,15 @@
         }
     }
 
+    &.bigDesktopSize {
+        @media (min-width: 1490px) {
+            :global(.swiper-button-prev)[class],
+            :global(.swiper-button-next)[class] {
+                display: none;
+            }
+        }
+    }
+
     @media (max-width: $mobile) {
         width: 100%;
         margin-inline: unset;
@@ -73,7 +77,6 @@
     }
 }
 
-.swiperSlide[class] {
-    width: fit-content !important;
-    flex-shrink: 0;
+.swiperSlide {
+    @mixin responsive width, 335, 340;
 }

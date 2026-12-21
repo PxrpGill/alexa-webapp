@@ -176,7 +176,7 @@ export const TITLE_STICKY_SECTION: TitleStickySectionProps = {
 		},
 		{
 			title:
-				"Возраст не&nbsp;помеха&nbsp;&mdash; взрослым мы&nbsp;подбираем систему с&nbsp;учётом состояния зубов и&nbsp;дёсен",
+				"Возраст не&nbsp;помеха&nbsp;&mdash; взрослым мы&nbsp;подбираем систему с&nbsp;учётом состояния зубов и&nbsp;дёсен.",
 			theme: "green",
 		},
 	],
@@ -510,17 +510,17 @@ export const INFO_TABS: InfoTabsProps = {
 	},
 	content: {
 		braces: {
-			whatIncludes: {
-				title: "Что включает услуга",
-				cards: [
-					{ title: "Комплексная диагностика" },
-					{ title: "Установка брекет-системы" },
-					{ title: "Подготовка к&nbsp;установке" },
-					{
-						title: "Контроль и&nbsp;сопровождение лечения",
-					},
-				],
-			},
+			// whatIncludes: {
+			// 	title: "Что включает услуга",
+			// 	cards: [
+			// 		{ title: "Комплексная диагностика" },
+			// 		{ title: "Установка брекет-системы" },
+			// 		{ title: "Подготовка к&nbsp;установке" },
+			// 		{
+			// 			title: "Контроль и&nbsp;сопровождение лечения",
+			// 		},
+			// 	],
+			// },
 			stickyTitle: {
 				title: "Преимущества брекетов",
 				lastCard: {
@@ -631,23 +631,23 @@ export const INFO_TABS: InfoTabsProps = {
 				cards: [
 					{
 						title:
-							"Предварительное 3D-планирование позволяет увидеть результат до&nbsp;начала лечения",
+							"Предварительное 3D-планирование позволяет увидеть результат до&nbsp;начала лечения.",
 					},
 					{
 						title:
-							"Съёмные конструкции позволяют сохранять привычный образ жизни",
+							"Съёмные конструкции позволяют сохранять привычный образ жизни.",
 					},
 					{
-						title: "Гипоаллергенный материал безопасен для здоровья​",
+						title: "Гипоаллергенный материал безопасен для здоровья.​",
 					},
 					{
-						title: "Подходят для большинства случаев коррекции прикуса",
+						title: "Подходят для большинства случаев коррекции прикуса.",
 					},
 					{
-						title: "Незаметны при ношении, быстрое привыкание​",
+						title: "Незаметны при ношении, быстрое привыкание​.",
 					},
 					{
-						title: "Быстрое изготовление и&nbsp;доставка​",
+						title: "Быстрое изготовление и&nbsp;доставка​.",
 					},
 				],
 			},
@@ -666,48 +666,6 @@ export const INFO_TABS: InfoTabsProps = {
 			costs: {
 				title: "Стоимость услуг:",
 				cards: [
-					{
-						title: "Элайнеры EUROKAPPA light (12&nbsp;пар)",
-						description:
-							"Российская система для коррекции лёгких нарушений прикуса: цифровое 3D-планирование, изготовление 12&nbsp;пар элайнеров и&nbsp;контроль лечения.",
-						price: 194_000,
-						button: COSTS_OF_SERVICES_BUTTON,
-					},
-					{
-						title: "Элайнеры EUROKAPPA Complete (22&nbsp;пары)",
-						description:
-							"Курс из&nbsp;22&nbsp;пар элайнеров для случаев средней сложности: моделирование результата, изготовление и&nbsp;сопровождение врача на&nbsp;всех этапах.",
-						price: 275_000,
-						button: COSTS_OF_SERVICES_BUTTON,
-					},
-					{
-						title: "Элайнеры EUROKAPPA Profi",
-						description:
-							"Расширенная комплектация для сложных клинических случаев: полный цифровой протокол лечения и&nbsp;сопровождение до&nbsp;достижения результата.",
-						price: 369_000,
-						button: COSTS_OF_SERVICES_BUTTON,
-					},
-					{
-						title: "Элайнеры Spark&nbsp;10",
-						description:
-							"Американские элайнеры из&nbsp;материала TruGEN: курс до&nbsp;10&nbsp;пар для незначительных нарушений положения зубов.",
-						price: 225_000,
-						button: COSTS_OF_SERVICES_BUTTON,
-					},
-					{
-						title: "Элайнеры Spark&nbsp;20",
-						description:
-							"Курс до&nbsp;20&nbsp;пар элайнеров Spark для коррекции средней сложности с&nbsp;быстрым цифровым моделированием лечения.",
-						price: 315_000,
-						button: COSTS_OF_SERVICES_BUTTON,
-					},
-					{
-						title: "Элайнеры Spark Advanced",
-						description:
-							"Расширенный курс Spark без ограничения числа пар&nbsp;&mdash; для комплексной коррекции прикуса у&nbsp;взрослых пациентов.",
-						price: 415_000,
-						button: COSTS_OF_SERVICES_BUTTON,
-					},
 					{
 						title: "Элайнеры Angel Aligner Select&nbsp;10",
 						description:
@@ -741,6 +699,48 @@ export const INFO_TABS: InfoTabsProps = {
 						description:
 							"Премиальная линейка Angel Aligner: неограниченное число пар, повышенный комфорт ношения и&nbsp;точный контроль перемещения зубов.",
 						price: 395_000,
+						button: COSTS_OF_SERVICES_BUTTON,
+					},
+					{
+						title: "Элайнеры EUROKAPPA light (12&nbsp;пар)",
+						description:
+							"Российская система для коррекции лёгких нарушений прикуса: цифровое 3D-планирование, изготовление 12&nbsp;пар элайнеров и&nbsp;контроль лечения.",
+						// price: 194_000,
+						button: COSTS_OF_SERVICES_BUTTON,
+					},
+					{
+						title: "Элайнеры EUROKAPPA Complete (22&nbsp;пары)",
+						description:
+							"Курс из&nbsp;22&nbsp;пар элайнеров для случаев средней сложности: моделирование результата, изготовление и&nbsp;сопровождение врача на&nbsp;всех этапах.",
+						// price: 275_000,
+						button: COSTS_OF_SERVICES_BUTTON,
+					},
+					{
+						title: "Элайнеры EUROKAPPA Profi",
+						description:
+							"Расширенная комплектация для сложных клинических случаев: полный цифровой протокол лечения и&nbsp;сопровождение до&nbsp;достижения результата.",
+						// price: 369_000,
+						button: COSTS_OF_SERVICES_BUTTON,
+					},
+					{
+						title: "Элайнеры Spark&nbsp;10",
+						description:
+							"Американские элайнеры из&nbsp;материала TruGEN: курс до&nbsp;10&nbsp;пар для незначительных нарушений положения зубов.",
+						price: 225_000,
+						button: COSTS_OF_SERVICES_BUTTON,
+					},
+					{
+						title: "Элайнеры Spark&nbsp;20",
+						description:
+							"Курс до&nbsp;20&nbsp;пар элайнеров Spark для коррекции средней сложности с&nbsp;быстрым цифровым моделированием лечения.",
+						price: 315_000,
+						button: COSTS_OF_SERVICES_BUTTON,
+					},
+					{
+						title: "Элайнеры Spark Advanced",
+						description:
+							"Расширенный курс Spark без ограничения числа пар&nbsp;&mdash; для комплексной коррекции прикуса у&nbsp;взрослых пациентов.",
+						price: 415_000,
 						button: COSTS_OF_SERVICES_BUTTON,
 					},
 				],

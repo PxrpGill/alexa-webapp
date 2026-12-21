@@ -1,5 +1,4 @@
 .root {
-    @mixin responsive width, 338, 338;
     @mixin responsive height, 506, 506;
     @mixin responsive border-radius, 30, 30;
 

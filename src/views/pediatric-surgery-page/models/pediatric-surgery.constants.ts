@@ -15,7 +15,7 @@ import type { OurPeopleSectionProps } from '@/widgets/our-people-section/types/o
 import type { RecommendsForChildrenProps } from '@/widgets/recommends-for-children/types/recommends-for-children.types';
 
 export const HERO_DATA: HeroProps = {
-    title: 'Бережно решаем хирургические проблемы&nbsp;&mdash; для&nbsp;здорового роста и&nbsp;улыбки',
+    title: 'Бережно решаем хирургические проблемы для&nbsp;здорового роста и&nbsp;улыбки',
     description:
         'Проводим хирургическое лечение у&nbsp;детей с&nbsp;учётом возраста, особенностей развития и&nbsp;индивидуальной ситуации.',
     button: {
