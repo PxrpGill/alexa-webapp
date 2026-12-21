@@ -24,7 +24,7 @@ import type { OurPeopleSectionProps } from "@/widgets/our-people-section/types/o
 export const HERO_MOCK: HeroProps = {
 	title: "Ровная улыбка<br /> с&nbsp;заботой о&nbsp;ребёнке",
 	description:
-		"Помогаем детям и&nbsp;подросткам сформировать правильный прикус и&nbsp;красивую улыбку. Бережно, понятно и&nbsp;без страха&nbsp;&mdash; с&nbsp;индивидуальным планом лечения для каждого ребёнка.",
+		"Помогаем детям и&nbsp;подросткам сформировать правильный прикус и&nbsp;красивую улыбку. Бережно, понятно и&nbsp;без страха. С&nbsp;индивидуальным планом лечения для каждого ребёнка.",
 	button: {
 		title: "Записать ребёнка на приём",
 		href: APPOINTMENT_ID.id,

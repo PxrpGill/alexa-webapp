@@ -15,7 +15,7 @@ import type { OurPeopleSectionProps } from "@/widgets/our-people-section/types/o
 import type { RecommendsForChildrenProps } from "@/widgets/recommends-for-children/types/recommends-for-children.types";
 
 export const HERO_DATA: HeroProps = {
-	title: "Лечим детские зубы бережно&nbsp;&mdash; без боли и&nbsp;страха",
+	title: "Лечим детские зубы бережно. Без боли и&nbsp;страха",
 	description:
 		"Останавливаем кариес, восстанавливаем молочные и&nbsp;постоянные зубы и&nbsp;помогаем ребёнку спокойно пройти лечение.",
 	button: {
@@ -66,7 +66,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 		{
 			title: "Лечение пульпита и&nbsp;каналов",
 			description:
-				"Если воспаление дошло до&nbsp;нерва, лечим пульпит или периодонтит&nbsp;&mdash; работаем в&nbsp;коффердаме и&nbsp;под микроскопом.",
+				"Если воспаление дошло до&nbsp;нерва, лечим пульпит или периодонтит. Работаем в&nbsp;коффердаме и&nbsp;под микроскопом.",
 			poster: {
 				webp: {
 					src: "/mock/child-therapy/child-therapy-third.webp",

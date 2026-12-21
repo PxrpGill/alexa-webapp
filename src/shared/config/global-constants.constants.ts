@@ -596,7 +596,7 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 	koramagomedov: {
 		poster: {
 			webp: {
-				src: "/mock/employees/ramazan.webp",
+				src: "/mock/employees/ramazan-new.webp",
 			},
 		},
 		fullname: "Корамагомедов Рамазан Корамагомедович",
@@ -741,7 +741,7 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 	kravchenko: {
 		poster: {
 			webp: {
-				src: "/mock/employees/kravchenko.webp",
+				src: "/mock/employees/kravchenko-new.webp",
 			},
 		},
 		fullname: "Кравченко Павел Сергеевич",
@@ -973,7 +973,7 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 	markaryan: {
 		poster: {
 			webp: {
-				src: "/mock/employees/employee-12.webp",
+				src: "/mock/employees/knaryk-new.webp",
 			},
 		},
 		fullname: "Маркарян Кнарик Робертовна",
@@ -1045,7 +1045,7 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 	kornilov: {
 		poster: {
 			webp: {
-				src: "/mock/employees/employee-13.webp",
+				src: "/mock/employees/kornilov-new.webp",
 			},
 		},
 		fullname: "Корнилов Герман Валерьевич",
@@ -1218,7 +1218,7 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 	zakaryan: {
 		poster: {
 			webp: {
-				src: "/mock/employees/zakaryan.webp",
+				src: "/mock/employees/zakaryan-new.webp",
 			},
 		},
 		position: "Стоматолог-гигиенист",

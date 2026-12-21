@@ -131,7 +131,7 @@ export const ANNUAL_CARE_SECTION_MOCK: AnnualCareProgramsProps = {
 export const PREVENTION_SECTION: PreventionSectionProps = {
 	sectionHeader: {
 		title:
-			"90% стоматологических проблем можно обнаружить до&nbsp;появления боли.",
+			"90% стоматологических проблем можно обнаружить до&nbsp;появления боли",
 	},
 	content:
 		"<p>Большинство стоматологий помогают решить проблему. Мы&nbsp;помогаем не&nbsp;допустить её&nbsp;появления.</p><br /><p>Наша задача&nbsp;&mdash; выявить изменения на&nbsp;ранних стадиях и&nbsp;сохранить ваши зубы здоровыми без сложного лечения.</p>",

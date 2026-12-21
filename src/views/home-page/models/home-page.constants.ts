@@ -1,4 +1,4 @@
-import { AppointmentSchedulingProps } from "@/features/appointment-scheduling-section/types/appointment-scheduling.types";
+import type { AppointmentSchedulingProps } from "@/features/appointment-scheduling-section/types/appointment-scheduling.types";
 import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
 import type { SiteButtonProps } from "@/shared/types/button.types";
 import type { CtaSectionProps } from "@/widgets/cta-section/types/cta-section.types";
@@ -94,7 +94,7 @@ export const HERO_SLIDES: HeroSliderSectionProps = {
 			textTheme: "light",
 			title: "алекса",
 			card: {
-				title: "Лечение во&nbsp;сне. Без боли и&nbsp;страха",
+				title: "Лечение во&nbsp;сне. Без боли и&nbsp;страха.",
 				content:
 					"<p>Для тревожных малышей и&nbsp;взрослых, которым нужен бережный подход.</p><br /><p>до&nbsp;1&nbsp;часа&nbsp;&mdash; <b>15&nbsp;100&nbsp;₽</b></p><p>до&nbsp;2&nbsp;часов&nbsp;&mdash; <b>19&nbsp;400&nbsp;₽</b></p><br /><p>Проснётесь с&nbsp;красивой улыбкой и&nbsp;без воспоминаний о&nbsp;лечении</p>",
 				button: MAKE_APPOINTMENT_BUTTON,
