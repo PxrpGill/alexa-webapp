@@ -1221,6 +1221,13 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 				src: "/mock/employees/zakaryan-new.webp",
 			},
 		},
+		accreditation: [
+			{
+				webp: {
+					src: "/mock/employees/accreditation/zakaryan-accreditation.webp",
+				},
+			},
+		],
 		position: "Стоматолог-гигиенист",
 		fullname: "Закарян Анна Игоревна",
 		aboutEmployee: {
