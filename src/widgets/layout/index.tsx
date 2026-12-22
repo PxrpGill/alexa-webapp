@@ -14,7 +14,6 @@ import YandexMap from "@/widgets/yandex-map";
 import css from "./index.module.css";
 import Footer from "./ui/footer";
 import Header from "./ui/header";
-import BreadCrumbs from "./ui/header/bread-crumbs";
 import Menu from "./ui/menu";
 
 const CHILD_ROUTES: ReadonlyArray<string> = Object.values(

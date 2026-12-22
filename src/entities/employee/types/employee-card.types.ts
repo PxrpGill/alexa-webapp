@@ -20,11 +20,21 @@ export type AboutEmployeeTabContentType = {
 	content: AboutEmployeeContentType[];
 };
 
+export type WorkScheduleProps = PropsWithClassName & {
+	monday: string | null;
+	tuesday: string | null;
+	wednesday: string | null;
+	thursday: string | null;
+	friday: string | null;
+	saturday: string | null;
+};
+
 export type AboutEmployeeModalProps = PropsWithClassName &
 	Partial<ModalProps> & {
 		fullname?: string;
 		position?: string;
 		tabs?: AboutEmployeeTabType[];
+		workSchedule?: WorkScheduleProps;
 		content?: {
 			[tabKey: string]: AboutEmployeeTabContentType;
 		};

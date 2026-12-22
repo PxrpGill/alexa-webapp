@@ -1,7 +1,7 @@
 import BreakTeeth from "@/public/icons/break-teeth.svg";
 import BubblesSVG from "@/public/icons/bubbles.svg";
 import CatalogSVG from "@/public/icons/catalog.svg";
-import DashBoardSVG from "@/public/icons/dashboard.svg";
+// import DashBoardSVG from "@/public/icons/dashboard.svg";
 import DmsSVG from "@/public/icons/dms.svg";
 import DoctorSVG from "@/public/icons/doctor.svg";
 import KlinikaSVG from "@/public/icons/klinika.svg";
@@ -156,12 +156,12 @@ export const HEADER_NAVIGATION_INFO: HeaderMenuLinksType = [
 		href: SITE_NAVIGATION.vakansii,
 		IconSvg: ManSVG,
 	},
-	{
-		title: "Расписание врачей",
-		description: "Когда ведёт приём нужный специалист",
-		href: SITE_NAVIGATION.raspisanievrachej,
-		IconSvg: DashBoardSVG,
-	},
+	// {
+	// 	title: "Расписание врачей",
+	// 	description: "Когда ведёт приём нужный специалист",
+	// 	href: SITE_NAVIGATION.raspisanievrachej,
+	// 	IconSvg: DashBoardSVG,
+	// },
 	{
 		title: "Акции",
 		description: "Все действующие предложения в&nbsp;одном месте",
