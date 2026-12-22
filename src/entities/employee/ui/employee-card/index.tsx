@@ -37,24 +37,26 @@ export default function EmployeeCard({
 							dangerouslySetInnerHTML={{ __html: position }}
 						/>
 					)}
-					{aboutEmployee && (
-						<button
-							type="button"
-							onClick={onAboutButtonClick}
-							className={css.aboutButton}
-						>
-							Подробнее
-						</button>
-					)}
-					{Array.isArray(accreditation) && accreditation.length > 0 && (
-						<button
-							type="button"
-							onClick={onAccreditationButtonClick}
-							className={css.aboutButton}
-						>
-							Аккредитация
-						</button>
-					)}
+					<div className={css.controls}>
+						{aboutEmployee && (
+							<button
+								type="button"
+								onClick={onAboutButtonClick}
+								className={css.aboutButton}
+							>
+								Подробнее
+							</button>
+						)}
+						{Array.isArray(accreditation) && accreditation.length > 0 && (
+							<button
+								type="button"
+								onClick={onAccreditationButtonClick}
+								className={css.aboutButton}
+							>
+								Аккредитация
+							</button>
+						)}
+					</div>
 				</div>
 			</div>
 		</article>
