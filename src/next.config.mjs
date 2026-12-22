@@ -1,6 +1,13 @@
 const nextConfig = {
     output: 'standalone',
 
+    typescript: {
+        tsconfigPath:
+            process.env.NODE_ENV === 'production'
+                ? 'tsconfig.build.json'
+                : 'tsconfig.json',
+    },
+
     expireTime: 3600,
 
     reactCompiler: true,
