@@ -1,6 +1,6 @@
 .content {
-    @mixin responsive width, 0, 555;
-    @mixin responsive height, 0, 676;
+    @mixin responsive width, 0, 755;
+    @mixin responsive height, 0, 876;
 
     @media (max-width: $mobile) {
         width: 100%;

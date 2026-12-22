@@ -1095,6 +1095,11 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 					src: "/mock/employees/accreditation/saidgasanov.webp",
 				},
 			},
+			{
+				webp: {
+					src: "/mock/employees/accreditation/magomed-accred-2.webp",
+				},
+			},
 		],
 		aboutEmployee: {
 			tabs: [{ tabKey: "education", tabTitle: "Образование" }],
@@ -1221,6 +1226,13 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 				src: "/mock/employees/zakaryan-new.webp",
 			},
 		},
+		accreditation: [
+			{
+				webp: {
+					src: "/mock/employees/accreditation/zakaryan-accreditation.webp",
+				},
+			},
+		],
 		position: "Стоматолог-гигиенист",
 		fullname: "Закарян Анна Игоревна",
 		aboutEmployee: {
