@@ -81,7 +81,7 @@ export const SECOND_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
 
 export const THIRD_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
     textBlock: {
-        title: 'Команда профессионалов:',
+        title: 'Команда профессионалов',
         description:
             '13&nbsp;докторов с&nbsp;многолетним опытом нашей клиники в&nbsp;ответе за&nbsp;здоровье ваших зубов.',
     },
