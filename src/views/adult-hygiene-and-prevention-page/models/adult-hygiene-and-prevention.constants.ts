@@ -465,12 +465,12 @@ export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
 			{
 				beforePoster: {
 					webp: {
-						src: "/before-after/zakaryan-before-1-gig.webp",
+						src: "/before-after/zakaryan-before-1-gig-edited.webp",
 					},
 				},
 				afterPoster: {
 					webp: {
-						src: "/before-after/zakaryan-after-1-gig.webp",
+						src: "/before-after/zakaryan-after-1-gig-edited.webp",
 					},
 				},
 				beforeAlt:
