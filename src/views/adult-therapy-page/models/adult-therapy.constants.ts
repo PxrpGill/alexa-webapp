@@ -400,12 +400,12 @@ export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
 			{
 				beforePoster: {
 					webp: {
-						src: "/before-after/therapy-before.webp",
+						src: "/before-after/therapy-before-edited.webp",
 					},
 				},
 				afterPoster: {
 					webp: {
-						src: "/before-after/therapy-after.webp",
+						src: "/before-after/therapy-after-edited.webp",
 					},
 				},
 				beforeAlt: "Улыбка пациента до лечения",
