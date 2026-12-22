@@ -35,10 +35,11 @@
 }
 
 .content[class] {
-    @mixin responsive height, 900, 1100;
     @mixin responsive width, 600, 1200;
     @mixin responsive padding-bottom, 30, 40;
     @mixin responsive gap, 20, 30;
+
+    height: 90svh;
 
     display: flex;
     flex-direction: column;
