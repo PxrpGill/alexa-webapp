@@ -95,6 +95,14 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 			},
 		],
 		aboutEmployee: {
+			workSchedule: {
+				monday: "09:00–18:00",
+				tuesday: "09:00–18:00",
+				wednesday: null,
+				thursday: "09:00–18:00",
+				friday: null,
+				saturday: null,
+			},
 			tabs: [
 				{
 					tabKey: "education",
@@ -329,6 +337,14 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 			},
 		],
 		aboutEmployee: {
+			workSchedule: {
+				monday: "09:00–18:00",
+				tuesday: null,
+				wednesday: "09:00–18:00",
+				thursday: null,
+				friday: "09:00–18:00",
+				saturday: null,
+			},
 			tabs: [
 				{ tabKey: "education", tabTitle: "Образование" },
 				{ tabKey: "internship", tabTitle: "Интернатура" },
@@ -454,6 +470,14 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 		fullname: "Никитин Андрей Максимович",
 		position: "Детский врач-стоматолог",
 		aboutEmployee: {
+			workSchedule: {
+				monday: null,
+				tuesday: "09:00–18:00",
+				wednesday: "09:00–18:00",
+				thursday: "09:00–18:00",
+				friday: "09:00–18:00",
+				saturday: "09:00–18:00",
+			},
 			tabs: [
 				{ tabKey: "education", tabTitle: "Образование" },
 				{
@@ -609,6 +633,14 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 			},
 		],
 		aboutEmployee: {
+			workSchedule: {
+				monday: null,
+				tuesday: "09:00–18:00",
+				wednesday: "09:00–18:00",
+				thursday: "09:00–18:00",
+				friday: "09:00–18:00",
+				saturday: "09:00–18:00",
+			},
 			tabs: [
 				{ tabKey: "education", tabTitle: "Образование" },
 				{
@@ -678,6 +710,14 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 		fullname: "Шахназарян Эрик Каренович",
 		position: "Врач-стоматолог-хирург",
 		aboutEmployee: {
+			workSchedule: {
+				monday: null,
+				tuesday: "09:00–18:00",
+				wednesday: null,
+				thursday: "09:00–18:00",
+				friday: null,
+				saturday: "09:00–18:00",
+			},
 			tabs: [
 				{ tabKey: "education", tabTitle: "Образование" },
 				{
@@ -979,6 +1019,14 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 		fullname: "Маркарян Кнарик Робертовна",
 		position: "Врач-стоматолог-терапевт, эндодонтист",
 		aboutEmployee: {
+			workSchedule: {
+				monday: "09:00–18:00",
+				tuesday: null,
+				wednesday: "09:00–18:00",
+				thursday: null,
+				friday: "09:00–18:00",
+				saturday: null,
+			},
 			tabs: [
 				{ tabKey: "education", tabTitle: "Образование" },
 				{
@@ -1051,6 +1099,14 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 		fullname: "Корнилов Герман Валерьевич",
 		position: "Врач-стоматолог-пародонтолог",
 		aboutEmployee: {
+			workSchedule: {
+				monday: "09:00–18:00",
+				tuesday: "09:00–18:00",
+				wednesday: "09:00–18:00",
+				thursday: "09:00–18:00",
+				friday: "09:00–18:00",
+				saturday: "09:00–18:00",
+			},
 			tabs: [
 				{ tabKey: "education", tabTitle: "Образование" },
 				{
@@ -1102,6 +1158,14 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 			},
 		],
 		aboutEmployee: {
+			workSchedule: {
+				monday: null,
+				tuesday: null,
+				wednesday: null,
+				thursday: null,
+				friday: "09:00–18:00",
+				saturday: "09:00–18:00",
+			},
 			tabs: [{ tabKey: "education", tabTitle: "Образование" }],
 			content: {
 				education: {
@@ -1138,6 +1202,14 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 			},
 		],
 		aboutEmployee: {
+			workSchedule: {
+				monday: "09:00–18:00",
+				tuesday: null,
+				wednesday: "09:00–18:00",
+				thursday: null,
+				friday: "09:00–18:00",
+				saturday: null,
+			},
 			tabs: [{ tabKey: "education", tabTitle: "Образование" }],
 			content: {
 				education: {
@@ -1167,6 +1239,14 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 		fullname: "Тарасова Ярослава Игоревна",
 		position: "Детский стоматолог",
 		aboutEmployee: {
+			workSchedule: {
+				monday: null,
+				tuesday: null,
+				wednesday: null,
+				thursday: "09:00–18:00",
+				friday: null,
+				saturday: "09:00–18:00",
+			},
 			tabs: [
 				{
 					tabKey: "education",
@@ -1236,6 +1316,14 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 		position: "Стоматолог-гигиенист",
 		fullname: "Закарян Анна Игоревна",
 		aboutEmployee: {
+			workSchedule: {
+				monday: "09:00–18:00",
+				tuesday: null,
+				wednesday: "09:00–18:00",
+				thursday: "09:00–18:00",
+				friday: null,
+				saturday: null,
+			},
 			tabs: [
 				{
 					tabKey: "education",

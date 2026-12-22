@@ -32,6 +32,12 @@
     color: var(--color-gray-2);
 }
 
+.schedule  {
+    @mixin responsive --border, 1, 1;
+
+    border-bottom: var(--border) solid var(--color-gray-8);
+}
+
 .tabs {
     @mixin responsive padding-block, 10, 10;
     @mixin responsive gap, 15, 20;
