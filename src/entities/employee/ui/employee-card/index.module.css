@@ -42,6 +42,8 @@
 
     position: relative;
     overflow: hidden;
+    display: flex;
+    flex-direction: column;
 
     backdrop-filter: blur(10px);
 
@@ -54,6 +56,10 @@
         left: 0;
         opacity: 0.5;
         background: var(--color-white-0);
+    }
+
+    @media (max-width: $mobile) {
+        min-height: auto !important;
     }
 }
 
@@ -78,7 +84,6 @@
 }
 
 .position {
-    @mixin responsive padding-block-end, 4, 6;
     @mixin text-base;
 
     line-height: 1.2;
@@ -91,6 +96,7 @@
     position: relative;
     display: block;
     z-index: 11;
+    width: fit-content;
     cursor: pointer;
     color: var(--color-green-1);
     font-weight: 600;
@@ -100,4 +106,14 @@
             color: var(--color-black-1);
         }
     }
+}
+
+
+.controls {
+    @mixin responsive gap, 5, 5;
+    @mixin responsive padding-block-start, 15, 10;
+
+    justify-content: space-between;
+    margin-block-start: auto;
+    display: flex;
 }
