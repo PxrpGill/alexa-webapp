@@ -400,12 +400,82 @@ export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
 			{
 				beforePoster: {
 					webp: {
+						src: "/before-after/ramazan-before-4.webp",
+					},
+				},
+				afterPoster: {
+					webp: {
+						src: "/before-after/ramazan-after-4.webp",
+					},
+				},
+				beforeAlt: "Улыбка пациента до лечения",
+				afterAlt: "Улыбка пациента после лечения",
+			},
+			{
+				beforePoster: {
+					webp: {
+						src: "/before-after/therapy-ramazan-before-3.webp",
+					},
+				},
+				afterPoster: {
+					webp: {
+						src: "/before-after/therapy-ramazan-after-3.webp",
+					},
+				},
+				beforeAlt: "Улыбка пациента до лечения",
+				afterAlt: "Улыбка пациента после лечения",
+			},
+			{
+				beforePoster: {
+					webp: {
+						src: "/before-after/therapy-ramazan-1-before.webp",
+					},
+				},
+				afterPoster: {
+					webp: {
+						src: "/before-after/therapy-ramazan-1-after.webp",
+					},
+				},
+				beforeAlt: "Улыбка пациента до лечения",
+				afterAlt: "Улыбка пациента после лечения",
+			},
+			{
+				beforePoster: {
+					webp: {
 						src: "/before-after/therapy-before-edited.webp",
 					},
 				},
 				afterPoster: {
 					webp: {
 						src: "/before-after/therapy-after-edited.webp",
+					},
+				},
+				beforeAlt: "Улыбка пациента до лечения",
+				afterAlt: "Улыбка пациента после лечения",
+			},
+			{
+				beforePoster: {
+					webp: {
+						src: "/before-after/therapy-knarik-before.webp",
+					},
+				},
+				afterPoster: {
+					webp: {
+						src: "/before-after/therapy-knarik-after.webp",
+					},
+				},
+				beforeAlt: "Улыбка пациента до лечения",
+				afterAlt: "Улыбка пациента после лечения",
+			},
+			{
+				beforePoster: {
+					webp: {
+						src: "/before-after/therapy-knarik-before-3.webp",
+					},
+				},
+				afterPoster: {
+					webp: {
+						src: "/before-after/therapy-knarik-after-3.webp",
 					},
 				},
 				beforeAlt: "Улыбка пациента до лечения",
