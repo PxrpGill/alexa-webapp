@@ -53,6 +53,7 @@ export default function PediatricOrthodonticsPage() {
 			/>
 			<TabsFilterContentSection
 				tabsBlock={TABS_BLOCK}
+				tabsTheme="child"
 				additionalTabs={ADDITIONAL_TABS}
 				tabsContent={{
 					brackets: (

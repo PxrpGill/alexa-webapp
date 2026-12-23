@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { useIntersectionObserver } from "@/shared/hooks/use-intersection-observer";
 import AdditionalTabs from "@/shared/ui/additional-tabs";
 import { AnimationWrapper } from "@/shared/ui/animation-wrapper";
+import ChildTabsBlock from "@/shared/ui/child-tabs-block";
 import TabsBlock from "@/shared/ui/tabs-block";
 import css from "./index.module.css";
 import type { TabsFilterContentSectionProps } from "./types/tabs-filter-content-section.types";
@@ -14,6 +15,7 @@ export default function TabsFilterContentSection({
 	wrapperClassname,
 	additionalTabs,
 	tabsContent,
+	tabsTheme = "default",
 }: TabsFilterContentSectionProps) {
 	const { ref, isIntersecting } = useIntersectionObserver({ threshold: 0.3 });
 	const [activeTabKey, setActiveTabKey] = useState<string>(
@@ -31,9 +33,19 @@ export default function TabsFilterContentSection({
 	return (
 		<AnimationWrapper className={`${className}`}>
 			<div className={`${css.wrapper} ${wrapperClassname}`} ref={ref}>
-				{tabsBlock && (
+				{tabsTheme === "default" && tabsBlock && (
 					<div className="container">
 						<TabsBlock
+							{...tabsBlock}
+							className={`section ${css.tabs}`}
+							activeKey={activeTabKey}
+							setActiveKey={handleChangeTabKey}
+						/>
+					</div>
+				)}
+				{tabsTheme === "child" && tabsBlock && (
+					<div className="container">
+						<ChildTabsBlock
 							{...tabsBlock}
 							className={`section ${css.tabs}`}
 							activeKey={activeTabKey}

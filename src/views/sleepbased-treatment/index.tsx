@@ -62,6 +62,7 @@ export default function SleepbasedTreatmentPage() {
 			<TabsFilterContentSection
 				className="section"
 				tabsBlock={STATIC_TABS}
+				tabsTheme="child"
 				tabsContent={{
 					sedation: (
 						<Fragment key="sedation">

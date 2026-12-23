@@ -860,7 +860,16 @@ export const TABS_BLOCK: TabsBlockProps = {
 		{ title: "Брекеты", slug: "brackets" },
 		{ title: "Элайнеры", slug: "eliners" },
 	],
-	// withButtonsWrapper: true,
+	leftMockup: {
+		webp: {
+			src: "/mock/pediatric-orthodontics/tabs-brackets.webp",
+		},
+	},
+	rightMockup: {
+		webp: {
+			src: "/mock/pediatric-orthodontics/tabs-eliners.webp",
+		},
+	},
 };
 
 export const ADDITIONAL_TABS: AdditionalTabsProps = {

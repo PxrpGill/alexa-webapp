@@ -14,7 +14,6 @@ export default function TabsBlock({
 	className,
 	description,
 	activeKey,
-	withButtonsWrapper,
 	setActiveKey,
 }: TabsBlockProps) {
 	const handleButtonClick = useCallback(
@@ -31,7 +30,7 @@ export default function TabsBlock({
 	return (
 		<AnimationWrapper
 			as="nav"
-			className={`${css.root} ${className} ${description && css.withDescription} ${withButtonsWrapper && css.withButtonsWrapper}`}
+			className={`${css.root} ${className} ${description && css.withDescription}`}
 		>
 			<div className={css.titleBlock}>
 				{title && (
@@ -47,38 +46,36 @@ export default function TabsBlock({
 					/>
 				)}
 			</div>
-			{!withButtonsWrapper && (
-				<div className={css.tabs}>
-					{tabs.map((tab, index) => (
-						<Button
-							className={`${css.tab} ${activeKey === tab.slug && css.active} ${!tab.icon && css.withoutIcon}`}
-							type="button"
-							key={`${tab.slug}-${index}`}
-							onClick={() => handleButtonClick(tab.slug)}
-							{...(tab.icon && {
-								leftIcon: (
-									<div className={css.imageWrapper}>
-										<img
-											src={tab.icon}
-											alt="Иконка таба"
-											className={css.tabIcon}
-										/>
-									</div>
-								),
-							})}
-						>
-							{tab.title && (
-								<span
-									dangerouslySetInnerHTML={{
-										__html: tab.title,
-									}}
-									className={css.text}
-								/>
-							)}
-						</Button>
-					))}
-				</div>
-			)}
+			<div className={css.tabs}>
+				{tabs.map((tab, index) => (
+					<Button
+						className={`${css.tab} ${activeKey === tab.slug && css.active} ${!tab.icon && css.withoutIcon}`}
+						type="button"
+						key={`${tab.slug}-${index}`}
+						onClick={() => handleButtonClick(tab.slug)}
+						{...(tab.icon && {
+							leftIcon: (
+								<div className={css.imageWrapper}>
+									<img
+										src={tab.icon}
+										alt="Иконка таба"
+										className={css.tabIcon}
+									/>
+								</div>
+							),
+						})}
+					>
+						{tab.title && (
+							<span
+								dangerouslySetInnerHTML={{
+									__html: tab.title,
+								}}
+								className={css.text}
+							/>
+						)}
+					</Button>
+				))}
+			</div>
 		</AnimationWrapper>
 	);
 }

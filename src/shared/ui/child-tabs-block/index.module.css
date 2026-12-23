@@ -1,0 +1,128 @@
+.root {
+    @mixin responsive gap, 20, 20;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.titleBlock {
+    @mixin responsive border-radius, 30, 30;
+    @mixin responsive padding-block-start, 30, 65;
+    @mixin responsive padding-block-end, 30, 132;
+    @mixin responsive padding-inline, 20, 255;
+    @mixin responsive gap, 10, 10;
+
+    background-color: var(--color-blue-2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+
+    &.withoutDescription {
+        @mixin responsive padding-block, 50, 45;
+    }
+}
+
+.title,
+.description {
+    text-align: center;
+
+    @media (max-width: $mobile) {
+        text-align: start;
+    }
+}
+
+.title {
+    @mixin text-6xl;
+
+    @media (max-width: $mobile) {
+        @mixin text-3xl;
+    }
+}
+
+.description {
+    @mixin text-md;
+    @mixin responsive max-width, 0, 718;
+
+    @media (max-width: $mobile) {
+        max-width: unset;
+    }
+}
+
+.tabs {
+    @mixin responsive gap, 10, 20;
+
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    @media (max-width: $mobile) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.tab {
+    @mixin responsive border-radius, 30, 30;
+    @mixin responsive padding-block, 30, 30;
+    @mixin text-md;
+    @mixin transitionOptions;
+
+    transition-property: color, background-color;
+    font-weight: 600;
+    background-color: var(--color-white-0);
+    color: var(--color-green-1);
+
+    &.active {
+        color: var(--color-white-0);
+        background-color: var(--color-green-1);
+    }
+
+    @media (hover:hover) {
+        &:not(.active):hover {
+            background-color: var(--color-green-1);
+            color: var(--color-white-0);
+        }
+    }
+}
+
+.rightMockup[class] img,
+.rightMockup[class] {
+    @mixin responsive width, 0, 414;
+    @mixin responsive height, 0, 276;
+
+    position: absolute;
+    left: unset;
+    right: 0;
+    top: unset;
+    bottom: 0;
+
+    translate: 2% 2%;
+}
+
+.rightMockup[class] {
+    rotate: -9.42deg;
+}
+
+.leftMockup[class] {
+    rotate: 9.42deg;
+}
+
+.leftMockup[class],
+.leftMockup[class] img {
+    @mixin responsive width, 0, 414;
+    @mixin responsive height, 0, 276;
+
+    position: absolute;
+    left: 0;
+    top: unset;
+    bottom: 0;
+    translate: -2% 2%;
+}
+
+.leftMockup[class],
+.rightMockup[class] {
+    @media (max-width: $mobile) {
+        display: none;
+    }
+}
