@@ -10,4 +10,5 @@ export type TabsFilterContentSectionProps = PropsWithClassName & {
 		[tabKey: string]: ReactNode;
 	};
 	wrapperClassname?: string;
+	tabsTheme?: "child" | "default";
 };

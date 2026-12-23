@@ -1,4 +1,4 @@
-import { PictureFormatType } from "../ui/picture";
+import type { PictureFormatType } from "../ui/picture";
 import type { PropsWithClassName } from "./props-with-classname";
 
 export type TabType = {
@@ -13,7 +13,6 @@ export type TabsBlockProps = {
 	description?: string;
 	tabs?: TabType[];
 	activeKey?: string;
-	withButtonsWrapper?: boolean;
 	leftMockup?: PictureFormatType;
 	rightMockup?: PictureFormatType;
 	setActiveKey?: (arg?: string) => void;
