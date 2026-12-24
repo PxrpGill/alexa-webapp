@@ -27,7 +27,7 @@ export const HERO_DATA: HeroProps = {
 
 export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 	sectionHeader: {
-		title: "Что входит в&nbsp;детскую консультацию",
+		title: "Что входит в&nbsp;детскую консультацию?",
 		description:
 			"Первый визит проходит спокойно: врач находит подход к&nbsp;каждому ребёнку, объясняет всё простыми словами и&nbsp;в&nbsp;конце дарит сюрприз.",
 	},
@@ -65,7 +65,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 		{
 			title: "План дальнейших действий",
 			description:
-				"Если нужно лечение или дополнительная диагностика, врач объясняет, что делать и&nbsp;в&nbsp;каком порядке. Если ничего не&nbsp;требуется, так и&nbsp;скажем.",
+				"При необходимости лечения или дополнительной диагностики врач объясняет, что делать и&nbsp;в&nbsp;каком порядке. Если ничего не&nbsp;требуется, так и&nbsp;скажем.",
 			poster: {
 				webp: {
 					src: "/mock/pediatric-surgery/what-includes-services/what-includes-2.webp",
@@ -245,14 +245,14 @@ export const RECOMMENDS_FOR_CHILDREN_DATA: RecommendsForChildrenProps = {
 				"Кровоточивость, отёк, покраснение или неприятный запах изо рта.",
 		},
 		{
-			title: "Меняются молочные зубы",
+			title: "Смена молочных зубов",
 			description:
 				"Зубы начинают шататься, появляются первые постоянные зубы или есть вопросы по&nbsp;их&nbsp;прорезыванию.",
 		},
 		{
 			title: "Есть вопросы по&nbsp;прикусу",
 			description:
-				"Родителей беспокоит положение зубов, смыкание челюстей или привычки ребёнка.",
+				"Родителей беспокоит положение зубов или смыкание челюстей.",
 		},
 	],
 };
@@ -316,7 +316,7 @@ export const FIRST_VISIT_SECTION_DATA: FirstVisitSectionProps = {
 			},
 		},
 		{
-			title: "Формируем план заранее",
+			title: "Формируем план лечения заранее",
 			description:
 				"Родители понимают, какое лечение или профилактика необходимы и&nbsp;в&nbsp;какой последовательности.",
 			poster: {

@@ -94,7 +94,7 @@ export const HERO_SLIDES: HeroSliderSectionProps = {
 			textTheme: "light",
 			title: "алекса",
 			card: {
-				title: "Лечение во&nbsp;сне. Без боли и&nbsp;страха.",
+				title: "Лечение «во&nbsp;сне». Без боли и&nbsp;страха.",
 				content:
 					"<p>Для тревожных малышей и&nbsp;взрослых, которым нужен бережный подход.</p><br /><p>до&nbsp;1&nbsp;часа&nbsp;&mdash; <b>15&nbsp;100&nbsp;₽</b></p><p>до&nbsp;2&nbsp;часов&nbsp;&mdash; <b>19&nbsp;400&nbsp;₽</b></p><br /><p>Проснётесь с&nbsp;красивой улыбкой и&nbsp;без воспоминаний о&nbsp;лечении</p>",
 				button: MAKE_APPOINTMENT_BUTTON,
@@ -124,7 +124,7 @@ export const HERO_SLIDES: HeroSliderSectionProps = {
 				title:
 					"Программа лояльности для детей из&nbsp;многодетных семей и&nbsp;детей с&nbsp;особенностями",
 				content:
-					"<ul><li>Скидка&nbsp;10% на&nbsp;терапевтическое лечение</li><li>Скидка&nbsp;5% на&nbsp;лечение во&nbsp;сне</li></ul>",
+					"<ul><li>Скидка&nbsp;10% на&nbsp;терапевтическое лечение</li><li>Скидка&nbsp;5% на&nbsp;лечение «во&nbsp;сне»</li></ul>",
 				button: MAKE_APPOINTMENT_BUTTON,
 			},
 		},
@@ -190,7 +190,7 @@ export const CTA_MOCK: CtaSectionProps = {
 	},
 	title: "Кураторы рядом на&nbsp;каждом этапе лечения",
 	content:
-		"<p>Мы&nbsp;понимаем, что лечение это всегда волнение и&nbsp;множество вопросов</p><p>Поэтому вас сопровождает персональный куратор: подскажет вам, напомнит о&nbsp;приёме, поможет с&nbsp;организацией и&nbsp;всегда будет на&nbsp;связи</p>",
+		"<p>Мы&nbsp;понимаем, что лечение это всегда волнение и&nbsp;множество вопросов</p><p>Поэтому вас сопровождает персональный куратор: ответит на&nbsp;любой вопрос, напомнит о&nbsp;приёме, поможет с&nbsp;организацией и&nbsp;всегда будет на&nbsp;связи</p>",
 	description: {
 		text: "Мы&nbsp;рядом, чтобы лечение проходило спокойно, понятно и&nbsp;без лишнего стресса",
 		icon: "/icons/mini-logo.svg",
@@ -341,7 +341,7 @@ export const HEALTH_FOR_FAMILY: HealthForFamilyProps = {
 				{
 					title: "Хирургия и&nbsp;имплантация",
 					description:
-						"Удаление сложных зубов, в&nbsp;том числе восьмёрок, имплантация и&nbsp;костная пластика. Перед операцией врач проводит диагностику и&nbsp;объясняет каждый этап.",
+						"Удаление сложных зубов, в&nbsp;том числе зубов мудрости, имплантация и&nbsp;костная пластика. Перед операцией врач проводит диагностику и&nbsp;объясняет каждый этап.",
 					button: {
 						href: SITE_NAVIGATION.landyshevayaServices[
 							"hirurgiya-i-implantaciya"
@@ -359,7 +359,7 @@ export const HEALTH_FOR_FAMILY: HealthForFamilyProps = {
 				{
 					title: "Лечение &laquo;во&nbsp;сне&raquo;",
 					description:
-						"Лечение под наркозом с&nbsp;контролем анестезиолога. Подходит тем, кто сильно боится стоматолога или нуждается в&nbsp;объёмном лечении. Перед процедурой врач оценивает показания и&nbsp;противопоказания.",
+						"Лечение под наркозом с&nbsp;контролем анестезиолога-реаниматолога. Подходит тем, кто сильно боится стоматолога или нуждается в&nbsp;объёмном лечении. Перед процедурой врач оценивает показания и&nbsp;противопоказания.",
 					button: {
 						href: SITE_NAVIGATION.landyshevayaServices["lechenie-vo-sne-vz"],
 					},
@@ -440,7 +440,7 @@ export const HEALTH_FOR_FAMILY: HealthForFamilyProps = {
 				{
 					title: "Лечение &laquo;во&nbsp;сне&raquo;",
 					description:
-						"Лечение под наркозом для детей с&nbsp;сильным страхом или при объёмном лечении. Проводится по&nbsp;показаниям, с&nbsp;контролем анестезиолога и&nbsp;согласием родителей. Перед процедурой врач рассказывает, как подготовиться.",
+						"Лечение под наркозом для детей с&nbsp;сильным страхом или при объёмном лечении. Проводится по&nbsp;показаниям, с&nbsp;контролем анестезиолога и&nbsp;согласием родителей. Перед процедурой врач рассказывает, как подготовиться к лечению.",
 					button: {
 						href: SITE_NAVIGATION.landyshevayaServices["lechenie-vo-sne"],
 					},
@@ -448,7 +448,7 @@ export const HEALTH_FOR_FAMILY: HealthForFamilyProps = {
 				{
 					title: "Ортодонтия",
 					description:
-						"Раннее исправление прикуса и&nbsp;положения зубов. Если нужно, врач подберёт систему лечения и&nbsp;объяснит, когда стоит начинать.",
+						"Раннее исправление прикуса и&nbsp;положения зубов. При необходимости врач подберёт систему лечения и&nbsp;объяснит, когда стоит начинать.",
 					button: {
 						href: SITE_NAVIGATION.landyshevayaServices.ortodontiya,
 					},

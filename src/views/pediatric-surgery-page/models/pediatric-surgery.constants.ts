@@ -15,13 +15,14 @@ import type { OurPeopleSectionProps } from '@/widgets/our-people-section/types/o
 import type { RecommendsForChildrenProps } from '@/widgets/recommends-for-children/types/recommends-for-children.types';
 
 export const HERO_DATA: HeroProps = {
-    title: 'Бережно решаем хирургические проблемы для&nbsp;здорового роста и&nbsp;улыбки',
-    description:
-        'Проводим хирургическое лечение у&nbsp;детей с&nbsp;учётом возраста, особенностей развития и&nbsp;индивидуальной ситуации.',
-    button: {
-        title: 'Записать ребёнка на приём',
-        href: APPOINTMENT_ID.id,
-    },
+	title:
+		"Бережно решаем хирургические проблемы для&nbsp;здорового роста зубов и&nbsp;улыбки",
+	description:
+		"Проводим хирургическое лечение у&nbsp;детей с&nbsp;учетом возраста и&nbsp;индивидуальными особенностями.",
+	button: {
+		title: "Записать ребёнка на приём",
+		href: APPOINTMENT_ID.id,
+	},
 };
 
 export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
@@ -178,44 +179,44 @@ export const COST_OF_SERVICES: CostOfServicesProps = {
 };
 
 export const RECOMMENDS_FOR_CHILDREN_DATA: RecommendsForChildrenProps = {
-    sectionHeader: {
-        title: 'Когда ребёнку может понадобиться помощь хирурга?',
-        description:
-            'Хирургическое лечение требуется не&nbsp;только при острой боли. Иногда небольшое вмешательство помогает предотвратить более серьёзные проблемы в&nbsp;дальнейшем.',
-        mockup: '/mock/pediatric-surgery/recommend-for-children/alexik-doctor.png',
-    },
-    cards: [
-        {
-            title: 'Разрушенный молочный зуб',
-            description:
-                'Зуб невозможно восстановить консервативным лечением, и&nbsp;врач рекомендует удаление.',
-        },
-        {
-            title: 'Задержка прорезывания',
-            description:
-                'Постоянный зуб не&nbsp;может нормально прорезаться или его появлению мешают другие ткани или зубы.',
-        },
-        {
-            title: 'Сверхкомплектные зубы',
-            description:
-                'Обнаружены дополнительные зубы, которые могут мешать формированию правильного зубного ряда.',
-        },
-        {
-            title: 'Проблемы с&nbsp;уздечками',
-            description:
-                'Особенности уздечки губы или языка могут влиять на&nbsp;речь, прикус, движение языка или положение зубов.',
-        },
-        {
-            title: 'Воспаление и&nbsp;отёк',
-            description:
-                'Появились выраженная боль, отёк, припухлость или другие признаки воспаления.',
-        },
-        {
-            title: 'Травма зуба или мягких тканей',
-            description:
-                'Ребёнок получил травму зубов, губ, языка или других тканей полости рта.',
-        },
-    ],
+	sectionHeader: {
+		title: "Когда ребёнку может понадобиться помощь хирурга?",
+		description:
+			"Хирургическое лечение требуется не&nbsp;только при острой боли. Иногда небольшое вмешательство помогает предотвратить более серьёзные проблемы в&nbsp;дальнейшем.",
+		mockup: "/mock/pediatric-surgery/recommend-for-children/alexik-doctor.png",
+	},
+	cards: [
+		{
+			title: "Разрушенный молочный зуб",
+			description:
+				"Зуб невозможно восстановить консервативным лечением, и&nbsp;врач рекомендует удаление.",
+		},
+		{
+			title: "Задержка прорезывания",
+			description:
+				"Постоянный зуб не&nbsp;может прорезаться, так как его путь блокируют другие ткани или зубы.",
+		},
+		{
+			title: "Сверхкомплектные зубы",
+			description:
+				"Обнаружены зубы, которые могут мешать формированию правильного прикуса.",
+		},
+		{
+			title: "Проблемы с&nbsp;уздечками",
+			description:
+				"Особенности уздечки губы или языка могут влиять на&nbsp;речь, прикус, движение языка или положение зубов.",
+		},
+		{
+			title: "Воспаление и&nbsp;отёк",
+			description:
+				"Появились выраженная боль, отёк, припухлость или другие признаки воспаления.",
+		},
+		{
+			title: "Травма зуба или мягких тканей",
+			description:
+				"Ребёнок получил травму зубов, губ, языка или других тканей полости рта.",
+		},
+	],
 };
 
 export const FORM_DATA: AppointmentSchedulingProps = {

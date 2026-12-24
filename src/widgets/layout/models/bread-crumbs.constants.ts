@@ -45,11 +45,11 @@ export const BREAD_CRUMBS_SEGMENTS = new Map<string, string>([
     ],
     [
         SITE_NAVIGATION.landyshevayaServices['lechenie-vo-sne'].slice(14),
-        'Детское лечение во&nbsp;сне',
+        'Детское лечение «во&nbsp;сне»',
     ],
     [
         SITE_NAVIGATION.landyshevayaServices['lechenie-vo-sne-vz'].slice(14),
-        'Взрослое лечение во&nbsp;сне',
+        'Взрослое лечение «во&nbsp;сне»',
     ],
     [
         SITE_NAVIGATION.landyshevayaServices['ortodontiya'].slice(14),

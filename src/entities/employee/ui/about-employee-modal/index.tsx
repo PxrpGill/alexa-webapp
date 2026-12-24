@@ -70,8 +70,9 @@ export default function AboutEmployeeModal({
 						/>
 					)}
 					<ul className={css.tabContentList}>
-						{content[activeTabKey].content.map(
-							(tabContent, tabContentIndex) => (
+						{content[activeTabKey].content
+							.sort((a, b) => b.year - a.year)
+							.map((tabContent, tabContentIndex) => (
 								<li
 									key={`${activeTabKey}-${tabContentIndex}`}
 									className={css.paragraph}
@@ -103,8 +104,7 @@ export default function AboutEmployeeModal({
 										)}
 									</div>
 								</li>
-							),
-						)}
+							))}
 					</ul>
 				</div>
 			)}
