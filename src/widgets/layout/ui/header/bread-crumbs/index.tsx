@@ -18,7 +18,9 @@ export default function BreadCrumbs({ className }: PropsWithClassName) {
                 <span key={path}>
                     {index > 0 && <span aria-hidden="true"> / </span>}
                     {index === crumbs.length - 1 && index > 0 ? (
-                        <span aria-current="page">{name}</span>
+                        <span aria-current="page" title={name}>
+                            {name}
+                        </span>
                     ) : (
                         <Link className={css.link} href={path}>
                             {name}

@@ -11,6 +11,7 @@
     @mixin responsive padding-inline, 20, 30;
     @mixin responsive padding-block, 12, 12;
     @mixin responsive border-radius, 30, 30;
+    @mixin responsive column-gap, 0, 16;
 
     @mixin responsive --shadow-1, 10, 10;
     @mixin responsive --shadow-2, 10, 10;
@@ -50,9 +51,30 @@
 }
 
 .breadcrumbs {
+    min-width: 0;
+    display: flex;
     overflow: hidden;
-    text-overflow: ellipsis;
     white-space: nowrap;
+
+    > span {
+        flex-shrink: 0;
+
+        > [aria-hidden="true"] {
+            white-space: pre;
+        }
+    }
+
+    > span:last-child {
+        min-width: 0;
+        display: flex;
+        flex-shrink: 1;
+
+        > [aria-current="page"] {
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
 
     @media (max-width: $mobile) {
         display: none;
@@ -65,4 +87,20 @@
     min-width: 0;
     display: flex;
     align-items: center;
+}
+
+@media (min-width: $small-desktop-min) {
+    .leftPart {
+        flex: 1;
+    }
+
+    .link,
+    .divider,
+    .contactPart {
+        flex-shrink: 0;
+    }
+
+    .contactPart {
+        white-space: nowrap;
+    }
 }
