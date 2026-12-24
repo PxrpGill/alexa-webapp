@@ -63,6 +63,7 @@ export default function OurPeopleSection({
 						>
 							<EmployeeCard
 								{...employee}
+								headingLevel={title ? 3 : 2}
 								className={css.employee}
 								contentsRef={(el) => {
 									contentsRef.current[employeeIndex] = el;
@@ -91,6 +92,7 @@ export default function OurPeopleSection({
 						>
 							<EmployeeCard
 								{...employee}
+								headingLevel={title ? 3 : 2}
 								className={css.employee}
 								contentsRef={(el) => {
 									contentsRef.current[index] = el;

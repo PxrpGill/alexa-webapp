@@ -45,6 +45,7 @@
     @mixin transitionOptions;
     @mixin responsive width, 400, 760;
 
+    height: auto;
     transition-duration: 0.4s;
     left: 50%;
     top: 50%;

@@ -39,7 +39,6 @@ export const INFORMATION_NAVIGATION = {
     rekvizity: '/rekvizity',
     vrachi: '/vrachi',
     vakansii: '/vakansii',
-    raspisanievrachej: '/raspisanievrachej',
     akcii: '/akcii',
     'dokumenty-i-licenzii': '/dokumenty-i-licenzii',
     dms: '/dms',

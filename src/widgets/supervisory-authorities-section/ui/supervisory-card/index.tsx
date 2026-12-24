@@ -19,7 +19,7 @@ export default function SupervisoryCard({
     return (
         <AnimationWrapper as="article" className={`${css.root} ${className}`}>
             {title && (
-                <h5
+                <h2
                     className={css.title}
                     dangerouslySetInnerHTML={{ __html: title }}
                 />

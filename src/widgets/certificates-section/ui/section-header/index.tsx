@@ -24,7 +24,7 @@ export default function SectionHeader({
             {card && (
                 <article className={css.card}>
                     {card.title && (
-                        <h5
+                        <p
                             dangerouslySetInnerHTML={{ __html: card.title }}
                             className={css.cardTitle}
                         />

@@ -3,6 +3,7 @@
 "use client";
 
 import Link from "next/link";
+import { useId } from "react";
 import ButtonIconSVG from "@/public/icons/button-teeth.svg";
 import { handleSectionScroll } from "@/shared/helpers/handle-section-scroll";
 import Picture from "@/shared/ui/picture";
@@ -19,12 +20,14 @@ export default function DiagnosticCard({
 	contentStyle,
 	hoverElements,
 }: DiagnosticCardProps) {
+	const labelId = useId();
 	return (
 		<article className={`${css.root} ${className}`} ref={cardRef}>
 			<div className={css.wrapper}>
 				<div className={css.content} ref={contentRef} style={contentStyle}>
 					{title && (
-						<h4
+						<h3
+							id={hoverElements?.title ? undefined : labelId}
 							dangerouslySetInnerHTML={{ __html: title }}
 							className={css.title}
 						/>
@@ -43,7 +46,10 @@ export default function DiagnosticCard({
 					<div className={css.hoverBackground} />
 					{hoverElements.title && (
 						<div className={css.hoverTitle}>
-							<span dangerouslySetInnerHTML={{ __html: hoverElements.title }} />
+							<span
+								id={labelId}
+								dangerouslySetInnerHTML={{ __html: hoverElements.title }}
+							/>
 							<ButtonIconSVG className={css.icon} />
 						</div>
 					)}
@@ -52,6 +58,8 @@ export default function DiagnosticCard({
 							href={hoverElements.href}
 							onClick={handleSectionScroll}
 							className={css.link}
+							aria-labelledby={hoverElements.title || title ? labelId : undefined}
+							aria-label={hoverElements.title || title ? undefined : "Записаться на приём"}
 						/>
 					)}
 				</>

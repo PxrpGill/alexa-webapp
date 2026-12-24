@@ -50,6 +50,10 @@
 }
 
 .breadcrumbs {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
     @media (max-width: $mobile) {
         display: none;
     }
@@ -58,6 +62,7 @@
 .leftPart {
     @mixin responsive gap, 10, 20;
 
+    min-width: 0;
     display: flex;
     align-items: center;
 }

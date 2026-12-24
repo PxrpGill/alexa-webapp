@@ -36,7 +36,7 @@ export default function SectionHeader({
         <div className={`${css.root} ${className}`}>
             <div className={css.content}>
                 {title && (
-                    <h4
+                    <h2
                         dangerouslySetInnerHTML={{ __html: title }}
                         className={css.title}
                     />

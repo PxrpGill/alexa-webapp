@@ -16,7 +16,9 @@ export default function SectionHeader({
     description,
     poster,
     underDescription,
-}: SectionHeaderProps) {
+    isPageHero,
+}: SectionHeaderProps & { isPageHero: boolean }) {
+    const Heading = isPageHero ? 'h1' : 'h2';
     return (
         <AnimationWrapper as="div" className={`${css.root}`}>
             <div className={css.titleBlock}>
@@ -27,7 +29,7 @@ export default function SectionHeader({
                     />
                 )}
                 {title && (
-                    <h1
+                    <Heading
                         dangerouslySetInnerHTML={{ __html: title }}
                         className={css.title}
                     />
@@ -46,8 +48,8 @@ export default function SectionHeader({
                 {poster && (
                     <Picture
                         poster={poster}
-                        loading="eager"
-                        fetchPriority="high"
+                        loading={isPageHero ? 'eager' : 'lazy'}
+                        fetchPriority={isPageHero ? 'high' : undefined}
                     />
                 )}
             </div>

@@ -130,3 +130,8 @@
         }
     }
 }
+
+.heading {
+    @mixin h2;
+    @mixin responsive margin-block-end, 20, 32;
+}

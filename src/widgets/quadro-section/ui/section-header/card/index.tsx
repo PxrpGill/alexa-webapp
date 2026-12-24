@@ -17,7 +17,7 @@ export default function Card({
         <article className={`${css.root} ${className}`}>
             <div className={css.textContent}>
                 {title && (
-                    <h6
+                    <p
                         dangerouslySetInnerHTML={{ __html: title }}
                         className={css.title}
                     />

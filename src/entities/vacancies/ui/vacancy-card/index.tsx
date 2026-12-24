@@ -34,7 +34,7 @@ export default function VacancyCard({
             <div className={css.wrapper}>
                 <div className={css.titleBlock}>
                     {vacancy_name && (
-                        <h4
+                        <h3
                             dangerouslySetInnerHTML={{ __html: vacancy_name }}
                             className={css.title}
                         />

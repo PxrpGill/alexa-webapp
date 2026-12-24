@@ -5,6 +5,7 @@ import { PromotionPageProvider } from '@/entities/promotion/models/promotion-pag
 import { SITE_NAVIGATION } from '@/shared/config/site-navigation';
 import { buildMetadata } from '@/shared/helpers/build-metadata';
 import PromotionsPage from '@/views/promotions-page';
+import PageFrame from '@/widgets/layout/ui/page-frame';
 
 export const revalidate = 60;
 
@@ -14,8 +15,10 @@ export default async function Promotions() {
     const initialPromotions = await getAllPromotions();
 
     return (
-        <PromotionPageProvider>
-            <PromotionsPage initialPromotions={initialPromotions} />
-        </PromotionPageProvider>
+        <PageFrame route={SITE_NAVIGATION.akcii}>
+            <PromotionPageProvider>
+                <PromotionsPage initialPromotions={initialPromotions} />
+            </PromotionPageProvider>
+        </PageFrame>
     );
 }

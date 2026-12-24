@@ -85,22 +85,16 @@
     }
 }
 
-.desktopPoster[class] {
-    @media (max-width: $mobile) {
-        display: none;
-    }
-}
-
-.mobilePoster {
-    @mixin responsive height, 303;
-    @mixin responsive border-radius, 30;
-    @mixin responsive margin-block-end, 40;
-
-    position: relative;
-    overflow: hidden;
-    display: none;
+.poster {
+    position: absolute;
+    inset: 0;
 
     @media (max-width: $mobile) {
-        display: block;
+        @mixin responsive height, 303;
+        @mixin responsive border-radius, 30;
+        @mixin responsive margin-block-end, 40;
+
+        position: relative;
+        overflow: hidden;
     }
 }

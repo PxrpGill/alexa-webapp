@@ -1,3 +1,4 @@
+import { BRANCH_CONTACTS, CLINIC_EMAIL } from '@/shared/config/clinic-contacts';
 import type { DetailsSectionProps } from '@/widgets/details-section/types/details-section.types';
 
 export const DETAILS_SECTION_MOCK: DetailsSectionProps = {
@@ -29,8 +30,7 @@ export const DETAILS_SECTION_MOCK: DetailsSectionProps = {
         },
         {
             title: 'Электронная почта',
-            content:
-                "<p><a href='mailto:oooalexa@bk.ru'>oooalexa@bk.ru</a></p>",
+            content: `<p><a href='mailto:${CLINIC_EMAIL}'>${CLINIC_EMAIL}</a></p>`,
         },
         {
             title: 'ОГРН',
@@ -42,8 +42,11 @@ export const DETAILS_SECTION_MOCK: DetailsSectionProps = {
         },
         {
             title: 'Телефон',
-            content:
-                "<p><a href='tel:+7 (918) 555-02-96'>+7 (918) 555-02-96</a></p><p><a href='tel:+7 (918) 550-12-24'>+7 (918) 550-12-24</a></p>",
+            content: Object.values(BRANCH_CONTACTS)
+                .map(
+                    ({ phone }) => `<p><a href='tel:${phone}'>${phone}</a></p>`
+                )
+                .join(''),
         },
     ],
 };

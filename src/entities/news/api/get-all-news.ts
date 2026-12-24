@@ -7,10 +7,12 @@ import type { PaginationType } from '@/shared/types/pagination.types';
 
 import type { GetAllNewsResponseType } from '../types/news.types';
 
+export const NEWS_PER_PAGE = 6;
+
 export const getAllNews = cache(
     async ({
         page = 1,
-        perPage = 6,
+        perPage = NEWS_PER_PAGE,
     }: Partial<PaginationType> = {}): Promise<
         GetAllNewsResponseType | undefined
     > => {

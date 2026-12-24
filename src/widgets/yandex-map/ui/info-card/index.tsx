@@ -35,7 +35,7 @@ export default function InfoCard({
     return (
         <article className={`${css.root} ${className}`}>
             {title && (
-                <h5
+                <h2
                     dangerouslySetInnerHTML={{ __html: title }}
                     className={css.title}
                 />

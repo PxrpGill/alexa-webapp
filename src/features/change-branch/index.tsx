@@ -1,11 +1,12 @@
 /** biome-ignore-all lint/security/noDangerouslySetInnerHtml: <explanation> */
 'use client';
 
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import ArrowSVG from '@/public/icons/arrow-without-stick.svg';
 import { useLayoutContext } from '@/shared/config/layout-context';
+import { SITE_NAVIGATION } from '@/shared/config/site-navigation';
 import { BRANCH_COOKIES_VALUES } from '@/shared/hooks/set-branch-in-cookies';
 import { useOnClickOutside } from '@/shared/hooks/use-on-click-outside';
 
@@ -22,19 +23,18 @@ const BRANCHES: BranchType[] = [
     {
         name: BRANCH_COOKIES_VALUES.landyshevaya,
         title: 'Ландышевая&nbsp;104',
-        destination: '/',
+        destination: SITE_NAVIGATION.landyshevayaBase,
     },
     {
         name: BRANCH_COOKIES_VALUES.volkova,
         title: 'Волкова&nbsp;22',
-        destination: '/volkova',
+        destination: SITE_NAVIGATION.volkovaBase,
     },
 ];
 
 export default function ChangeBranch({ className }: ChangeBranchProps) {
     const { currentBranch } = useLayoutContext();
     const rootRef = useRef<HTMLDivElement | null>(null);
-    const router = useRouter();
 
     const findedBranch = useMemo(
         () => BRANCHES.find((branch) => branch.name === currentBranch),
@@ -52,11 +52,9 @@ export default function ChangeBranch({ className }: ChangeBranchProps) {
 
     useOnClickOutside(rootRef, () => toggleListOpen(false));
 
-    const handleBranchClick = (branch: BranchType) => {
+    const handleBranchNavigation = (branch: BranchType) => {
         selectBranch(branch);
         toggleListOpen(false);
-
-        router.push(branch.destination);
     };
 
     return (
@@ -68,7 +66,6 @@ export default function ChangeBranch({ className }: ChangeBranchProps) {
                 className={css.button}
                 type="button"
                 aria-expanded={isListOpen}
-                aria-haspopup="listbox"
                 onClick={() => toggleListOpen(!isListOpen)}
             >
                 <span
@@ -84,10 +81,11 @@ export default function ChangeBranch({ className }: ChangeBranchProps) {
             >
                 {BRANCHES.map((branch) => (
                     <li key={branch.name}>
-                        <button
+                        <Link
                             className={`${css.branch} ${selectedBranch === branch && css.selected}`}
-                            type="button"
-                            onClick={() => handleBranchClick(branch)}
+                            href={branch.destination}
+                            prefetch={false}
+                            onNavigate={() => handleBranchNavigation(branch)}
                             dangerouslySetInnerHTML={{ __html: branch.title }}
                         />
                     </li>

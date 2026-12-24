@@ -49,7 +49,7 @@ export const Accordion = ({
             <details className={css.details}>
                 <summary className={css.summary}>
                     {leftIcon}
-                    <h4
+                    <span
                         className={css.title}
                         dangerouslySetInnerHTML={{ __html: title }}
                     />

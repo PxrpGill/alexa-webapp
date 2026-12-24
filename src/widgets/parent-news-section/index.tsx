@@ -15,11 +15,20 @@ export default function ParentNewsSection({
     title,
     className,
     news,
+    surface = 'home',
 }: ParentNewsSectionProps) {
     const { data, fetchNextPage, hasNextPage, isFetchingNextPage } =
-        useGetAllNews({ initialData: news });
+        useGetAllNews({ initialData: news, surface });
 
-    const newsItems = data?.pages.flatMap((page) => page?.items ?? []) ?? [];
+    const seenSlugs = new Set<string>();
+    const newsItems = (
+        data?.pages.flatMap((page) => page?.items ?? []) ?? []
+    ).filter(({ slug }) => {
+        if (!slug) return true;
+        if (seenSlugs.has(slug)) return false;
+        seenSlugs.add(slug);
+        return true;
+    });
 
     return (
         <AnimationWrapper
@@ -36,13 +45,17 @@ export default function ParentNewsSection({
                 <ul className={css.list}>
                     {newsItems.map((newsCard, index) => (
                         <AnimationWrapper as="li" key={index}>
-                            <NewsCard {...newsCard} className={css.card} />
+                            <NewsCard
+                                {...newsCard}
+                                className={css.card}
+                                headingLevel={surface === 'blog' ? 2 : 3}
+                            />
                         </AnimationWrapper>
                     ))}
                 </ul>
             ) : (
                 <div className={css.empty}>
-                    <h4
+                    <p
                         className={css.emptyTitle}
                         dangerouslySetInnerHTML={{ __html: EMPTY_TITLE }}
                     />
@@ -54,7 +67,7 @@ export default function ParentNewsSection({
                     onClick={() => fetchNextPage()}
                     isLoading={isFetchingNextPage}
                 >
-                    Загрузить еще
+                    Загрузить ещё
                 </Button>
             )}
         </AnimationWrapper>

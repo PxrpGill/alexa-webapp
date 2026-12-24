@@ -1,4 +1,3 @@
-import { join } from 'node:path';
 import { SRC } from './alias-hook.mjs';
 
 process.env.NEXT_PUBLIC_SITE_URL = 'https://aleksa-dent.ru';
@@ -43,6 +42,21 @@ check('og:image есть у каждой страницы', Array.isArray(blog.o
 check('og:image ведёт на /og с заголовком', blog.openGraph?.images?.[0]?.url, `/og?title=${encodeURIComponent(PAGE_META['/blog'].title)}`);
 check('og:image размером 1200x630', `${blog.openGraph?.images?.[0]?.width}x${blog.openGraph?.images?.[0]?.height}`, '1200x630');
 check('og:image статьи берёт её заголовок', overridden.openGraph?.images?.[0]?.url, `/og?title=${encodeURIComponent('Статья про импланты')}`);
+
+const article = buildMetadata('/blog', {
+    url: '/blog/concrete-article',
+    title: 'Полный заголовок конкретной статьи без обрезания по длине',
+    description: 'Описание статьи',
+    openGraphType: 'article',
+    openGraphImage: '/media/article.webp',
+    robots: { index: false, follow: true },
+});
+check('canonical использует фактический путь записи', article.alternates.canonical, '/blog/concrete-article');
+check('og:url совпадает с canonical', article.openGraph.url, article.alternates.canonical);
+check('OG type записи', article.openGraph.type, 'article');
+check('OG image записи', article.openGraph.images[0].url, '/media/article.webp');
+check('директивы индексации записи', article.robots?.index, false);
+check('общая картинка для динамического URL без постера', buildMetadata('/blog', { url: '/blog?page=2' }).openGraph.images[0].url, '/opengraph-image');
 
 console.log(failures ? `\nПРОВАЛЕНО: ${failures}` : '\nВсе проверки пройдены');
 process.exit(failures ? 1 : 0);

@@ -57,7 +57,7 @@ export default function Hero({
 				<div
 					className={`${css.posterWrapper} ${disablePosterOverflow && css.disablePosterOverflow} ${posterWrapperClassname}`}
 				>
-					{poster && <Picture poster={poster} />}
+					{poster && <Picture poster={poster} loading="eager" fetchPriority="high" />}
 				</div>
 				{alternativePicture}
 			</div>

@@ -18,7 +18,7 @@ export default function DocumentCard({
     return (
         <article className={`${css.root} ${className}`}>
             {title && (
-                <h5
+                <h2
                     dangerouslySetInnerHTML={{ __html: title }}
                     className={css.title}
                 />

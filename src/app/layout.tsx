@@ -22,7 +22,7 @@ import {
     TITLE_TEMPLATE,
 } from '@/shared/config/seo/seo.constants';
 import YaMetrika from '@/shared/config/seo/ya-metrika';
-import { toJsonLd } from '@/shared/helpers/to-json-ld';
+import JsonLd from '@/shared/ui/json-ld';
 import Layout from '@/widgets/layout';
 
 // Панель cookie приходит в разметке видимой, иначе она проявляется уже после
@@ -42,7 +42,6 @@ export const metadata: Metadata = {
         type: 'website',
         locale: OG_LOCALE,
         siteName: SITE_NAME,
-        url: '/',
         title: DEFAULT_TITLE,
         description: DEFAULT_DESCRIPTION,
     },
@@ -64,12 +63,7 @@ export default async function RootLayout({
                         __html: HIDE_ACCEPTED_COOKIES_PANEL,
                     }}
                 />
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{
-                        __html: toJsonLd(ORGANIZATION_JSON_LD),
-                    }}
-                />
+                <JsonLd value={ORGANIZATION_JSON_LD} />
                 <ReactQueryCustomProvider>
                     <Layout>{children}</Layout>
                 </ReactQueryCustomProvider>

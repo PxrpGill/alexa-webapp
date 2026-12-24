@@ -13,3 +13,5 @@ export type PageMeta = {
     isAbsoluteTitle?: boolean;
     isNoIndex?: boolean;
 };
+
+export type Breadcrumb = { path: string; name: string };

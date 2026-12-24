@@ -9,7 +9,7 @@ export default function ModalTitleBlock() {
 
     return (
         <div className={css.root}>
-            <h6
+            <h2
                 dangerouslySetInnerHTML={{
                     __html: selectedPromotion?.title ?? '',
                 }}

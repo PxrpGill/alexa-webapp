@@ -20,7 +20,7 @@ export default function PromoCard({
     return (
         <article className={`${css.root} ${className} ${css[theme]}`}>
             {title && (
-                <h5
+                <h3
                     dangerouslySetInnerHTML={{ __html: title }}
                     className={css.title}
                 />

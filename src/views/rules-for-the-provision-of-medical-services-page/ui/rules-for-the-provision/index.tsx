@@ -30,7 +30,7 @@ export default function RulesForTheProvision({
                     <li key={index}>
                         <article className={css.card}>
                             {card.title && (
-                                <h4
+                                <h3
                                     dangerouslySetInnerHTML={{
                                         __html: card.title,
                                     }}

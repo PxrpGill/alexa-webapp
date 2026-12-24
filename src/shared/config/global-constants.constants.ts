@@ -3,9 +3,11 @@ import type { InfoCardProps } from "@/widgets/yandex-map/ui/info-card";
 
 import type { SiteButtonProps } from "../types/button.types";
 
+import { BRANCH_CONTACTS, mapBranchContacts } from "./clinic-contacts";
+
 export const MOBILE_PHONE = {
-	landyshevaya: "+7 (918) 555-02-96",
-	volkova: "+7 (918) 550-12-24",
+	landyshevaya: BRANCH_CONTACTS.landyshevaya.phone,
+	volkova: BRANCH_CONTACTS.volkova.phone,
 };
 export const TELEGRAM = "https://t.me/+79185550296";
 export const MAX =
@@ -18,19 +20,11 @@ export const SMARTWIDGETS_SCRIPT_URL = "https://res.smartwidgets.ru/app.js";
 export const SMARTWIDGETS_APP_KEY = "e4d0a894db39dde4f68222d90f09bc8a";
 
 export const YANDEX_MAP_TITLE = "Наши контакты";
-export const YANDEX_MAP_CONTENT =
-	"<p><b>Режим работы:</b></p><p>Понедельник&nbsp;&mdash; Пятница: с&nbsp;9:00 до&nbsp;19:00</p><p>Суббота: с&nbsp;9:00 до&nbsp;18:00</p><br /><p><b>Наш Адрес:</b></p><p>Аксайский р-н, п. Янтарный, ул. Ландышевая, д.&nbsp;104</p>";
-
 export const YANDEX_MAP_INFO_CARD: InfoCardProps = {
 	title: "Наши филиалы",
 	branches: [
 		{
-			locality: "Поселок Янтарный",
-			title: "ул. Ландышевая, д.&nbsp;104",
-			workSchedule:
-				"Пн - пт&nbsp;с&nbsp;9:00 до&nbsp;19:00, суббота с&nbsp;9:00 до&nbsp;18:00",
-			phone: MOBILE_PHONE.landyshevaya,
-			cords: [47.286561, 39.828901],
+			...mapBranchContacts("landyshevaya"),
 			gallery: [
 				{
 					webp: {
@@ -55,11 +49,7 @@ export const YANDEX_MAP_INFO_CARD: InfoCardProps = {
 			],
 		},
 		{
-			locality: "Ростов-на-Дону",
-			title: "ул. Волкова, д.&nbsp;22",
-			workSchedule: "Пн - пт&nbsp;с&nbsp;9:00 до&nbsp;18:00",
-			phone: MOBILE_PHONE.volkova,
-			cords: [47.283248, 39.720142],
+			...mapBranchContacts("volkova"),
 			gallery: [
 				{
 					webp: {

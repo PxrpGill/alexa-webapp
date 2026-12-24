@@ -42,7 +42,4 @@ export const OG_LOCALE = 'ru_RU';
 export const YA_METRIKA_ID =
     process.env.NEXT_PUBLIC_YA_METRIKA_ID?.trim() ?? '';
 
-// Содержательная часть title: суффикс шаблона занимает 24 символа
-// из ~60 видимых в выдаче.
-export const META_TITLE_MAX_LENGTH = 36;
 export const META_DESCRIPTION_MAX_LENGTH = 160;
