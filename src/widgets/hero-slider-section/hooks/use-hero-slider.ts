@@ -4,7 +4,7 @@ import { useLayoutContext } from "@/shared/config/layout-context";
 
 import type { HeroSliderSectionProps } from "../types/hero-slider-section.types";
 
-const AUTOPLAY_INTERVAL = 6_500;
+const AUTOPLAY_INTERVAL = 10_000;
 
 export const useHeroSlider = (slides: HeroSliderSectionProps["slides"]) => {
 	const { isAppointmentModalOpen } = useLayoutContext();
