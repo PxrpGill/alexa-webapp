@@ -17,7 +17,7 @@ import type { RecommendsForChildrenProps } from "@/widgets/recommends-for-childr
 export const HERO_DATA: HeroProps = {
 	title: "Лечим детские зубы бережно. Без боли и&nbsp;страха",
 	description:
-		"Останавливаем кариес, восстанавливаем молочные и&nbsp;постоянные зубы и&nbsp;помогаем ребёнку спокойно пройти лечение.",
+		"Останавливаем кариозный процесс, восстанавливаем молочные и&nbsp;постоянные зубы, помогаем ребёнку спокойно пройти лечение.",
 	button: {
 		title: "Записать ребёнка на приём",
 		href: APPOINTMENT_ID.id,
@@ -27,9 +27,9 @@ export const HERO_DATA: HeroProps = {
 
 export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 	sectionHeader: {
-		title: "Что включает детская терапия",
+		title: "Что включает детская терапия?",
 		description:
-			"Детская терапия&nbsp;&mdash; это лечение кариеса и&nbsp;его осложнений у&nbsp;молочных и&nbsp;постоянных зубов. Врач подбирает метод так, чтобы сохранить зуб до&nbsp;естественной смены и&nbsp;не&nbsp;навредить зачатку постоянного.",
+			"Детская терапия&nbsp;&mdash; это лечение кариеса и&nbsp;его осложнений у&nbsp;молочных и&nbsp;постоянных зубов. Врач подбирает метод так, чтобы сохранить зуб до&nbsp;физиологической смены и&nbsp;не&nbsp;навредить зачатку постоянного зуба.",
 	},
 	cards: [
 		{
@@ -56,7 +56,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 		{
 			title: "Лечение кариеса",
 			description:
-				"Убираем поражённые ткани и&nbsp;восстанавливаем форму зуба пломбой или коронкой, чтобы он&nbsp;полноценно жевал до&nbsp;смены.",
+				"Убираем пораженные ткани и&nbsp;реставрируем форму зуба пломбой или коронкой, восстанавливая функцию жевания.",
 			poster: {
 				webp: {
 					src: "/mock/child-therapy/child-therapy-second.webp",
@@ -64,7 +64,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 			},
 		},
 		{
-			title: "Лечение пульпита и&nbsp;каналов",
+			title: "Эндодонтическое лечение каналов",
 			description:
 				"Если воспаление дошло до&nbsp;нерва, лечим пульпит или периодонтит. Работаем в&nbsp;коффердаме и&nbsp;под микроскопом.",
 			poster: {
@@ -110,7 +110,7 @@ export const RECOMMENDS_FOR_CHILDREN_DATA: RecommendsForChildrenProps = {
 		{
 			title: "Реакция на&nbsp;холодное и&nbsp;сладкое",
 			description:
-				"Ребёнок отказывается от&nbsp;мороженого или жуёт только одной стороной.",
+				"Ребёнок испытывает дискомфорт при употреблении холодных или сладких продуктов, старается жевать на&nbsp;одной стороне.",
 		},
 		{
 			title: "Скол или травма зуба",
@@ -118,14 +118,14 @@ export const RECOMMENDS_FOR_CHILDREN_DATA: RecommendsForChildrenProps = {
 				"Зуб откололся после падения или удара&nbsp;&mdash; важно проверить, не&nbsp;задет&nbsp;ли нерв.",
 		},
 		{
-			title: "Дырка или остаток зуба",
+			title: "Разрушенный зуб или черная точка",
 			description:
 				"В&nbsp;зубе видно углубление, застревает еда или от&nbsp;зуба осталась только часть.",
 		},
 		{
 			title: "Отёк или шишка на&nbsp;десне",
 			description:
-				"Десна припухла, покраснела или рядом с&nbsp;зубом появился бугорок&nbsp;&mdash; это признак гнойного процесса.",
+				"Десна припухла, покраснела или рядом с&nbsp;зубом появился бугорок&nbsp;&mdash; это признак воспалительного процесса.",
 		},
 	],
 };

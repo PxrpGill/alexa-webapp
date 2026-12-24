@@ -12,7 +12,7 @@ export type AboutEmployeeTabType = {
 export type AboutEmployeeContentType = {
 	title: string;
 	description?: string;
-	year?: number;
+	year: number;
 };
 
 export type AboutEmployeeTabContentType = {

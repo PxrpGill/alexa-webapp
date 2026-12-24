@@ -1,5 +1,5 @@
 /** Сколько держится кадр-картинка, если у неё не задан свой duration */
-export const STORY_IMAGE_DURATION = 7000;
+export const STORY_IMAGE_DURATION = 12_000;
 
 /** Ключ localStorage со списком id просмотренных групп */
 export const VIEWED_STORIES_KEY = 'aleksa-viewed-stories';
