@@ -191,21 +191,21 @@ export const FIFTH_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
 			"Вместо традиционных слепков используем современный внутриротовой сканер Dentsply Sirona. Он&nbsp;создает высокоточную 3D-модель зубов за&nbsp;несколько минут, делая диагностику комфортнее и&nbsp;повышая точность будущих реставраций.",
 	},
 	posters: [
-		{
-			webp: {
-				src: "/mock/adult-orthopedics/fourth-slider/1-slide.webp",
-			},
-		},
+		// {
+		// 	webp: {
+		// 		src: "/mock/adult-orthopedics/fourth-slider/1-slide.webp",
+		// 	},
+		// },
 		{
 			webp: {
 				src: "/mock/adult-orthopedics/fourth-slider/2-slide.webp",
 			},
 		},
-		{
-			webp: {
-				src: "/mock/adult-orthopedics/fourth-slider/3-slide.webp",
-			},
-		},
+		// {
+		// 	webp: {
+		// 		src: "/mock/adult-orthopedics/fourth-slider/3-slide.webp",
+		// 	},
+		// },
 	],
 };
 
