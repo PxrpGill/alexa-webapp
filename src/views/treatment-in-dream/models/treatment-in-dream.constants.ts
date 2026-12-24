@@ -412,10 +412,10 @@ export const WHY_CHOOSE_US: WhyChooseUsProps = {
 
 export const SECOND_QUADRO: QuadroSectionProps = {
     sectionHeader: {
-        title: 'Рассрочка на&nbsp;лечение во&nbsp;сне&nbsp;&mdash; удобные условия для вашего комфорта!',
+        title: 'Рассрочка на&nbsp;лечение «во&nbsp;сне»&nbsp;&mdash; удобные условия для вашего комфорта!',
         card: {
             description:
-                '<p>В&nbsp;нашей стоматологии теперь доступна рассрочка на&nbsp;лечение во&nbsp;сне:</p><br /><ul><li>Первоначальный взнос: <b>всего 50%</b></li><li>Срок рассрочки: <b>6&nbsp;месяцев</b></li><li>Дальнейшая оплата: равными частями без переплат</li></ul>',
+                '<p>В&nbsp;нашей стоматологии теперь доступна рассрочка на&nbsp;лечение «во&nbsp;сне»:</p><br /><ul><li>Первоначальный взнос: <b>всего 50%</b></li><li>Срок рассрочки: <b>6&nbsp;месяцев</b></li><li>Дальнейшая оплата: равными частями без переплат</li></ul>',
             button: {
                 title: 'Ознакомиться с акциями',
                 href: SITE_NAVIGATION.akcii,

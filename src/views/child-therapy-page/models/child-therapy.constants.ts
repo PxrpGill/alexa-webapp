@@ -143,7 +143,7 @@ export const FIRST_VISIT_SECTION_DATA: FirstVisitSectionProps = {
 		{
 			title: "Без боли",
 			description:
-				"Современная анестезия и&nbsp;&mdash; по&nbsp;показаниям&nbsp;&mdash; седация или лечение во&nbsp;сне под контролем анестезиолога.",
+				"Современная анестезия и&nbsp;&mdash; по&nbsp;показаниям&nbsp;&mdash; седация или лечение «во&nbsp;сне» под контролем анестезиолога.",
 			poster: {
 				webp: {
 					src: "/mock/pediatric-dental-consultation/first-visit/first-card.webp",

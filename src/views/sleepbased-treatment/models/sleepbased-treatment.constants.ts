@@ -35,9 +35,9 @@ export const HERO_DATA: HeroProps = {
 
 export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 	sectionHeader: {
-		title: "Что включает лечение во&nbsp;сне",
+		title: "Что включает лечение «во&nbsp;сне»",
 		description:
-			"Лечение во&nbsp;сне&nbsp;&mdash; это не&nbsp;отдельная процедура, а&nbsp;способ обезболивания. Что именно подойдёт ребёнку, решает врач: седация закисью азота для первых визитов или наркоз, когда работы много, а&nbsp;малыш не&nbsp;готов сидеть в&nbsp;кресле.",
+			"Лечение «во&nbsp;сне»&nbsp;&mdash; это не&nbsp;отдельная процедура, а&nbsp;способ обезболивания. Что именно подойдёт ребёнку, решает врач: седация закисью азота для первых визитов или наркоз, когда работы много, а&nbsp;малыш не&nbsp;готов сидеть в&nbsp;кресле.",
 	},
 	cards: [
 		{
@@ -53,7 +53,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 		{
 			title: "Приём анестезиолога",
 			description:
-				"Анестезиолог&#8209;реаниматолог осматривает ребёнка, расспрашивает о&nbsp;здоровье и&nbsp;аллергии, назначает анализы и&nbsp;подбирает препарат с&nbsp;дозировкой по&nbsp;весу.",
+				"Анестезиолог&#8209;реаниматолог осматривает ребёнка, расспрашивает о&nbsp;здоровье и&nbsp;аллергии у&nbsp;родителей, назначает анализы и&nbsp;подбирает препарат с&nbsp;дозировкой по&nbsp;весу.",
 			cardType: "vertical-alexik",
 			poster: {
 				original: {
@@ -74,7 +74,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 		{
 			title: "Наркоз &laquo;Севоран&raquo;",
 			description:
-				"Ребёнок спит всю процедуру. Подходит, когда нужно вылечить сразу несколько зубов или малыш совсем не&nbsp;даёт себя осмотреть.",
+				"Ребёнок находится в&nbsp;состоянии медикоментозного сна. Подходит, когда нужно вылечить сразу несколько зубов или малыш совсем не&nbsp;даёт себя осмотреть.",
 			poster: {
 				webp: {
 					src: "/mock/treatment-in-dream/child-sleepbasement-third.webp",
@@ -84,7 +84,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 		{
 			title: "Пробуждение и&nbsp;рекомендации",
 			description:
-				"Ребёнок просыпается в&nbsp;клинике под присмотром анестезиолога. Домой отпускаем, когда врач убедится, что всё в&nbsp;порядке, и&nbsp;объяснит родителям, как пройдёт остаток дня.",
+				"Ребёнок просыпается в&nbsp;клинике под присмотром анестезиолога. Домой отпускаем, когда врач убедится, что всё в&nbsp;порядке, и&nbsp;объяснит родителям, как пройдёт остаток дня и&nbsp;даст рекомендации.",
 			cardType: "horizontal-alexik",
 			poster: {
 				original: {
@@ -97,14 +97,14 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 
 export const RECOMMENDS_FOR_CHILDREN_DATA: RecommendsForChildrenProps = {
 	sectionHeader: {
-		title: "Когда ребёнку подойдёт лечение во&nbsp;сне?",
+		title: "Когда ребёнку подойдёт «лечение во&nbsp;сне»?",
 		description:
 			"Сон нужен не&nbsp;всем&nbsp;&mdash; решение принимает врач после осмотра. Но&nbsp;есть ситуации, в&nbsp;которых обычное лечение в&nbsp;кресле почти невозможно.",
 		mockup: "/mock/pediatric-surgery/recommend-for-children/alexik-doctor.png",
 	},
 	cards: [
 		{
-			title: "Страх стоматолога",
+			title: "Страх лечения",
 			description:
 				"Ребёнок плачет, закрывает рот и&nbsp;не&nbsp;даёт себя осмотреть, даже если ничего не&nbsp;болит.",
 		},
@@ -114,9 +114,9 @@ export const RECOMMENDS_FOR_CHILDREN_DATA: RecommendsForChildrenProps = {
 				"Лечить нужно сразу несколько зубов: во&nbsp;сне мы&nbsp;успеваем всё за&nbsp;один визит вместо пяти&ndash;шести приёмов.",
 		},
 		{
-			title: "Совсем маленький возраст",
+			title: "Возраст до&nbsp;3&nbsp;лет",
 			description:
-				"Малышу 1&ndash;3&nbsp;года, он&nbsp;ещё не&nbsp;понимает просьб врача и&nbsp;не&nbsp;может усидеть на&nbsp;месте.",
+				"Ребёнку тяжело усидеть спокойно и&nbsp;выполнять инструкции врача.",
 		},
 		{
 			title: "Неудачный первый опыт",
@@ -137,7 +137,7 @@ export const RECOMMENDS_FOR_CHILDREN_DATA: RecommendsForChildrenProps = {
 };
 
 export const HOW_IT_WORKS_SLIDER: Omit<HowItWorksSliderProps, "className"> = {
-	title: "Как проходит лечение во&nbsp;сне?",
+	title: "Как проходит «лечение во&nbsp;сне»?",
 	slides: [
 		{
 			title: "Консультация стоматолога",
@@ -152,7 +152,7 @@ export const HOW_IT_WORKS_SLIDER: Omit<HowItWorksSliderProps, "className"> = {
 		{
 			title: "Осмотр анестезиолога и&nbsp;анализы",
 			description:
-				"Анестезиолог&#8209;реаниматолог расспрашивает о&nbsp;перенесённых болезнях, прививках и&nbsp;аллергии, назначает анализы и&nbsp;ЭКГ.<br /><br /> Без этого обследования лечение во&nbsp;сне мы&nbsp;не&nbsp;проводим.",
+				"Анестезиолог&#8209;реаниматолог расспрашивает о&nbsp;перенесённых болезнях, прививках и&nbsp;аллергии, назначает анализы и&nbsp;ЭКГ.<br /><br /> Без этого обследования лечение «во&nbsp;сне» мы&nbsp;не&nbsp;проводим.",
 			poster: {
 				webp: {
 					src: "/mock/hygiene-and-preventation/slider/2-slide.webp",
@@ -354,7 +354,7 @@ export const COST_OF_SERVICES: CostOfServicesProps = {
 };
 
 export const CTA_HELP_SECTION: CtaHelpSectionProps = {
-	title: "Рассрочка на&nbsp;лечение во&nbsp;сне",
+	title: "Рассрочка на&nbsp;лечение «во&nbsp;сне»",
 	description:
 		"Первоначальный взнос&nbsp;&mdash; 50%, остаток равными частями на&nbsp;6&nbsp;месяцев и&nbsp;без переплат. Условия расскажем на&nbsp;консультации.",
 	button: {
@@ -464,7 +464,7 @@ export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
 		afterLabel: "После",
 	},
 	descriptionCard: {
-		title: "Как меняется улыбка ребёнка после&nbsp;лечения",
+		title: "Как меняется состояние зубов ребёнка после лечения",
 		description:
 			"Потяните ползунок, чтобы сравнить снимки одного пациента до&nbsp;и&nbsp;после.",
 	},
@@ -489,10 +489,10 @@ export const SEVORAN_ORTHO_HOW_IT_WORKS: OrthoHowItWorksProps = {
 	leftLabel: "Как работает седация?",
 	rightLabel: "Преимущества седации:",
 	description:
-		"Закись азота, или &laquo;веселящий газ&raquo;, поступает через специальную маску и&nbsp;вызывает чувство расслабленности и&nbsp;лёгкой эйфории. Ребёнок не&nbsp;испытывает страха и&nbsp;беспокойства, оставаясь в&nbsp;сознании. Быстрое усвоение и&nbsp;выведение: Закись азота легко усваивается организмом и&nbsp;быстро выводится после процедуры без каких‑либо негативных последствий.",
+		"Закись азота, или &laquo;веселящий газ&raquo;, поступает через специальную маску и&nbsp;вызывает чувство расслабленности и&nbsp;лёгкой эйфории. Ребёнок не&nbsp;испытывает страха и&nbsp;беспокойства, оставаясь в&nbsp;сознании. Закись азота легко усваивается организмом и&nbsp;быстро выводится после процедуры без каких‑либо негативных последствий.",
 	chips: [
 		"Быстрое восстановление",
-		"Ребенок быстро приходит в&nbsp;сознание и&nbsp;возвращается к&nbsp;своей обычной жизни",
+		"Ребенок быстро возвращается к&nbsp;своему обычному состоянию",
 		"Ребенок не&nbsp;акцентирует свое внимание на&nbsp;манипуляциях врача",
 	],
 };
@@ -518,7 +518,7 @@ export const SEVORAN_STEPS_SECTION: StepsSectionProps = {
 		},
 		{
 			title:
-				"Через специальную маску поступает смесь кислорода с&nbsp;добавлением закиси азота. Для каждого пациента индивидуально подбирается оптимальная концентрация. Уже спустя некоторое время возникает успокаивающее воздействие.",
+				"Через специальную маску поступает смесь кислорода с&nbsp;добавлением закиси азота. Для каждого пациента индивидуально подбирается оптимальная концентрация. Спустя некоторое время газ оказывает успокаювающее воздействие.",
 		},
 		{
 			title:
@@ -532,7 +532,7 @@ export const NARKOZ_STEPS_SECTION: StepsSectionProps = {
 	steps: [
 		{
 			title:
-				"В&nbsp;спокойной атмосфере врач и&nbsp;сестра&nbsp;&mdash; анестезист говорят о&nbsp;всех важных моментах и&nbsp;подготавливают вашего ребенка к&nbsp;процедуре.",
+				"В&nbsp;спокойной атмосфере врач и&nbsp;сестра&#8209;анестезист говорят о&nbsp;всех важных моментах и&nbsp;подготавливают вашего ребенка к&nbsp;процедуре.",
 		},
 		{
 			title:
@@ -540,26 +540,22 @@ export const NARKOZ_STEPS_SECTION: StepsSectionProps = {
 		},
 		{
 			title:
-				"Ребенок находится в&nbsp;спокойном и&nbsp;безопасном состоянии глубокого наркоза, пока врач проводит лечение.",
+				"Ребенок находится в&nbsp;спокойном и&nbsp;безопасном состоянии наркоза, пока врач проводит лечение.",
 		},
 		{
 			title:
 				"После завершения лечения подача газа прекращается, и&nbsp;ребенок быстро приходит в&nbsp;сознание.",
 		},
-		{
-			title:
-				"Пробуждение происходит постепенно, и&nbsp;ребенок возвращается к&nbsp;своему обычному состоянию.",
-		},
-		{
-			button: {
-				title: "Записаться на приём",
-				href: APPOINTMENT_ID.id,
-			},
-			mockup: {
-				webp: {
-					src: "/mock/pediatric-surgery/hero-mobile.webp",
-				},
-			},
-		},
+		// {
+		// 	button: {
+		// 		title: "Записаться на приём",
+		// 		href: APPOINTMENT_ID.id,
+		// 	},
+		// 	mockup: {
+		// 		webp: {
+		// 			src: "/mock/pediatric-surgery/hero-mobile.webp",
+		// 		},
+		// 	},
+		// },
 	],
 };
