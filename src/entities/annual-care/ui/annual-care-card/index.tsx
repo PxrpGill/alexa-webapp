@@ -36,7 +36,7 @@ export default function AnnualCareCard({
             <div className={css.titleWrapper}>
                 <div className={css.titleBlock}>
                     {title && (
-                        <h4
+                        <h3
                             dangerouslySetInnerHTML={{ __html: title }}
                             className={css.title}
                         />

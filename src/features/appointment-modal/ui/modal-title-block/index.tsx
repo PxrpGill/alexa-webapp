@@ -7,7 +7,7 @@ import css from './index.module.css';
 export default function ModalTitleBlock() {
     return (
         <div className={css.root}>
-            <h6
+            <h2
                 dangerouslySetInnerHTML={{
                     __html: APPOINTMENT_MODAL_TITLE_BLOCK.title,
                 }}

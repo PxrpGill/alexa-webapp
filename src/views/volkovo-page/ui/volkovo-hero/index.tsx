@@ -1,5 +1,4 @@
 /** biome-ignore-all lint/performance/noImgElement: intentional suppression */
-/** biome-ignore-all lint/a11y/useAltText: intentional suppression */
 
 'use client';
 
@@ -54,14 +53,18 @@ export default function VolkovoHero({ className }: PropsWithClassName) {
                 src={TEETH_BRUSH_SRC}
                 loading="eager"
                 fetchPriority="high"
-                aria-label="Зубная щетка"
+                alt=""
+                width={784}
+                height={1330}
             />
             <img
                 className={`${css.downer} ${isAnimate && css.animate}`}
                 fetchPriority="high"
                 src={TEETH_BRUSH_SRC}
                 loading="eager"
-                aria-label="Зубная щетка"
+                alt=""
+                width={784}
+                height={1330}
             />
         </AnimationWrapper>
     );

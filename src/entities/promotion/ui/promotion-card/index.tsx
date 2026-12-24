@@ -29,7 +29,7 @@ export default function PromotionCard({
             <div className={css.content}>
                 <div className={css.textContent}>
                     {title && (
-                        <h5
+                        <h2
                             dangerouslySetInnerHTML={{ __html: title }}
                             className={css.title}
                         />

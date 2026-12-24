@@ -74,8 +74,10 @@
     @mixin responsive padding-inline, 20, 20;
 
     transition-property: color, background-color;
-    flex-shrink: 0;
+    display: block;
     width: 100%;
+    text-align: center;
+    white-space: nowrap;
 
     @media (hover:hover) {
         &:hover {

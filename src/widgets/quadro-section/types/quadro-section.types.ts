@@ -27,5 +27,6 @@ export type SectionHeaderProps = {
 
 export type QuadroSectionProps = {
     sectionHeader?: SectionHeaderProps;
+    isPageHero?: boolean;
 } & PropsWithClassName &
     SectionContentProps;

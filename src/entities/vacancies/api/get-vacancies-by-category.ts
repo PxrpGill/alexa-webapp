@@ -16,7 +16,10 @@ import type { VacanciesListResponseType } from '../types/vacancies-list.types';
  * аргументов, и объектный литерал давал бы промах кеша на каждом вызове.
  */
 export const getVacanciesByCategory = cache(
-    async (category?: string): Promise<VacanciesListResponseType> => {
+    async (
+        category?: string,
+        strict = false
+    ): Promise<VacanciesListResponseType> => {
         try {
             const response = await apiInstance.get(
                 API_URLS.getAvailableVacancies,
@@ -26,6 +29,7 @@ export const getVacanciesByCategory = cache(
             return response.data as VacanciesListResponseType;
         } catch (error) {
             handleFetchError(error);
+            if (strict) throw error;
 
             return { total: 0, results: [], categories: [] };
         }

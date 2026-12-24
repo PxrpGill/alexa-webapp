@@ -22,7 +22,7 @@ export default function CostOfServicesCard({
             <div className={css.contentPart}>
                 <div className={css.titleBlock}>
                     {title && (
-                        <h5
+                        <h3
                             dangerouslySetInnerHTML={{ __html: title }}
                             className={css.title}
                         />

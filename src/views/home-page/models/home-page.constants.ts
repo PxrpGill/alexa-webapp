@@ -31,6 +31,10 @@ export const HERO_SLIDES: HeroSliderSectionProps = {
 				button: MAKE_APPOINTMENT_BUTTON,
 			},
 			poster: {
+				width: 4080,
+				height: 1920,
+				mobileWidth: 1672,
+				mobileHeight: 941,
 				webp: {
 					src: "/mock/home/hero-slider/smile-banner.webp",
 					mobile: "/mock/home/hero-slider/smile-banner-mobile.webp",
@@ -211,26 +215,31 @@ export const FIRST_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
 	},
 	posters: [
 		{
+			alt: "Стоматологическое кресло и оборудование в кабинете клиники",
 			webp: {
 				src: "/mock/home/first-slider/first-slide-desktop.webp",
 			},
 		},
 		{
+			alt: "Специалист помогает пациенту занять положение у стоматологического томографа",
 			webp: {
 				src: "/mock/home/first-slider/second-slide-desktop.webp",
 			},
 		},
 		{
+			alt: "Стоматологическое кресло, лампа и инструменты в кабинете клиники",
 			webp: {
 				src: "/mock/home/first-slider/third-slide-desktop.webp",
 			},
 		},
 		{
+			alt: "Стоматологический микроскоп над креслом пациента",
 			webp: {
 				src: "/mock/home/first-slider/fourth-slide-desktop.webp",
 			},
 		},
 		{
+			alt: "Стоматологический микроскоп крупным планом",
 			webp: {
 				src: "/mock/home/first-slider/fifth-slide-desktop.webp",
 			},

@@ -62,7 +62,13 @@ export default function PromotionHero({
                 </Button>
             </div>
             <div className={css.imageWrapper}>
-                {banner && <Picture poster={banner} />}
+                {banner && (
+                    <Picture
+                        poster={banner}
+                        loading="eager"
+                        fetchPriority="high"
+                    />
+                )}
             </div>
         </AnimationWrapper>
     );

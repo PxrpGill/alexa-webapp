@@ -19,7 +19,7 @@ export default function PriceCard({
     return (
         <article className={`${css.root} ${className}`}>
             {title && (
-                <h6
+                <h3
                     dangerouslySetInnerHTML={{ __html: title }}
                     className={css.title}
                 />

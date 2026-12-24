@@ -27,7 +27,7 @@ export default function FactoidCard({
     return (
         <AnimationWrapper as="article" className={`${css.root}`}>
             {title && (
-                <h5
+                <h3
                     className={css.title}
                     dangerouslySetInnerHTML={{ __html: title }}
                 />

@@ -26,7 +26,7 @@ export default function SectionContent({
                     />
                 )}
                 {title && (
-                    <h5
+                    <h3
                         dangerouslySetInnerHTML={{ __html: title }}
                         className={css.title}
                     />

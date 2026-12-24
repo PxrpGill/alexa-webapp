@@ -1,44 +1,37 @@
 import type { MetadataRoute } from 'next';
 
-import { getAllNews } from '@/entities/news/api/get-all-news';
+import { getAllPublishedNews } from '@/entities/news/api/get-all-published-news';
+import { getIndexablePromotions } from '@/entities/promotion/api/get-indexable-promotions';
 import { getAllVacancyCards } from '@/entities/vacancies/api/get-all-vacancies';
 import { PAGE_META } from '@/shared/config/seo/page-meta.constants';
-import { SITE_URL } from '@/shared/config/seo/seo.constants';
 import { SITE_NAVIGATION } from '@/shared/config/site-navigation';
+import { canonicalUrl } from '@/shared/helpers/canonical-url';
 
-export const revalidate = 3600;
-
-const EXCLUDED_ROUTES: ReadonlyArray<string> = [SITE_NAVIGATION.letter];
+// Общий expireTime равен часу. Более ранняя ревалидация позволяет
+// отдавать предыдущую карту, пока Next обновляет её в фоне.
+export const revalidate = 900;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const lastModified = new Date();
-
-    const staticEntries = Object.keys(PAGE_META)
-        .filter((route) => !EXCLUDED_ROUTES.includes(route))
-        .map((route) => ({
-            url: `${SITE_URL}${route === '/' ? '' : route}`,
-            lastModified,
-            priority: route === '/' ? 1 : 0.7,
-        }));
-
-    const [news, vacancies] = await Promise.all([
-        getAllNews(),
-        getAllVacancyCards(),
+    const [news, promotions, vacancies] = await Promise.all([
+        getAllPublishedNews(),
+        getIndexablePromotions(),
+        getAllVacancyCards(true),
     ]);
+    const entries = new Map<string, MetadataRoute.Sitemap[number]>();
+    const add = (path: string, priority: number) => {
+        const url = canonicalUrl(path);
+        entries.set(url, { url, priority });
+    };
 
-    const newsEntries = (news?.items ?? [])
-        .filter((item) => Boolean(item.slug))
-        .map((item) => ({
-            url: `${SITE_URL}${SITE_NAVIGATION.blog}/${item.slug}`,
-            lastModified,
-            priority: 0.5,
-        }));
+    for (const [route, metadata] of Object.entries(PAGE_META)) {
+        if (!metadata.isNoIndex) add(route, route === '/' ? 1 : 0.7);
+    }
 
-    const vacancyEntries = vacancies.map((item) => ({
-        url: `${SITE_URL}${SITE_NAVIGATION.vakansii}/${item.slug}`,
-        lastModified,
-        priority: 0.5,
-    }));
+    for (const { slug } of news) add(`${SITE_NAVIGATION.blog}/${slug}`, 0.5);
+    for (const { slug } of promotions)
+        add(`${SITE_NAVIGATION.akcii}/${slug}`, 0.5);
+    for (const { slug } of vacancies)
+        add(`${SITE_NAVIGATION.vakansii}/${slug}`, 0.5);
 
-    return [...staticEntries, ...newsEntries, ...vacancyEntries];
+    return [...entries.values()];
 }

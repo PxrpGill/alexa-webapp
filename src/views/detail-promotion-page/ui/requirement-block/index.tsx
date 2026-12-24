@@ -22,7 +22,7 @@ export default function RequirementBlock({
         >
             <div className={css.wrapper}>
                 {title && (
-                    <h4
+                    <h3
                         dangerouslySetInnerHTML={{ __html: title }}
                         className={css.title}
                     />

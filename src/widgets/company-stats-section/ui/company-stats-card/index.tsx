@@ -18,7 +18,7 @@ export default function CompanyStatsCard({
                     {icon && (
                         <img src={icon} alt="Иконка" className={css.icon} />
                     )}
-                    <h6
+                    <p
                         className={css.title}
                         dangerouslySetInnerHTML={{ __html: title }}
                     />

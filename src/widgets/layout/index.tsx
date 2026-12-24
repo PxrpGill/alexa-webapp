@@ -13,7 +13,6 @@ import YandexMap from "@/widgets/yandex-map";
 
 import css from "./index.module.css";
 import Footer from "./ui/footer";
-import Header from "./ui/header";
 import Menu from "./ui/menu";
 
 const CHILD_ROUTES: ReadonlyArray<string> = Object.values(
@@ -35,7 +34,6 @@ export default function Layout({ children }: PropsWithChildren) {
 
 	return (
 		<LayoutProvider>
-			<Header />
 			{children}
 			<Menu />
 			<YandexMap infoCard={YANDEX_MAP_INFO_CARD} className={css.yandexMap} />

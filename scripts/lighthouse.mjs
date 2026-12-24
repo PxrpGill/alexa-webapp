@@ -16,7 +16,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-import { getAllRoutes } from './routes.mjs';
+import { getAllRoutes, NOINDEX_ROUTES } from './routes.mjs';
 
 // Зависимости лежат в src/node_modules (корень npm-проекта — src/),
 // а скрипт живёт в scripts/, поэтому резолвим их вручную.
@@ -26,8 +26,14 @@ const requireFromSrc = createRequire(
 const importFromSrc = (specifier) =>
     import(pathToFileURL(requireFromSrc.resolve(specifier)).href);
 
-const chromeLauncher = await importFromSrc('chrome-launcher');
-const { default: lighthouse, desktopConfig } = await importFromSrc('lighthouse');
+const [chromeLauncher, lighthouseModule] = await Promise.all([
+    importFromSrc('chrome-launcher'),
+    importFromSrc('lighthouse'),
+]).catch((error) => {
+    console.error(`Не удалось загрузить зависимости Lighthouse. Выполните pnpm install из src/. ${error.message}`);
+    process.exit(1);
+});
+const { default: lighthouse, desktopConfig } = lighthouseModule;
 
 const BASE = process.env.BASE_URL ?? 'http://localhost:3000';
 
@@ -58,7 +64,8 @@ const threshold = Number(option('threshold', '90'));
 const runs = Number(option('runs', '3'));
 const only = option('only', '');
 const repoRoot = path.join(import.meta.dirname, '..');
-const reportsDir = path.join(repoRoot, '.lighthouse', profile);
+const reportsDir = process.env.LIGHTHOUSE_REPORTS_DIR ??
+    path.join(repoRoot, '.lighthouse', profile);
 
 /** Chrome ищем по CHROME_PATH, иначе — первый установленный из известных. */
 const resolveChromePath = () => {
@@ -85,7 +92,7 @@ const median = (values) => {
 };
 
 const slugify = (route) =>
-    route === '/' ? 'index' : route.replace(/^\/|\/$/g, '').replace(/\//g, '_');
+    route === '/' ? 'index' : route.replace(/^\/|\/$/g, '').replace(/[^a-zA-Z0-9_-]+/g, '_');
 
 async function ensureServerIsUp() {
     let html;
@@ -226,7 +233,7 @@ try {
         }
 
         const below = CATEGORIES.filter(
-            ([id]) => scores[id] < threshold
+            ([id]) => (id !== 'seo' || !NOINDEX_ROUTES.has(route)) && scores[id] < threshold
         ).map(([id, short]) => `${short} ${scores[id]}`);
 
         if (below.length) problems.push(`${route}: ${below.join(', ')}`);

@@ -25,7 +25,7 @@ export default function VolkovoPage() {
 		<main>
 			<VolkovoHero className="section" />
 			<CtaGreen {...GREEN_CTA} className="section" />
-			<QuadroSection className="section" {...QAUDRO_MOCK} />
+			<QuadroSection className="section" {...QAUDRO_MOCK} isPageHero={false} />
 			<PreventionSection {...PREVENTION_SECTION} className="section" />
 			<StomatologyProgram {...STOMATOLOGY_PROGRAM} className="section" />
 			<AnnualCarePrograms className="section" {...ANNUAL_CARE_SECTION_MOCK} />

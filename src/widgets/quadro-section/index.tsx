@@ -7,10 +7,11 @@ export default function QuadroSection({
     className,
     sectionHeader,
     cards,
+    isPageHero = true,
 }: QuadroSectionProps) {
     return (
         <section className={`${css.root} ${className} container`}>
-            <SectionHeader {...sectionHeader} />
+            <SectionHeader {...sectionHeader} isPageHero={isPageHero} />
             <SectionContent cards={cards} />
         </section>
     );

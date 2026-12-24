@@ -8,6 +8,7 @@ export type NewsCardProps = {
     poster?: PictureFormatType;
     slug?: string;
     previewPoster?: PictureFormatType;
+    headingLevel?: 2 | 3;
 } & PropsWithClassName;
 
 export type SingleNewsProps = NewsCardProps & {

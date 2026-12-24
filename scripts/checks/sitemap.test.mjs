@@ -1,28 +1,78 @@
-import { join } from 'node:path';
-import { SRC } from './alias-hook.mjs';
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
 
-// Бэкенд заведомо мёртв: порт 9 (discard) никто не слушает.
-process.env.API_URL = 'http://127.0.0.1:9';
-process.env.NEXT_PUBLIC_API_URL = 'http://127.0.0.1:9';
+import { SRC } from './alias-hook.mjs';
+import { startSeoFixture } from './seo-api-fixture.mjs';
+
+const { server, state, url } = await startSeoFixture();
+process.env.API_URL = url;
 
 const { default: sitemap } = await import(`${SRC}/app/sitemap.ts`);
+const { PAGE_META } = await import(`${SRC}/shared/config/seo/page-meta.constants.ts`);
+const { SITE_URL } = await import(`${SRC}/shared/config/seo/seo.constants.ts`);
+const { getSingleNews } = await import(`${SRC}/entities/news/api/get-single-news.ts`);
+const { getDetailPromotion } = await import(`${SRC}/entities/promotion/api/get-detail-promotion.ts`);
+const { getDetailVacancyBySlug } = await import(`${SRC}/shared/api/get-detail-vacancy.ts`);
 
-let failures = 0;
-const check = (name, actual, expected) => {
-    const ok = actual === expected;
-    if (!ok) failures++;
-    console.log(`${ok ? 'pass' : 'FAIL'} ${name}${ok ? '' : `: получено ${JSON.stringify(actual)}, ожидалось ${JSON.stringify(expected)}`}`);
-};
+test('sitemap полностью генерируется или отклоняет неудачную ревалидацию', async (context) => {
+    try {
+        await context.test('включает все страницы и категории, отбрасывает невалидные slug и дубликаты', async () => {
+            state.articles[2].slug = state.articles[0].slug;
+            state.articles[10].slug = '../invalid';
+            state.articles[11].slug = undefined;
+            state.promotions.push(state.promotions[0]);
 
-const entries = await sitemap();
+            const entries = await sitemap();
+            const paths = entries.map(({ url }) => new URL(url).pathname);
+            const staticCount = Object.values(PAGE_META).filter((meta) => !meta.isNoIndex).length;
 
-check('карта построена, а не брошено исключение', Array.isArray(entries), true);
-check('34 статических записи', entries.length, 34);
-check('нет /letter', entries.some((e) => e.url.includes('/letter')), false);
-check('нет динамических записей при мёртвом API', entries.some((e) => /\/blog\/|\/vakansii\//.test(e.url)), false);
-check('главная без хвостового слеша', entries[0].url, 'https://aleksa-dent.ru');
-check('у главной приоритет 1', entries[0].priority, 1);
-check('у внутренних приоритет 0.7', entries[1].priority, 0.7);
+            assert.deepEqual(state.requestedPages, [1, 2, 3]);
+            assert.equal(paths.length, staticCount + 11 + 1 + 2);
+            assert.equal(paths.length, new Set(paths).size);
+            assert.equal(entries[0].url, SITE_URL);
+            assert.equal(entries[0].priority, 1);
+            assert.ok(entries.every(({ lastModified }) => lastModified === undefined));
+            for (const route of ['/blog/test-statya-7', '/blog/test-statya-14', '/akcii/test-akciya', '/vakansii/test-vakansiya-2']) {
+                assert.ok(paths.includes(route), route);
+            }
+            for (const route of ['/letter', '/raspisanievrachej', '/akcii/expired', '/akcii/inactive', '/akcii/future']) {
+                assert.ok(!paths.includes(route), route);
+            }
+        });
 
-console.log(failures ? `\nПРОВАЛЕНО: ${failures}` : '\nВсе проверки пройдены');
-process.exit(failures ? 1 : 0);
+        await context.test('повторяет временный сбой на следующей странице и отклоняет неполный sitemap', async (subtest) => {
+            subtest.mock.method(console, 'error', () => {});
+            state.requestedPages.length = 0;
+            state.failPage = 2;
+            await assert.rejects(sitemap, (error) => error.response?.status === 503);
+            assert.deepEqual(state.requestedPages, [1, 2, 2]);
+            state.failPage = undefined;
+        });
+
+        await context.test('404 списка отличается от 404 отсутствующей записи', async () => {
+            state.failPage = 3;
+            state.failStatus = 404;
+            await assert.rejects(sitemap, /incomplete blog list/);
+            state.failPage = undefined;
+            assert.equal(await getSingleNews('missing'), undefined);
+            assert.equal(await getDetailPromotion('missing'), undefined);
+            assert.equal(await getDetailVacancyBySlug('missing'), undefined);
+        });
+
+        await context.test('сбой категории вакансий отклоняет весь sitemap', async () => {
+            state.failCategory = 'staff';
+            await assert.rejects(sitemap, (error) => error.response?.status === 404);
+            state.failCategory = undefined;
+        });
+
+        await context.test('успешный пустой API допускает только статические URL', async () => {
+            state.articles = [];
+            state.promotions = [];
+            state.vacancies = [];
+            const entries = await sitemap();
+            assert.ok(entries.every(({ url }) => PAGE_META[new URL(url).pathname]));
+        });
+    } finally {
+        await new Promise((resolve) => server.close(resolve));
+    }
+});

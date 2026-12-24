@@ -12,11 +12,13 @@ export default function TextBlock({
     description,
     className,
     withButton,
-}: TextBlockProps) {
+    headingLevel,
+}: TextBlockProps & { headingLevel: 2 | 3 }) {
+    const Heading = headingLevel === 2 ? 'h2' : 'h3';
     return (
         <article className={`${css.root} ${className}`.trim()}>
             {title && (
-                <h2
+                <Heading
                     dangerouslySetInnerHTML={{ __html: title }}
                     className={css.title}
                 />

@@ -1,70 +1,78 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 
-import { getAllPromotions } from '@/entities/promotion/api/get-all-promotions';
 import { getDetailPromotion } from '@/entities/promotion/api/get-detail-promotion';
-import {
-    META_DESCRIPTION_MAX_LENGTH,
-    META_TITLE_MAX_LENGTH,
-} from '@/shared/config/seo/seo.constants';
+import { getIndexablePromotions } from '@/entities/promotion/api/get-indexable-promotions';
+import { META_DESCRIPTION_MAX_LENGTH } from '@/shared/config/seo/seo.constants';
 import { SITE_NAVIGATION } from '@/shared/config/site-navigation';
 import { buildMetadata } from '@/shared/helpers/build-metadata';
+import { isRouteSlug } from '@/shared/helpers/is-route-slug';
 import { normalizeMetaText } from '@/shared/helpers/normalize-meta-text';
+import { describeOgImage, seoImage } from '@/shared/helpers/seo-image';
 import DetailPromotionPage from '@/views/detail-promotion-page';
+import PageFrame from '@/widgets/layout/ui/page-frame';
 
-type DetailPromotionParams = {
-    params: Promise<{ slug: string }>;
-};
+type DetailPromotionProps = { params: Promise<{ slug: string }> };
+const route = SITE_NAVIGATION.akcii;
 
 export const revalidate = 60;
 
-export const generateStaticParams = async () => {
-    const promotions = await getAllPromotions();
+export async function generateStaticParams() {
+    return (await getIndexablePromotions()).map(({ slug }) => ({ slug }));
+}
 
-    if (!promotions?.length) return [];
-
-    return promotions
-        .filter((promotion) => Boolean(promotion.slug))
-        .map((promotion) => ({ slug: promotion.slug as string }));
-};
-
-export const generateMetadata = async ({
-    params,
-}: DetailPromotionParams): Promise<Metadata> => {
-    const { slug } = await params;
+const loadPromotion = cache(async (slug: string) => {
+    if (!isRouteSlug(slug)) notFound();
     const promotion = await getDetailPromotion(slug);
+    if (!promotion) notFound();
 
-    const title = normalizeMetaText(
-        promotion?.hero?.title,
-        META_TITLE_MAX_LENGTH
-    );
-    const description = normalizeMetaText(
-        promotion?.hero?.description ?? undefined,
-        META_DESCRIPTION_MAX_LENGTH
-    );
-    const url = `${SITE_NAVIGATION.akcii}/${slug}`;
-    const base = buildMetadata(SITE_NAVIGATION.akcii, {
-        ...(title ? { title } : {}),
-        ...(description ? { description } : {}),
+    const title =
+        normalizeMetaText(promotion.hero.title) ?? slug.replace(/[-_]+/g, ' ');
+    const description =
+        normalizeMetaText(
+            promotion.hero.description,
+            META_DESCRIPTION_MAX_LENGTH
+        ) ??
+        normalizeMetaText(
+            promotion.detail?.content ?? promotion.detail_content,
+            META_DESCRIPTION_MAX_LENGTH
+        ) ??
+        `${title} — условия акции стоматологии «Алекса».`;
+
+    return { promotion, title, description, path: `${route}/${slug}` };
+});
+
+export async function generateMetadata({
+    params,
+}: DetailPromotionProps): Promise<Metadata> {
+    const { slug } = await params;
+    const { promotion, title, description, path } = await loadPromotion(slug);
+    return buildMetadata(route, {
+        url: path,
+        title,
+        description,
+        openGraphImage: describeOgImage(seoImage(promotion.hero.banner), title),
     });
-
-    return {
-        ...base,
-        alternates: { canonical: url },
-        openGraph: {
-            ...base.openGraph,
-            url,
-        },
-    };
-};
+}
 
 export default async function DetailPromotion({
     params,
-}: DetailPromotionParams) {
+}: DetailPromotionProps) {
     const { slug } = await params;
-    const initialDetailPromotion = await getDetailPromotion(slug);
+    const { promotion, title, path } = await loadPromotion(slug);
 
-    if (!initialDetailPromotion) return notFound();
-
-    return <DetailPromotionPage {...initialDetailPromotion} />;
+    return (
+        <PageFrame route={route} current={{ path, name: title }}>
+            <DetailPromotionPage
+                {...promotion}
+                hero={{
+                    ...promotion.hero,
+                    title: normalizeMetaText(promotion.hero.title)
+                        ? promotion.hero.title
+                        : title,
+                }}
+            />
+        </PageFrame>
+    );
 }

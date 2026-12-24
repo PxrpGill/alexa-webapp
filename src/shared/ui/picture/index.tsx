@@ -13,6 +13,11 @@ export type PictureFormatDataType = {
 
 export type PictureFormatType = {
     [x: string]: any;
+    alt?: string;
+    width?: number;
+    height?: number;
+    mobileWidth?: number;
+    mobileHeight?: number;
     original?: PictureFormatDataType;
     webp?: PictureFormatDataType;
     avif?: PictureFormatDataType;
@@ -82,7 +87,14 @@ export default function Picture({
         }
     }, []);
 
-    const isSkeletonVisible = !withoutSkeleton && !isLoaded;
+    const revealImmediately =
+        withoutSkeleton || (loading === 'eager' && fetchPriority === 'high');
+    const isSkeletonVisible = !revealImmediately && !isLoaded;
+    const formats = [
+        { type: 'image/avif', image: poster.avif },
+        { type: 'image/webp', image: poster.webp },
+        { type: undefined, image: poster.original },
+    ];
 
     return (
         <picture
@@ -90,68 +102,49 @@ export default function Picture({
                 .filter(Boolean)
                 .join(' ')}
         >
-            {poster.avif && (
-                <>
-                    {poster.avif.mobile && (
+            {formats.map(
+                ({ type, image }) =>
+                    image?.mobile && (
                         <source
-                            srcSet={poster.avif.mobile}
-                            type="image/avif"
+                            key={type ?? 'original'}
+                            type={type}
+                            srcSet={image.mobile}
                             media="(max-width: 767px)"
+                            width={poster.mobileWidth}
+                            height={poster.mobileHeight}
                         />
-                    )}
-                    {poster.avif.src && (
-                        <source srcSet={poster.avif.src} type="image/avif" />
-                    )}
-                </>
+                    )
             )}
-            {poster.webp && (
-                <>
-                    {poster.webp.mobile && (
+            {formats.map(
+                ({ type, image }) =>
+                    image?.src && (
                         <source
-                            type="image/webp"
-                            srcSet={poster.webp.mobile}
-                            media="(max-width: 767px)"
+                            key={type ?? 'original'}
+                            type={type}
+                            srcSet={image.src}
                         />
-                    )}
-                    {poster.webp.src && (
-                        <source type="image/webp" srcSet={poster.webp.src} />
-                    )}
-                </>
-            )}
-            {poster.original && (
-                <>
-                    {poster.original.mobile && (
-                        <source
-                            srcSet={poster.original.mobile}
-                            media="(max-width: 767px)"
-                        />
-                    )}
-                    {poster.original.src && (
-                        <source srcSet={poster.original.src} />
-                    )}
-                </>
+                    )
             )}
             <img
                 ref={imgRef}
                 className={
-                    withoutSkeleton ? css.img : `${css.img} ${css.imgReveal}`
+                    revealImmediately ? css.img : `${css.img} ${css.imgReveal}`
                 }
                 src={
                     poster?.avif?.src ||
                     poster?.webp?.src ||
                     poster?.original?.src ||
+                    poster?.avif?.mobile ||
+                    poster?.webp?.mobile ||
                     poster?.original?.mobile ||
                     undefined
                 }
-                // Ни одна точка вызова не передавала alt, и все 65 картинок
-                // на главной получали одинаковую английскую подпись. Для
-                // оформительских изображений правильный alt — пустой.
-                alt={alt ?? ''}
+                alt={alt ?? poster.alt ?? ''}
                 fetchPriority={fetchPriority}
                 loading={loading ?? 'lazy'}
                 decoding={decoding ?? 'async'}
-                width={width}
-                height={height}
+                width={width ?? poster.width}
+                height={height ?? poster.height}
                 // Ошибка тоже снимает скелетон: иначе битая картинка
                 // анимировалась бы бесконечно.
                 onLoad={handleLoaded}

@@ -36,7 +36,11 @@ export default function TitleDescriptionSlider({
                 </div>
             )}
             <div className={`${css.wrapper} ${css[textBlockPosition]}`}>
-                <TextBlock {...textBlock} className={css.text} />
+                <TextBlock
+                    {...textBlock}
+                    className={css.text}
+                    headingLevel={title ? 3 : 2}
+                />
                 <Slider posters={posters} className={css.slider} />
             </div>
         </AnimationWrapper>

@@ -23,9 +23,9 @@ export default function Menu() {
             contentClassName={`${css.root} ${isMenuOpen && css.open} container`}
         >
             <ChangeBranch className={css.changeBranch} />
-            <div className={css.wrap}>
+            <nav className={css.wrap} aria-label="Меню сайта">
                 <MainTabs key={currentBranch} {...menuContent} />
-            </div>
+            </nav>
         </Modal>
     );
 }

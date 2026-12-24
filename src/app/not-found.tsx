@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import ErrorPage from '@/views/error-page';
+import PageFrame from '@/widgets/layout/ui/page-frame';
 
 export const metadata: Metadata = {
     title: 'Страница не найдена',
@@ -8,5 +9,9 @@ export const metadata: Metadata = {
 };
 
 export default function NotFound() {
-    return <ErrorPage status={404} />;
+    return (
+        <PageFrame>
+            <ErrorPage status={404} />
+        </PageFrame>
+    );
 }

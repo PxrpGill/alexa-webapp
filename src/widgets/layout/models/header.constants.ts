@@ -156,12 +156,6 @@ export const HEADER_NAVIGATION_INFO: HeaderMenuLinksType = [
 		href: SITE_NAVIGATION.vakansii,
 		IconSvg: ManSVG,
 	},
-	// {
-	// 	title: "Расписание врачей",
-	// 	description: "Когда ведёт приём нужный специалист",
-	// 	href: SITE_NAVIGATION.raspisanievrachej,
-	// 	IconSvg: DashBoardSVG,
-	// },
 	{
 		title: "Акции",
 		description: "Все действующие предложения в&nbsp;одном месте",

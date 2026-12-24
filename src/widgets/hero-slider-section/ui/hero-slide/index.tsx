@@ -23,34 +23,38 @@ export default function HeroSlide({
     return (
         <div className={`${css.root} ${className}`}>
             {visiblePoster && (
-                <div className={css.mobilePoster}>
+                <div className={css.poster}>
                     <Picture
                         poster={visiblePoster}
                         loading={isPriority ? 'eager' : 'lazy'}
-                        fetchPriority={isPriority ? 'high' : 'auto'}
+                        fetchPriority={isPriority ? 'high' : undefined}
                     />
                 </div>
             )}
             <div className={`${css.titleBlock} ${css[textTheme]}`}>
-                {subtitle && (
-                    <p
-                        dangerouslySetInnerHTML={{ __html: subtitle }}
+                {subtitle && isPriority ? (
+                    <h1
                         className={css.subtitle}
+                        dangerouslySetInnerHTML={{ __html: subtitle }}
                     />
+                ) : (
+                    subtitle && (
+                        <p
+                            className={css.subtitle}
+                            dangerouslySetInnerHTML={{ __html: subtitle }}
+                        />
+                    )
                 )}
                 {title &&
-                    // h1 должен быть один на страницу: слайдов несколько,
-                    // поэтому заголовком первого слайда и ограничиваемся,
-                    // остальные — обычные абзацы с теми же стилями.
-                    (isPriority ? (
+                    (isPriority && !subtitle ? (
                         <h1
-                            dangerouslySetInnerHTML={{ __html: title }}
                             className={css.title}
+                            dangerouslySetInnerHTML={{ __html: title }}
                         />
                     ) : (
                         <p
-                            dangerouslySetInnerHTML={{ __html: title }}
                             className={css.title}
+                            dangerouslySetInnerHTML={{ __html: title }}
                         />
                     ))}
                 {legend && (
@@ -61,14 +65,6 @@ export default function HeroSlide({
                 )}
             </div>
             {card && <SlideCard {...card} className={css.card} />}
-            {visiblePoster && (
-                <Picture
-                    poster={visiblePoster}
-                    className={css.desktopPoster}
-                    loading={isPriority ? 'eager' : 'lazy'}
-                    fetchPriority={isPriority ? 'high' : 'auto'}
-                />
-            )}
         </div>
     );
 }

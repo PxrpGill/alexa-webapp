@@ -17,26 +17,31 @@ export const FIRST_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
     },
     posters: [
         {
+            alt: 'Стоматологическое кресло и оборудование в кабинете клиники',
             webp: {
                 src: '/mock/home/first-slider/first-desktop.webp',
             },
         },
         {
+            alt: 'Специалист помогает пациенту занять положение у стоматологического томографа',
             webp: {
                 src: '/mock/home/first-slider/second-desktop.webp',
             },
         },
         {
+            alt: 'Стоматологическое кресло, лампа и инструменты в кабинете клиники',
             webp: {
                 src: '/mock/home/first-slider/third-desktop.webp',
             },
         },
         {
+            alt: 'Стоматологический микроскоп над креслом пациента',
             webp: {
                 src: '/mock/home/first-slider/fourth-desktop.webp',
             },
         },
         {
+            alt: 'Стоматологический микроскоп крупным планом',
             webp: {
                 src: '/mock/home/first-slider/fifth-desktop.webp',
             },

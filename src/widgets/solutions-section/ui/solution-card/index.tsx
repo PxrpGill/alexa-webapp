@@ -23,7 +23,7 @@ export default function SolutionCard({
 			</div>
 			<div className={css.content}>
 				{title && (
-					<h5
+					<h3
 						dangerouslySetInnerHTML={{ __html: title }}
 						className={css.title}
 					/>

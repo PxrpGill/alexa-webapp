@@ -22,7 +22,7 @@ export default function VacancyResponsibilities({
         >
             <div className={css.wrapper}>
                 {title && (
-                    <h4
+                    <h2
                         dangerouslySetInnerHTML={{ __html: title }}
                         className={css.title}
                     />
