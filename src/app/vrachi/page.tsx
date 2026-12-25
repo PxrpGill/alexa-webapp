@@ -15,7 +15,7 @@ export const metadata: Metadata = buildMetadata(SITE_NAVIGATION.vrachi);
 export default async function Doctors() {
 	const [initialDoctors] = await Promise.all([getEmployees()]);
 
-	if (!initialDoctors) return notFound;
+	if (!initialDoctors) return notFound();
 
 	return (
 		<PageFrame route={SITE_NAVIGATION.vrachi}>
