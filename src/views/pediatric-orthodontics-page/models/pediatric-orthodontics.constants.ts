@@ -44,7 +44,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 				"Зубы стоят тесно и&nbsp;заходят друг за&nbsp;друга. Создаём место, пока челюсть растёт.",
 			poster: {
 				webp: {
-					src: "/mock/pediatric-orthodontics/child-orthodontics-first.webp",
+					src: "/mock/pediatric-orthodontics/first-kravchenko.webp",
 				},
 			},
 		},
@@ -65,7 +65,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 				"Челюсти смыкаются неверно, из-за этого страдают функции жевания, дыхания и&nbsp;речи. Направляем рост челюстей и&nbsp;приводим прикус к&nbsp;правильному смыканию.",
 			poster: {
 				webp: {
-					src: "/mock/pediatric-orthodontics/child-orthopedics-second.webp",
+					src: "/mock/pediatric-orthodontics/second-kravchenko.webp",
 				},
 			},
 		},
