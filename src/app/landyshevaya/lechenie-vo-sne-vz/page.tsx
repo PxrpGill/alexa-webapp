@@ -1,22 +1,27 @@
-import type { Metadata } from 'next';
-
-import { SITE_NAVIGATION } from '@/shared/config/site-navigation';
-import { buildMetadata } from '@/shared/helpers/build-metadata';
-import TreatmentInDreamPage from '@/views/treatment-in-dream';
-import PageFrame from '@/widgets/layout/ui/page-frame';
+import type { Metadata } from "next";
+import { getAllPromotions } from "@/entities/promotion/api/get-all-promotions";
+import { RELATION_SLUGS } from "@/shared/config/global-constants.constants";
+import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
+import { buildMetadata } from "@/shared/helpers/build-metadata";
+import TreatmentInDreamPage from "@/views/treatment-in-dream";
+import PageFrame from "@/widgets/layout/ui/page-frame";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata(
-    SITE_NAVIGATION.landyshevayaServices['lechenie-vo-sne-vz']
+	SITE_NAVIGATION.landyshevayaServices["lechenie-vo-sne-vz"],
 );
 
-export default function TreatmentInDream() {
-    return (
-        <PageFrame
-            route={SITE_NAVIGATION.landyshevayaServices['lechenie-vo-sne-vz']}
-        >
-            <TreatmentInDreamPage />
-        </PageFrame>
-    );
+export default async function TreatmentInDream() {
+	const [promotions] = await Promise.all([
+		getAllPromotions(RELATION_SLUGS.landyshevaya.lechenieVoSneVZ),
+	]);
+
+	return (
+		<PageFrame
+			route={SITE_NAVIGATION.landyshevayaServices["lechenie-vo-sne-vz"]}
+		>
+			<TreatmentInDreamPage initialPromotions={promotions} />
+		</PageFrame>
+	);
 }

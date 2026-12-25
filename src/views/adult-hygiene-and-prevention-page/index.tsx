@@ -1,12 +1,15 @@
 import AppointmentSchedulingSection from "@/features/appointment-scheduling-section";
 import BeforeAfterSection from "@/widgets/before-after-section";
+import CertificatesSection from "@/widgets/certificates-section";
 import CostOfServices from "@/widgets/cost-of-services";
 import DiagnosticProcessSection from "@/widgets/diagnostic-process-section";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import OurPeopleSection from "@/widgets/our-people-section";
+import PromotionsSection from "@/widgets/promotions-section";
 import QuadroSection from "@/widgets/quadro-section";
 import TitleStickySection from "@/widgets/tilte-sticky-section";
 import TitleDescriptionSlider from "@/widgets/title-description-slider";
+import { CERTIFICATES_SECTION } from "../adult-orthodontics-page/models/adult-orthodontics.constants";
 // import WhatServiceIncludes from "@/widgets/what-service-includes";
 // import WhyChooseUs from "@/widgets/why-choose-us";
 import {
@@ -23,8 +26,11 @@ import {
 	// WHAT_SERVICE_INCLUDES,
 	// WHY_CHOOSE_US,
 } from "./models/adult-hygiene-and-prevention.constants";
+import type { AdultHygieneAndPreventionPageProps } from "./types/adult-hygiene-and-preventation-page.types";
 
-export default function AdultHygieneAndPreventionPage() {
+export default function AdultHygieneAndPreventionPage({
+	initialPromotions,
+}: AdultHygieneAndPreventionPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
@@ -52,6 +58,9 @@ export default function AdultHygieneAndPreventionPage() {
 			/>
 			<OurPeopleSection className="section" isSlider {...EMPLOYEES_SECTION} />
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 && (
+				<PromotionsSection className="section" cards={initialPromotions} />
+			)}
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 		</main>
 	);

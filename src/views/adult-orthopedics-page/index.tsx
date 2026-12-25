@@ -25,8 +25,11 @@ import {
 	TITLE_STICKY_SECTION_MOCK,
 	// WHAT_INCLUDES_SECTION,
 } from "./models/adult-orthopedics.constants";
+import type { AdultOrthopedicsPageProps } from "./types/adult-orthopedics-page.types";
 
-export default function AdultOrthopedicsPage() {
+export default function AdultOrthopedicsPage({
+	initialPromotions,
+}: AdultOrthopedicsPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />

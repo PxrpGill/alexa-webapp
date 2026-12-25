@@ -8,6 +8,7 @@ import FirstVisitSection from "@/widgets/first-visit-section";
 import Hero from "@/widgets/hero";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import OurPeopleSection from "@/widgets/our-people-section";
+import PromotionsSection from "@/widgets/promotions-section";
 import RecommendsForChildren from "@/widgets/recommends-for-children";
 import css from "./index.module.css";
 import {
@@ -20,8 +21,11 @@ import {
 	HERO_DATA,
 	RECOMMENDS_FOR_CHILDREN_DATA,
 } from "./models/pediatric-dental-consultation.constants";
+import type { PediatricDentalConsultationPageProps } from "./types/pediatric-dental-consultation-page.types";
 
-export default function PediatricDentalConsultationPage() {
+export default function PediatricDentalConsultationPage({
+	initialPromotions,
+}: PediatricDentalConsultationPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
@@ -54,7 +58,11 @@ export default function PediatricDentalConsultationPage() {
 			<FirstVisitSection className="section" {...FIRST_VISIT_SECTION_DATA} />
 			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
-			<CertificatesSection className="section" {...CERTIFICATES_SECTION} />
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 ? (
+				<PromotionsSection className="section" cards={initialPromotions} />
+			) : (
+				<CertificatesSection className="section" {...CERTIFICATES_SECTION} />
+			)}
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 			<Alexik3D />
 		</main>

@@ -11,6 +11,7 @@ import Hero from "@/widgets/hero";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import OrthoHowItWorks from "@/widgets/ortho-how-it-works";
 import OurPeopleSection from "@/widgets/our-people-section";
+import PromotionsSection from "@/widgets/promotions-section";
 import RecommendsForChildren from "@/widgets/recommends-for-children";
 import StepsSection from "@/widgets/steps-section";
 import TabsFilterContentSection from "@/widgets/tabs-filter-content-section";
@@ -32,8 +33,11 @@ import {
 	STATIC_TABS,
 	STICKY_TABS,
 } from "./models/sleepbased-treatment.constants";
+import type { SleepbasedTreatmentPageProps } from "./types/sleepbased-treatment.types";
 
-export default function SleepbasedTreatmentPage() {
+export default function SleepbasedTreatmentPage({
+	initialPromotions,
+}: SleepbasedTreatmentPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
@@ -95,7 +99,11 @@ export default function SleepbasedTreatmentPage() {
 			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
 			{/* <CtaHelpSection className="section" {...CTA_HELP_SECTION} /> */}
-			<CertificatesSection className="section" {...CERTIFICATES_SECTION} />
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 ? (
+				<PromotionsSection cards={initialPromotions} className="section" />
+			) : (
+				<CertificatesSection className="section" {...CERTIFICATES_SECTION} />
+			)}
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 			<Alexik3D />
 		</main>

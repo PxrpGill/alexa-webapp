@@ -4,6 +4,7 @@ import CostOfServices from "@/widgets/cost-of-services";
 import DiagnosticProcessSection from "@/widgets/diagnostic-process-section";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import OurPeopleSection from "@/widgets/our-people-section";
+import PromotionsSection from "@/widgets/promotions-section";
 import QuadroSection from "@/widgets/quadro-section";
 import TitleStickySection from "@/widgets/tilte-sticky-section";
 import TitleDescriptionSlider from "@/widgets/title-description-slider";
@@ -23,8 +24,11 @@ import {
 	// WHAT_SERVICE_INCLUDES,
 	// WHY_CHOOSE_US,
 } from "./models/dentist-consultation.constants";
+import type { DentistConsultationPageProps } from "./types/dentist-consultation-page.types";
 
-export default function DentistConsultationPage() {
+export default function DentistConsultationPage({
+	initialPromotions,
+}: DentistConsultationPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
@@ -52,6 +56,9 @@ export default function DentistConsultationPage() {
 			/>
 			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 && (
+				<PromotionsSection cards={initialPromotions} className="section" />
+			)}
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 		</main>
 	);

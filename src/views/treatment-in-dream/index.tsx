@@ -2,6 +2,7 @@ import AppointmentSchedulingSection from "@/features/appointment-scheduling-sect
 import CertificatesSection from "@/widgets/certificates-section";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import OurPeopleSection from "@/widgets/our-people-section";
+import PromotionsSection from "@/widgets/promotions-section";
 import QuadroSection from "@/widgets/quadro-section";
 import TitleDescriptionSlider from "@/widgets/title-description-slider";
 import InfoTabs from "../adult-orthodontics-page/ui/info-tabs";
@@ -16,8 +17,11 @@ import {
 	SECOND_TITLE_DESCRIPTION_SLIDER,
 	THIRD_TITLE_DESCRIPTION_SLIDER,
 } from "./models/treatment-in-dream.constants";
+import type { TreatmentInDreamPageProps } from "./types/treatment-in-dream.types";
 
-export default function TreatmentInDreamPage() {
+export default function TreatmentInDreamPage({
+	initialPromotions,
+}: TreatmentInDreamPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
@@ -26,7 +30,11 @@ export default function TreatmentInDreamPage() {
 				className={`${css.quadro} section section`}
 			/>
 			<InfoTabs className="section" {...INFO_TABS_MOCK} />
-			<CertificatesSection className="section" {...CERTIFICATES_SECTION} />
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 ? (
+				<PromotionsSection cards={initialPromotions} className="section" />
+			) : (
+				<CertificatesSection className="section" {...CERTIFICATES_SECTION} />
+			)}
 			<TitleDescriptionSlider
 				{...FIRST_TITLE_DESCRIPTION_SLIDER}
 				className={css.slider}

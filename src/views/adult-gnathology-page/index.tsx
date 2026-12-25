@@ -9,6 +9,7 @@ import TitleDescriptionSlider from "@/widgets/title-description-slider";
 // import WhatServiceIncludes from "@/widgets/what-service-includes";
 
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
+import PromotionsSection from "@/widgets/promotions-section";
 import {
 	COST_OF_SERVICES,
 	DIAGNOSTICS_SECTION_MOCK,
@@ -21,8 +22,11 @@ import {
 	TITLE_STICKY_SECTION_MOCK,
 	// WHAT_INCLUDES,
 } from "./models/gnathology.constants";
+import type { AdultGnathologyPageProps } from "./types/adult-gnathology-page.types";
 
-export default function AdultGnathologyPage() {
+export default function AdultGnathologyPage({
+	initialPromotions,
+}: AdultGnathologyPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
@@ -48,6 +52,9 @@ export default function AdultGnathologyPage() {
 			/>
 			<OurPeopleSection className="section" isSlider {...EMPLOYEES_SECTION} />
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 && (
+				<PromotionsSection className="section" cards={initialPromotions} />
+			)}
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 		</main>
 	);
