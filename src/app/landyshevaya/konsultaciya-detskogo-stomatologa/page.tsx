@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getEmployees } from "@/entities/employee/api/get-employees";
 import { getAllPromotions } from "@/entities/promotion/api/get-all-promotions";
 import { RELATION_SLUGS } from "@/shared/config/global-constants.constants";
 import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
@@ -13,10 +14,11 @@ export const metadata: Metadata = buildMetadata(
 );
 
 export default async function PediatricDentalConsultation() {
-	const [promotions] = await Promise.all([
+	const [promotions, doctors] = await Promise.all([
 		getAllPromotions(
 			RELATION_SLUGS.landyshevaya.konsultaciyaDetskogoStomatologa,
 		),
+		getEmployees(RELATION_SLUGS.landyshevaya.konsultaciyaDetskogoStomatologa),
 	]);
 
 	return (
@@ -27,7 +29,10 @@ export default async function PediatricDentalConsultation() {
 				]
 			}
 		>
-			<PediatricDentalConsultationPage initialPromotions={promotions} />
+			<PediatricDentalConsultationPage
+				initialPromotions={promotions}
+				initialDoctors={doctors}
+			/>
 		</PageFrame>
 	);
 }

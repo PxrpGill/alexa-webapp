@@ -1,18 +1,18 @@
-import type { AppointmentSchedulingProps } from '@/features/appointment-scheduling-section/types/appointment-scheduling.types';
+import type { AppointmentSchedulingProps } from "@/features/appointment-scheduling-section/types/appointment-scheduling.types";
 import {
-    APPOINTMENT_ID,
-    COSTS_OF_SERVICES_BUTTON,
-    GLOBAL_EMPLOYEES,
-} from '@/shared/config/global-constants.constants';
-import { SITE_NAVIGATION } from '@/shared/config/site-navigation';
-import type { BeforeAfterSectionProps } from '@/widgets/before-after-section/types/before-after-section.types';
-import type { CertificatesSectionProps } from '@/widgets/certificates-section/types/certificates-section.types';
-import type { ChildWhatIncludesServicesProps } from '@/widgets/child-what-includes-services/types/child-what-includes-services.types';
-import type { CostOfServicesProps } from '@/widgets/cost-of-services/types/cost-of-services.types';
-import type { HeroProps } from '@/widgets/hero/types/hero.types';
-import type { HowItWorksSliderProps } from '@/widgets/how-it-works-slider/types/how-it-works-slider.types';
-import type { OurPeopleSectionProps } from '@/widgets/our-people-section/types/our-people-section.types';
-import type { RecommendsForChildrenProps } from '@/widgets/recommends-for-children/types/recommends-for-children.types';
+	APPOINTMENT_ID,
+	COSTS_OF_SERVICES_BUTTON,
+	GLOBAL_EMPLOYEES,
+} from "@/shared/config/global-constants.constants";
+import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
+import type { BeforeAfterSectionProps } from "@/widgets/before-after-section/types/before-after-section.types";
+import type { CertificatesSectionProps } from "@/widgets/certificates-section/types/certificates-section.types";
+import type { ChildWhatIncludesServicesProps } from "@/widgets/child-what-includes-services/types/child-what-includes-services.types";
+import type { CostOfServicesProps } from "@/widgets/cost-of-services/types/cost-of-services.types";
+import type { HeroProps } from "@/widgets/hero/types/hero.types";
+import type { HowItWorksSliderProps } from "@/widgets/how-it-works-slider/types/how-it-works-slider.types";
+import type { OurPeopleSectionProps } from "@/widgets/our-people-section/types/our-people-section.types";
+import type { RecommendsForChildrenProps } from "@/widgets/recommends-for-children/types/recommends-for-children.types";
 
 export const HERO_DATA: HeroProps = {
 	title: "Гигиена полости рта для детей",
@@ -128,168 +128,168 @@ export const RECOMMENDS_FOR_CHILDREN_DATA: RecommendsForChildrenProps = {
 };
 
 export const COST_OF_SERVICES: CostOfServicesProps = {
-    title: 'Стоимость услуг:',
-    cards: [
-        {
-            title: 'Профессиональная гигиена, 1&nbsp;уровень сложности',
-            description:
-                '<p>Медобработка, очищение зубов пастой, ультразвук, Airflow, финишная полировка, реминерализующая терапия, стерильный пакет и&nbsp;урок гигиены.</p>',
-            button: COSTS_OF_SERVICES_BUTTON,
-            price: 4_900,
-        },
-        {
-            title: 'Профессиональная гигиена, 2&nbsp;уровень сложности',
-            description:
-                '<p>Тот&nbsp;же объём процедуры при меньшем количестве налёта и&nbsp;зубных отложений&nbsp;&mdash; для детей с&nbsp;регулярным домашним уходом.</p>',
-            button: COSTS_OF_SERVICES_BUTTON,
-            price: 4_100,
-        },
-        {
-            title: 'Реминерализирующая терапия',
-            description:
-                '<p>Насыщение эмали кальцием и&nbsp;фтором после профессиональной чистки: снижает чувствительность зубов и&nbsp;укрепляет защиту от&nbsp;кариеса.</p>',
-            button: COSTS_OF_SERVICES_BUTTON,
-            price: 3_000,
-        },
-    ],
+	title: "Стоимость услуг:",
+	cards: [
+		{
+			title: "Профессиональная гигиена, 1&nbsp;уровень сложности",
+			description:
+				"<p>Медобработка, очищение зубов пастой, ультразвук, Airflow, финишная полировка, реминерализующая терапия, стерильный пакет и&nbsp;урок гигиены.</p>",
+			button: COSTS_OF_SERVICES_BUTTON,
+			price: 4_900,
+		},
+		{
+			title: "Профессиональная гигиена, 2&nbsp;уровень сложности",
+			description:
+				"<p>Тот&nbsp;же объём процедуры при меньшем количестве налёта и&nbsp;зубных отложений&nbsp;&mdash; для детей с&nbsp;регулярным домашним уходом.</p>",
+			button: COSTS_OF_SERVICES_BUTTON,
+			price: 4_100,
+		},
+		{
+			title: "Реминерализирующая терапия",
+			description:
+				"<p>Насыщение эмали кальцием и&nbsp;фтором после профессиональной чистки: снижает чувствительность зубов и&nbsp;укрепляет защиту от&nbsp;кариеса.</p>",
+			button: COSTS_OF_SERVICES_BUTTON,
+			price: 3_000,
+		},
+	],
 };
 
 export const EMPLOYEES_SECTION: OurPeopleSectionProps = {
-    title: 'Врачи, оказывающие услугу',
-    button: {
-        title: 'Смотреть всех специалистов',
-        href: SITE_NAVIGATION.vrachi,
-    },
-    employees: [GLOBAL_EMPLOYEES.nikitin, GLOBAL_EMPLOYEES.tarasova],
+	title: "Врачи, оказывающие услугу",
+	button: {
+		title: "Смотреть всех специалистов",
+		href: SITE_NAVIGATION.vrachi,
+	},
+	// employees: [GLOBAL_EMPLOYEES.nikitin, GLOBAL_EMPLOYEES.tarasova],
 };
 
 export const FORM_DATA: AppointmentSchedulingProps = {
-    title: 'Запись на&nbsp;приём',
-    description:
-        'Оставьте свои контактные данные и&nbsp;мы&nbsp;свяжемся с&nbsp;вами в&nbsp;ближайшее время',
-    poster: {
-        webp: {
-            src: '/mock/appointment-scheduling-section/child-form.webp',
-        },
-    },
+	title: "Запись на&nbsp;приём",
+	description:
+		"Оставьте свои контактные данные и&nbsp;мы&nbsp;свяжемся с&nbsp;вами в&nbsp;ближайшее время",
+	poster: {
+		webp: {
+			src: "/mock/appointment-scheduling-section/child-form.webp",
+		},
+	},
 };
 
-export const HOW_IT_WORKS_SLIDER: Omit<HowItWorksSliderProps, 'className'> = {
-    title: 'Как проходит гигиена',
-    slides: [
-        {
-            title: 'Знакомимся&nbsp;и осматриваем',
-            description:
-                'Сначала врач знакомится с&nbsp;ребёнком и&nbsp;осматривает полость рта. Оценивает состояние зубов и&nbsp;дёсен, количество налёта и&nbsp;качество домашней гигиены.',
-            poster: {
-                webp: {
-                    src: '/mock/hygiene-and-preventation/slider/1-slide.webp',
-                },
-            },
-        },
-        {
-            title: 'Показываем, где нужен уход',
-            description:
-                'Врач помогает ребёнку увидеть, какие места сложно очищать обычной щёткой. При необходимости используем специальные средства, чтобы сделать налёт заметнее.',
-            poster: {
-                webp: {
-                    src: '/mock/hygiene-and-preventation/slider/2-slide.webp',
-                },
-            },
-        },
-        {
-            title: 'Профессионально очищаем',
-            description:
-                'Бережно удаляем мягкий налёт и&nbsp;отложения с&nbsp;поверхности зубов. Подбираем способ очищения с&nbsp;учётом возраста ребёнка и&nbsp;состояния его зубов.',
-            poster: {
-                webp: {
-                    src: '/mock/hygiene-and-preventation/slider/3-slide.webp',
-                },
-            },
-        },
-        {
-            title: 'Полируем зубы',
-            description:
-                'После очищения полируем поверхность зубов, чтобы убрать остатки налёта и&nbsp;сделать эмаль гладкой.',
-            poster: {
-                webp: {
-                    src: '/mock/hygiene-and-preventation/slider/4-slide.webp',
-                },
-            },
-        },
-        {
-            title: 'Учимся чистить зубы правильно',
-            description:
-                'Врач показывает ребёнку правильную технику чистки и&nbsp;обращает внимание на&nbsp;места, которые часто остаются без внимания.',
-            poster: {
-                webp: {
-                    src: '/mock/hygiene-and-preventation/slider/5-slide.webp',
-                },
-            },
-        },
-        {
-            title: 'Подбираем домашний уход',
-            description:
-                'В&nbsp;конце врач даёт индивидуальные рекомендации ребёнку и&nbsp;родителям: как ухаживать за&nbsp;зубами дома, какие средства использовать и&nbsp;на&nbsp;что обратить внимание.',
-            poster: {
-                webp: {
-                    src: '/mock/hygiene-and-preventation/slider/6-slide.webp',
-                },
-            },
-        },
-    ],
+export const HOW_IT_WORKS_SLIDER: Omit<HowItWorksSliderProps, "className"> = {
+	title: "Как проходит гигиена",
+	slides: [
+		{
+			title: "Знакомимся&nbsp;и осматриваем",
+			description:
+				"Сначала врач знакомится с&nbsp;ребёнком и&nbsp;осматривает полость рта. Оценивает состояние зубов и&nbsp;дёсен, количество налёта и&nbsp;качество домашней гигиены.",
+			poster: {
+				webp: {
+					src: "/mock/hygiene-and-preventation/slider/1-slide.webp",
+				},
+			},
+		},
+		{
+			title: "Показываем, где нужен уход",
+			description:
+				"Врач помогает ребёнку увидеть, какие места сложно очищать обычной щёткой. При необходимости используем специальные средства, чтобы сделать налёт заметнее.",
+			poster: {
+				webp: {
+					src: "/mock/hygiene-and-preventation/slider/2-slide.webp",
+				},
+			},
+		},
+		{
+			title: "Профессионально очищаем",
+			description:
+				"Бережно удаляем мягкий налёт и&nbsp;отложения с&nbsp;поверхности зубов. Подбираем способ очищения с&nbsp;учётом возраста ребёнка и&nbsp;состояния его зубов.",
+			poster: {
+				webp: {
+					src: "/mock/hygiene-and-preventation/slider/3-slide.webp",
+				},
+			},
+		},
+		{
+			title: "Полируем зубы",
+			description:
+				"После очищения полируем поверхность зубов, чтобы убрать остатки налёта и&nbsp;сделать эмаль гладкой.",
+			poster: {
+				webp: {
+					src: "/mock/hygiene-and-preventation/slider/4-slide.webp",
+				},
+			},
+		},
+		{
+			title: "Учимся чистить зубы правильно",
+			description:
+				"Врач показывает ребёнку правильную технику чистки и&nbsp;обращает внимание на&nbsp;места, которые часто остаются без внимания.",
+			poster: {
+				webp: {
+					src: "/mock/hygiene-and-preventation/slider/5-slide.webp",
+				},
+			},
+		},
+		{
+			title: "Подбираем домашний уход",
+			description:
+				"В&nbsp;конце врач даёт индивидуальные рекомендации ребёнку и&nbsp;родителям: как ухаживать за&nbsp;зубами дома, какие средства использовать и&nbsp;на&nbsp;что обратить внимание.",
+			poster: {
+				webp: {
+					src: "/mock/hygiene-and-preventation/slider/6-slide.webp",
+				},
+			},
+		},
+	],
 };
 
 export const CERTIFICATES_SECTION: CertificatesSectionProps = {
-    sectionHeader: {
-        title: 'Бонусная система',
-        card: {
-            title: 'Ваше лечение возвращается подарками!',
-            button: {
-                title: 'Ознакомиться с акциями',
-                href: SITE_NAVIGATION.akcii,
-            },
-        },
-    },
-    certificateCards: [
-        { webp: { src: '/system/certificates/1-green.webp' } },
-        {
-            webp: {
-                src: '/system/certificates/2-white.webp',
-            },
-        },
-        {
-            webp: {
-                src: '/system/certificates/3-green.webp',
-            },
-        },
-    ],
+	sectionHeader: {
+		title: "Бонусная система",
+		card: {
+			title: "Ваше лечение возвращается подарками!",
+			button: {
+				title: "Ознакомиться с акциями",
+				href: SITE_NAVIGATION.akcii,
+			},
+		},
+	},
+	certificateCards: [
+		{ webp: { src: "/system/certificates/1-green.webp" } },
+		{
+			webp: {
+				src: "/system/certificates/2-white.webp",
+			},
+		},
+		{
+			webp: {
+				src: "/system/certificates/3-green.webp",
+			},
+		},
+	],
 };
 
 export const BEFORE_AFTER_SECTION: BeforeAfterSectionProps = {
-    beforeAfterCard: {
-        pairs: [
-            {
-                beforePoster: {
-                    webp: {
-                        src: '/before-after/nikitin-before-1-gig.webp',
-                    },
-                },
-                afterPoster: {
-                    webp: {
-                        src: '/before-after/nikitin-after-1-gig.webp',
-                    },
-                },
-                beforeAlt: 'Улыбка пациента до лечения',
-                afterAlt: 'Улыбка пациента после лечения',
-            },
-        ],
-        beforeLabel: 'До',
-        afterLabel: 'После',
-    },
-    descriptionCard: {
-        title: 'Как меняется улыбка ребёнка после&nbsp;лечения',
-        description:
-            'Потяните ползунок, чтобы сравнить снимки одного пациента до&nbsp;и&nbsp;после.',
-    },
+	beforeAfterCard: {
+		pairs: [
+			{
+				beforePoster: {
+					webp: {
+						src: "/before-after/nikitin-before-1-gig.webp",
+					},
+				},
+				afterPoster: {
+					webp: {
+						src: "/before-after/nikitin-after-1-gig.webp",
+					},
+				},
+				beforeAlt: "Улыбка пациента до лечения",
+				afterAlt: "Улыбка пациента после лечения",
+			},
+		],
+		beforeLabel: "До",
+		afterLabel: "После",
+	},
+	descriptionCard: {
+		title: "Как меняется улыбка ребёнка после&nbsp;лечения",
+		description:
+			"Потяните ползунок, чтобы сравнить снимки одного пациента до&nbsp;и&nbsp;после.",
+	},
 };

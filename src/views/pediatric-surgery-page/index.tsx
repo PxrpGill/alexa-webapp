@@ -27,6 +27,7 @@ import type { PediatricSurgeryPageProps } from "./types/pediatric-surgery-page.t
 
 export default function PediatricSurgeryPage({
 	initialPromotions,
+	initialDoctors,
 }: PediatricSurgeryPageProps) {
 	return (
 		<main className="page-offset">
@@ -64,7 +65,12 @@ export default function PediatricSurgeryPage({
 			) : (
 				<CertificatesSection className="section" {...CERTIFICATES_SECTION} />
 			)}
-			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...EMPLOYEES_SECTION}
+			/>
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 			<Alexik3D />
 		</main>

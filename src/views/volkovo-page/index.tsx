@@ -17,10 +17,11 @@ import {
 	SOLUTIONS_SECTION_MOCK,
 	STOMATOLOGY_PROGRAM,
 } from "./models/volkovo.constants";
+import type { VolkovaPageProps } from "./types/volkova.types";
 import CtaGreen from "./ui/cta-green";
 import VolkovoHero from "./ui/volkovo-hero";
 
-export default function VolkovoPage() {
+export default function VolkovoPage({ initialDoctors }: VolkovaPageProps) {
 	return (
 		<main>
 			<VolkovoHero className="section" />
@@ -33,7 +34,12 @@ export default function VolkovoPage() {
 				className="section"
 				{...SOLUTIONS_SECTION_MOCK}
 			/>
-			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...EMPLOYEES_SECTION}
+			/>
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 			<ReviewsWidget {...REVIEWS_WIDGET} className="section" />
 		</main>

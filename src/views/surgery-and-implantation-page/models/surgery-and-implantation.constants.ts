@@ -305,7 +305,7 @@ export const EMPLOYEES_SECTION: OurPeopleSectionProps = {
         title: 'Смотреть всех специалистов',
         href: SITE_NAVIGATION.vrachi,
     },
-    employees: [GLOBAL_EMPLOYEES.kaplin, GLOBAL_EMPLOYEES.shahnazaryan],
+    // employees: [GLOBAL_EMPLOYEES.kaplin, GLOBAL_EMPLOYEES.shahnazaryan],
 };
 
 export const FORM_DATA: AppointmentSchedulingProps = {

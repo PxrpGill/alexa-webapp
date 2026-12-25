@@ -30,6 +30,7 @@ import type { AdultTherapyPageProps } from "./types/adult-therapy-page.types";
 
 export default function AdultTherapyPage({
 	initialPromotions,
+	initialDoctors,
 }: AdultTherapyPageProps) {
 	return (
 		<main className="page-offset">
@@ -56,7 +57,12 @@ export default function AdultTherapyPage({
 				className="section"
 			/>
 			<BeforeAfterSection {...BEFORE_AFTER_SECTION} className="section" />
-			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...EMPLOYEES_SECTION}
+			/>
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
 			{Array.isArray(initialPromotions) && initialPromotions.length > 0 && (
 				<PromotionsSection cards={initialPromotions} className="section" />

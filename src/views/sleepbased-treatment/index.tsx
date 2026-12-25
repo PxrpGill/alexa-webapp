@@ -37,6 +37,7 @@ import type { SleepbasedTreatmentPageProps } from "./types/sleepbased-treatment.
 
 export default function SleepbasedTreatmentPage({
 	initialPromotions,
+	initialDoctors,
 }: SleepbasedTreatmentPageProps) {
 	return (
 		<main className="page-offset">
@@ -96,7 +97,12 @@ export default function SleepbasedTreatmentPage({
 
 			{/* <HowItWorksSlider className="section" {...HOW_IT_WORKS_SLIDER} /> */}
 			<BeforeAfterSection className="section" {...BEFORE_AFTER_SECTION} />
-			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...EMPLOYEES_SECTION}
+			/>
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
 			{/* <CtaHelpSection className="section" {...CTA_HELP_SECTION} /> */}
 			{Array.isArray(initialPromotions) && initialPromotions.length > 0 ? (

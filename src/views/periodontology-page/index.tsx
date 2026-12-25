@@ -30,6 +30,7 @@ import type { PeriodontologyPageProps } from "./types/periodontology-page.types"
 
 export default function PeriodontologyPage({
 	initialPromotions,
+	initialDoctors,
 }: PeriodontologyPageProps) {
 	return (
 		<main className="page-offset">
@@ -59,7 +60,12 @@ export default function PeriodontologyPage({
 				{...THIRD_TITLE_DESCRIPTION_SLIDER}
 				className="section"
 			/>
-			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...EMPLOYEES_SECTION}
+			/>
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
 			{Array.isArray(initialPromotions) && initialPromotions.length > 0 && (
 				<PromotionsSection cards={initialPromotions} className="section" />

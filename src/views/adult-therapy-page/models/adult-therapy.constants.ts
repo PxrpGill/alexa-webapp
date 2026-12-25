@@ -238,11 +238,11 @@ export const EMPLOYEES_SECTION: OurPeopleSectionProps = {
 		title: "Смотреть всех специалистов",
 		href: SITE_NAVIGATION.vrachi,
 	},
-	employees: [
-		GLOBAL_EMPLOYEES.markaryan,
-		GLOBAL_EMPLOYEES.koramagomedov,
-		GLOBAL_EMPLOYEES.davidova,
-	],
+	// employees: [
+	// 	GLOBAL_EMPLOYEES.markaryan,
+	// 	GLOBAL_EMPLOYEES.koramagomedov,
+	// 	GLOBAL_EMPLOYEES.davidova,
+	// ],
 };
 
 export const COST_OF_SERVICES: CostOfServicesProps = {

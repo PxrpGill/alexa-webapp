@@ -10,6 +10,7 @@ import TitleDescriptionSlider from "@/widgets/title-description-slider";
 // import WhatServiceIncludes from "@/widgets/what-service-includes";
 
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
+import PromotionsSection from "@/widgets/promotions-section";
 import {
 	CERTIFICATES_SECTION,
 	COST_OF_SERVICES,
@@ -29,6 +30,7 @@ import type { AdultOrthopedicsPageProps } from "./types/adult-orthopedics-page.t
 
 export default function AdultOrthopedicsPage({
 	initialPromotions,
+	initialDoctors,
 }: AdultOrthopedicsPageProps) {
 	return (
 		<main className="page-offset">
@@ -63,8 +65,16 @@ export default function AdultOrthopedicsPage({
 				{...FIFTH_TITLE_DESCRIPTION_SLIDER}
 				className="section"
 			/>
-			<OurPeopleSection className="section" isSlider {...OUR_PEOPLE} />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...OUR_PEOPLE}
+			/>
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 && (
+				<PromotionsSection className="section" cards={initialPromotions} />
+			)}
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 		</main>
 	);
