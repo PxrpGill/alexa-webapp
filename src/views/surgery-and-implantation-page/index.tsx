@@ -5,6 +5,7 @@ import CostOfServices from "@/widgets/cost-of-services";
 import ImplantTable from "@/widgets/implant-table";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import OurPeopleSection from "@/widgets/our-people-section";
+import PromotionsSection from "@/widgets/promotions-section";
 import QuadroSection from "@/widgets/quadro-section";
 import TitleStickySection from "@/widgets/tilte-sticky-section";
 import TitleDescriptionSlider from "@/widgets/title-description-slider";
@@ -26,8 +27,11 @@ import {
 	// WHAT_SERVICE_INCLUDES,
 	// WHY_CHOOSE_US,
 } from "./models/surgery-and-implantation.constants";
+import type { SurgeryAndImplantationPageProps } from "./types/surgery-and-implantation-page.types";
 
-export default function SurgeryAndImplantationPage() {
+export default function SurgeryAndImplantationPage({
+	initialPromotions,
+}: SurgeryAndImplantationPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
@@ -59,6 +63,9 @@ export default function SurgeryAndImplantationPage() {
 			/>
 			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 && (
+				<PromotionsSection className="section" cards={initialPromotions} />
+			)}
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 		</main>
 	);

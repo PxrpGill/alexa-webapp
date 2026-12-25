@@ -1,24 +1,27 @@
-import type { Metadata } from 'next';
-
-import { SITE_NAVIGATION } from '@/shared/config/site-navigation';
-import { buildMetadata } from '@/shared/helpers/build-metadata';
-import DentistConsultationPage from '@/views/dentist-consultation-page';
-import PageFrame from '@/widgets/layout/ui/page-frame';
+import type { Metadata } from "next";
+import { getAllPromotions } from "@/entities/promotion/api/get-all-promotions";
+import { RELATION_SLUGS } from "@/shared/config/global-constants.constants";
+import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
+import { buildMetadata } from "@/shared/helpers/build-metadata";
+import DentistConsultationPage from "@/views/dentist-consultation-page";
+import PageFrame from "@/widgets/layout/ui/page-frame";
 
 export const revalidate = 60;
 
 export const metadata: Metadata = buildMetadata(
-    SITE_NAVIGATION.landyshevayaServices['konsultaciya-stomatologa']
+	SITE_NAVIGATION.landyshevayaServices["konsultaciya-stomatologa"],
 );
 
-export default function DentistConsultation() {
-    return (
-        <PageFrame
-            route={
-                SITE_NAVIGATION.landyshevayaServices['konsultaciya-stomatologa']
-            }
-        >
-            <DentistConsultationPage />
-        </PageFrame>
-    );
+export default async function DentistConsultation() {
+	const [promotions] = await Promise.all([
+		getAllPromotions(RELATION_SLUGS.landyshevaya.konsultaciyaStomatologa),
+	]);
+
+	return (
+		<PageFrame
+			route={SITE_NAVIGATION.landyshevayaServices["konsultaciya-stomatologa"]}
+		>
+			<DentistConsultationPage initialPromotions={promotions} />
+		</PageFrame>
+	);
 }

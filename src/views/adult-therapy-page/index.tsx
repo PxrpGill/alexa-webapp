@@ -11,6 +11,7 @@ import TitleDescriptionSlider from "@/widgets/title-description-slider";
 
 import BeforeAfterSection from "@/widgets/before-after-section";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
+import PromotionsSection from "@/widgets/promotions-section";
 import {
 	BEFORE_AFTER_SECTION,
 	COST_OF_SERVICES,
@@ -25,8 +26,11 @@ import {
 	// WHAT_INCLUDES,
 	// WHY_CHOOSE_US,
 } from "./models/adult-therapy.constants";
+import type { AdultTherapyPageProps } from "./types/adult-therapy-page.types";
 
-export default function AdultTherapyPage() {
+export default function AdultTherapyPage({
+	initialPromotions,
+}: AdultTherapyPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
@@ -54,6 +58,9 @@ export default function AdultTherapyPage() {
 			<BeforeAfterSection {...BEFORE_AFTER_SECTION} className="section" />
 			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 && (
+				<PromotionsSection cards={initialPromotions} className="section" />
+			)}
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 		</main>
 	);

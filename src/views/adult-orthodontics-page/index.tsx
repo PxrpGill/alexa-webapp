@@ -4,6 +4,7 @@ import CertificatesSection from "@/widgets/certificates-section";
 import DiagnosticProcessSection from "@/widgets/diagnostic-process-section";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import OurPeopleSection from "@/widgets/our-people-section";
+import PromotionsSection from "@/widgets/promotions-section";
 import QuadroSection from "@/widgets/quadro-section";
 import TitleStickySection from "@/widgets/tilte-sticky-section";
 import TitleDescriptionSlider from "@/widgets/title-description-slider";
@@ -21,16 +22,23 @@ import {
 	THIRD_TITLE_DESCRIPTION_SLIDER,
 	TITLE_STICKY_SECTION,
 } from "./models/adult-orthodontics.constants";
+import type { AdultOrthodonticsPageProps } from "./types/adult-orthodontics-page.types";
 import InfoTabs from "./ui/info-tabs";
 
-export default function AdultOrthodonticsPage() {
+export default function AdultOrthodonticsPage({
+	initialPromotions,
+}: AdultOrthodonticsPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
 			<QuadroSection className="section" {...QUADRO_SECTION} />
 			<TitleStickySection className="section" {...TITLE_STICKY_SECTION} />
 			<InfoTabs className="section" {...INFO_TABS} />
-			<CertificatesSection className="section" {...CERTIFICATES_SECTION} />
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 ? (
+				<PromotionsSection className="section" cards={initialPromotions} />
+			) : (
+				<CertificatesSection className="section" {...CERTIFICATES_SECTION} />
+			)}
 			<DiagnosticProcessSection
 				className="section"
 				{...DIAGNOSTICS_SECTION_MOCK}

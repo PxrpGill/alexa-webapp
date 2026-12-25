@@ -9,6 +9,7 @@ import Hero from "@/widgets/hero";
 import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 // import HowItWorksSlider from "@/widgets/how-it-works-slider";
 import OurPeopleSection from "@/widgets/our-people-section";
+import PromotionsSection from "@/widgets/promotions-section";
 import RecommendsForChildren from "@/widgets/recommends-for-children";
 import css from "./index.module.css";
 import {
@@ -22,8 +23,11 @@ import {
 	// HOW_IT_WORKS_SLIDER,
 	RECOMMENDS_FOR_CHILDREN_DATA,
 } from "./models/hygiene-and-preventation.constants";
+import type { HygieneAndPreventationPageProps } from "./types/hygiene-and-preventation-page.types";
 
-export default function HygieneAndPreventionPage() {
+export default function HygieneAndPreventionPage({
+	initialPromotions,
+}: HygieneAndPreventationPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
@@ -38,8 +42,7 @@ export default function HygieneAndPreventionPage() {
 						poster={{
 							webp: {
 								src: "/mock/hygiene-and-preventation/child-hygiene.webp",
-								mobile:
-									"/mock/hygiene-and-preventation/hero-mobile.webp",
+								mobile: "/mock/hygiene-and-preventation/hero-mobile.webp",
 							},
 						}}
 					/>
@@ -57,7 +60,11 @@ export default function HygieneAndPreventionPage() {
 			<BeforeAfterSection className="section" {...BEFORE_AFTER_SECTION} />
 			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
-			<CertificatesSection className="section" {...CERTIFICATES_SECTION} />
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 ? (
+				<PromotionsSection className="section" cards={initialPromotions} />
+			) : (
+				<CertificatesSection className="section" {...CERTIFICATES_SECTION} />
+			)}
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 			<Alexik3D />
 		</main>

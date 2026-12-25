@@ -10,6 +10,7 @@ import BreadCrumbs from "@/widgets/layout/ui/header/bread-crumbs";
 import OrthoHowItWorks from "@/widgets/ortho-how-it-works";
 import OrthoPriceCards from "@/widgets/ortho-price-cards";
 import OurPeopleSection from "@/widgets/our-people-section";
+import PromotionsSection from "@/widgets/promotions-section";
 import TabsFilterContentSection from "@/widgets/tabs-filter-content-section";
 import css from "./index.module.css";
 import {
@@ -25,8 +26,11 @@ import {
 	ORTHO_ELINERS_CARDS,
 	TABS_BLOCK,
 } from "./models/pediatric-orthodontics.constants";
+import type { PediatricOrthodonticsPageProps } from "./types/pediatric-orthodontics-page.types";
 
-export default function PediatricOrthodonticsPage() {
+export default function PediatricOrthodonticsPage({
+	initialPromotions,
+}: PediatricOrthodonticsPageProps) {
 	return (
 		<main className="page-offset">
 			<BreadCrumbs className="container mobileBreadCrumbs" />
@@ -70,6 +74,9 @@ export default function PediatricOrthodonticsPage() {
 					),
 				}}
 			/>
+			{Array.isArray(initialPromotions) && initialPromotions.length > 0 && (
+				<PromotionsSection className="section" cards={initialPromotions} />
+			)}
 			<BeforeAfterSection className="section" {...BEFORE_AFTER_SECTION} />
 			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />

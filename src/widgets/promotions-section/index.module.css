@@ -7,6 +7,10 @@
     @media (max-width: $mobile) {
         grid-template-columns: 1fr;
     }
+
+    &.singleCard {
+        grid-template-columns: 1fr;
+    }
 }
 
 .card[class] {

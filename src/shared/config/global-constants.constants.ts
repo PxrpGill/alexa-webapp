@@ -1407,3 +1407,27 @@ export const GLOBAL_EMPLOYEES: { [vrachName: string]: EmployeeCardProps } = {
 		position: "Администратор",
 	},
 };
+
+export const RELATION_SLUGS = {
+	landyshevaya: {
+		detskayaHirurgiya: "landyishevaya-detskaya-hirurgiya",
+		detskayaTerapiya: "landyishevaya-detskaya-terapiya",
+		gigienaIProfilaktika: "landyishevaya-detskaya-gigiena-i-profilaktika",
+		gigienaIProfilaktikaVZ: "landyishevaya-vzroslaya-gigiena-i-profilaktika",
+		gnatologiya: "landyishevaya-gnatologiya",
+		hirurgiyaIImplantaciya: "landyishevaya-hirurgiya-i-implantatsiya",
+		konsultaciyaDetskogoStomatologa:
+			"landyishevaya-konsultatsiya-detskogo-stomatologa",
+		konsultaciyaStomatologa: "landyishevaya-konsultatsiya-stomatologa",
+		lechenieVoSne: "landyishevaya-detskoe-lechenie-vo-sne",
+		lechenieVoSneVZ: "landyishevaya-vzrosloe-lechenie-vo-sne",
+		ortodontiya: "landyishevaya-detskaya-ortodontiya",
+		ortodontiyaVZ: "landyishevaya-vzroslaya-ortodontiya",
+		ortopediyaVZ: "landyishevaya-vzroslaya-ortopediya",
+		parodontologia: "landyishevaya-parodontologiya",
+		terapiyaVZ: "landyishevaya-vzroslaya-terapiya",
+	},
+	volkova: {
+		glavnaya: "volkova-glavnaya",
+	},
+};
