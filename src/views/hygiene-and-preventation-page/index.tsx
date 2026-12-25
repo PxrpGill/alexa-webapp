@@ -27,6 +27,7 @@ import type { HygieneAndPreventationPageProps } from "./types/hygiene-and-preven
 
 export default function HygieneAndPreventionPage({
 	initialPromotions,
+	initialDoctors,
 }: HygieneAndPreventationPageProps) {
 	return (
 		<main className="page-offset">
@@ -58,7 +59,12 @@ export default function HygieneAndPreventionPage({
 			/>
 			{/* <HowItWorksSlider className="section" {...HOW_IT_WORKS_SLIDER} /> */}
 			<BeforeAfterSection className="section" {...BEFORE_AFTER_SECTION} />
-			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...EMPLOYEES_SECTION}
+			/>
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
 			{Array.isArray(initialPromotions) && initialPromotions.length > 0 ? (
 				<PromotionsSection className="section" cards={initialPromotions} />

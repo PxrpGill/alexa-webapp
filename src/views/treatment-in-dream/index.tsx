@@ -21,6 +21,7 @@ import type { TreatmentInDreamPageProps } from "./types/treatment-in-dream.types
 
 export default function TreatmentInDreamPage({
 	initialPromotions,
+	initialDoctors,
 }: TreatmentInDreamPageProps) {
 	return (
 		<main className="page-offset">
@@ -48,7 +49,12 @@ export default function TreatmentInDreamPage({
 				{...THIRD_TITLE_DESCRIPTION_SLIDER}
 				className="section"
 			/>
-			<OurPeopleSection className="section" {...OUR_PEOPLE_SECTION} isSlider />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...OUR_PEOPLE_SECTION}
+			/>
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 		</main>
 	);

@@ -146,7 +146,7 @@ export const EMPLOYEES_SECTION: OurPeopleSectionProps = {
         title: 'Смотреть всех специалистов',
         href: SITE_NAVIGATION.vrachi,
     },
-    employees: [GLOBAL_EMPLOYEES.kravchenko],
+    // employees: [GLOBAL_EMPLOYEES.kravchenko],
 };
 
 export const COST_OF_SERVICES: CostOfServicesProps = {

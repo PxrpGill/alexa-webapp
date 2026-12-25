@@ -27,6 +27,7 @@ import InfoTabs from "./ui/info-tabs";
 
 export default function AdultOrthodonticsPage({
 	initialPromotions,
+	initialDoctors,
 }: AdultOrthodonticsPageProps) {
 	return (
 		<main className="page-offset">
@@ -62,7 +63,12 @@ export default function AdultOrthodonticsPage({
 				textBlockPosition="right"
 			/>
 			<BeforeAfterSection className="section" {...BEFORE_AFTER_SECTION} />
-			<OurPeopleSection className="section" isSlider {...OUR_PEOPLE} />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...OUR_PEOPLE}
+			/>
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 		</main>
 	);

@@ -25,6 +25,7 @@ import type { PediatricDentalConsultationPageProps } from "./types/pediatric-den
 
 export default function PediatricDentalConsultationPage({
 	initialPromotions,
+	initialDoctors,
 }: PediatricDentalConsultationPageProps) {
 	return (
 		<main className="page-offset">
@@ -56,7 +57,12 @@ export default function PediatricDentalConsultationPage({
 				{...RECOMMENDS_FOR_CHILDREN_DATA}
 			/>
 			<FirstVisitSection className="section" {...FIRST_VISIT_SECTION_DATA} />
-			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...EMPLOYEES_SECTION}
+			/>
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
 			{Array.isArray(initialPromotions) && initialPromotions.length > 0 ? (
 				<PromotionsSection className="section" cards={initialPromotions} />

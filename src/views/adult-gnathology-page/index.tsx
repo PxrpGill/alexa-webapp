@@ -26,6 +26,7 @@ import type { AdultGnathologyPageProps } from "./types/adult-gnathology-page.typ
 
 export default function AdultGnathologyPage({
 	initialPromotions,
+	initialDoctors,
 }: AdultGnathologyPageProps) {
 	return (
 		<main className="page-offset">
@@ -50,7 +51,12 @@ export default function AdultGnathologyPage({
 				{...THIRD_TITLE_DESCRIPTION_SLIDER}
 				className="section"
 			/>
-			<OurPeopleSection className="section" isSlider {...EMPLOYEES_SECTION} />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...EMPLOYEES_SECTION}
+			/>
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
 			{Array.isArray(initialPromotions) && initialPromotions.length > 0 && (
 				<PromotionsSection className="section" cards={initialPromotions} />

@@ -27,6 +27,7 @@ import type { ChildTherapyPageProps } from "./types/child-therapy-page.types";
 
 export default function ChildTherapyPage({
 	initialPromotions,
+	initialDoctors,
 }: ChildTherapyPageProps) {
 	return (
 		<main className="page-offset">
@@ -59,7 +60,12 @@ export default function ChildTherapyPage({
 			/>
 			{/* <FirstVisitSection className="section" {...FIRST_VISIT_SECTION_DATA} /> */}
 			<BeforeAfterSection className="section" {...BEFORE_AFTER_SECTION} />
-			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...EMPLOYEES_SECTION}
+			/>
 			<CostOfServices className="section" {...COST_OF_SERVICES} />
 			{Array.isArray(initialPromotions) && initialPromotions.length > 0 ? (
 				<PromotionsSection className="section" cards={initialPromotions} />

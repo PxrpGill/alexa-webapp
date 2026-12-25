@@ -641,7 +641,7 @@ export const EMPLOYEES_SECTION: OurPeopleSectionProps = {
 		title: "Смотреть всех специалистов",
 		href: SITE_NAVIGATION.vrachi,
 	},
-	employees: [GLOBAL_EMPLOYEES.kravchenko, GLOBAL_EMPLOYEES.shapavalova],
+	// employees: [GLOBAL_EMPLOYEES.kravchenko, GLOBAL_EMPLOYEES.shapavalova],
 };
 
 export const BRACKETS_HOW_IT_WORKS: OrthoHowItWorksProps = {

@@ -30,6 +30,7 @@ import type { PediatricOrthodonticsPageProps } from "./types/pediatric-orthodont
 
 export default function PediatricOrthodonticsPage({
 	initialPromotions,
+	initialDoctors,
 }: PediatricOrthodonticsPageProps) {
 	return (
 		<main className="page-offset">
@@ -78,7 +79,12 @@ export default function PediatricOrthodonticsPage({
 				<PromotionsSection className="section" cards={initialPromotions} />
 			)}
 			<BeforeAfterSection className="section" {...BEFORE_AFTER_SECTION} />
-			<OurPeopleSection className="section" {...EMPLOYEES_SECTION} isSlider />
+			<OurPeopleSection
+				className="section"
+				isSlider
+				employees={initialDoctors}
+				{...EMPLOYEES_SECTION}
+			/>
 			<AppointmentSchedulingSection {...FORM_DATA} className="section" />
 			<Alexik3D className={css.alexik} />
 		</main>
