@@ -1,26 +1,18 @@
-import { useMutation } from '@tanstack/react-query';
-
 import { requestToPromotion } from '@/entities/promotion/api/request-to-promotion';
-import type { RequestToPromotionType } from '@/entities/promotion/types/request-to-promotion.types';
-import { submitWithGoals } from '@/shared/analytics';
+import { useLeadSubmission } from '@/shared/hooks/use-lead-submission';
 
 export const usePostPromotionRequest = ({
     toggleSuccess,
 }: {
     toggleSuccess: () => void;
 }) => {
-    const mutation = useMutation({
-        mutationFn: async (data: RequestToPromotionType) =>
-            submitWithGoals(
-                () => requestToPromotion(data),
-                'promotion_success'
-            ),
-        retry: false,
-        onSuccess: () => {
-            toggleSuccess();
-        },
-        onError: () => {},
-    });
-
-    return mutation;
+    const { submit, ...state } = useLeadSubmission(
+        requestToPromotion,
+        'promotion_success'
+    );
+    return {
+        ...state,
+        submit: (data: Parameters<typeof requestToPromotion>[0]) =>
+            submit(data, toggleSuccess),
+    };
 };
