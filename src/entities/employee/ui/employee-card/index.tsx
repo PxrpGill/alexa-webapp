@@ -2,6 +2,7 @@
 
 "use client";
 
+import { useLayoutContext } from "@/shared/config/layout-context";
 import Picture from "@/shared/ui/picture";
 
 import type { EmployeeCardProps } from "../../types/employee-card.types";
@@ -21,6 +22,7 @@ export default function EmployeeCard({
 	onAboutButtonClick,
 	onAccreditationButtonClick,
 }: EmployeeCardProps & { headingLevel?: 2 | 3 }) {
+	const { openAppointmentModal } = useLayoutContext();
 	const Heading = headingLevel === 2 ? "h2" : "h3";
 	return (
 		<article className={`${css.root} ${className}`}>
@@ -40,6 +42,15 @@ export default function EmployeeCard({
 						/>
 					)}
 					<div className={css.controls}>
+						<button
+							type="button"
+							className={css.aboutButton}
+							onClick={() =>
+								openAppointmentModal({ title: fullname, source: "doctor_card" })
+							}
+						>
+							Записаться
+						</button>
 						{aboutEmployee && (
 							<button
 								type="button"

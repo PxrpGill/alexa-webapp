@@ -1,6 +1,8 @@
 /** biome-ignore-all lint/suspicious/noArrayIndexKey: intentional suppression */
 /** biome-ignore-all lint/security/noDangerouslySetInnerHtml: intentional suppression */
 
+'use client';
+
 import Link from 'next/link';
 
 import LogoSvg from '@/public/icons/logo.svg';
@@ -15,12 +17,13 @@ import {
 import { useLayoutContext } from '@/shared/config/layout-context';
 import { SITE_NAVIGATION } from '@/shared/config/site-navigation';
 import { BRANCH_COOKIES_VALUES } from '@/shared/hooks/set-branch-in-cookies';
+import Button from '@/shared/ui/button';
 import { FOOTER_DOCUMENTS_NAVIGATION } from '@/widgets/layout/models/footer.constants';
 
 import css from './index.module.css';
 
 export default function StartPart() {
-    const { currentBranch } = useLayoutContext();
+    const { currentBranch, openConsultationModal } = useLayoutContext();
 
     return (
         <div className={css.root}>
@@ -66,6 +69,15 @@ export default function StartPart() {
             </div>
             <nav className={css.links}>
                 <ul className={css.list}>
+                    <li>
+                        <Button
+                            onClick={() =>
+                                openConsultationModal({ source: 'footer' })
+                            }
+                        >
+                            Получить консультацию
+                        </Button>
+                    </li>
                     {FOOTER_DOCUMENTS_NAVIGATION.map((document, index) => (
                         <li key={index} className={css.paragraph}>
                             <Link

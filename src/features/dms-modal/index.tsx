@@ -15,7 +15,7 @@ import ModalTitleBlock from './ui/modal-title-block';
 import SuccessForm from './ui/success-form';
 
 export default function DMSModal() {
-    const { isDMSModalOpen, toggleDMSModal } = useLayoutContext();
+    const { isDMSModalOpen, closeDMSModal, dmsContext } = useLayoutContext();
 
     const [isSuccess, toggleSuccess] = useState<boolean>(false);
 
@@ -27,17 +27,19 @@ export default function DMSModal() {
         if (!isDMSModalOpen) toggleSuccess(false);
     }, [isDMSModalOpen]);
 
+    useEffect(() => closeDMSModal, [closeDMSModal]);
+
     return (
         <Modal
             isOpen={isDMSModalOpen}
-            toggleClose={() => toggleDMSModal(false)}
+            toggleClose={closeDMSModal}
             contentClassName={css.root}
             className={css.rootModal}
         >
             <div className={css.posterWrapper}>
                 <Picture poster={DMS_MODAL_PICTURE} />
             </div>
-            <ModalTitleBlock />
+            <ModalTitleBlock selectedService={dmsContext?.title} />
             <ModalForm toggleSuccess={toggleSuccessFormOpen} />
             <SuccessForm isOpen={isSuccess} />
         </Modal>

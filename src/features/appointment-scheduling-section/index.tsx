@@ -44,7 +44,10 @@ export default function AppointmentSchedulingSection({
                         description={description}
                         className={css.header}
                     />
-                    <AppointmentForm toggleSucces={toggleSuccessFromOpen} />
+                    <AppointmentForm
+                        title={title}
+                        toggleSucces={toggleSuccessFromOpen}
+                    />
                 </div>
                 {poster && (
                     <div className={css.posterWrapper}>

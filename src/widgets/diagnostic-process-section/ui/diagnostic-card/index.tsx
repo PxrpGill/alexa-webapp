@@ -56,7 +56,9 @@ export default function DiagnosticCard({
 					{hoverElements.href && (
 						<Link
 							href={hoverElements.href}
-							onClick={handleSectionScroll}
+							onClick={(event) =>
+								handleSectionScroll(event, { title, source: "cta" })
+							}
 							className={css.link}
 							aria-labelledby={hoverElements.title || title ? labelId : undefined}
 							aria-label={hoverElements.title || title ? undefined : "Записаться на приём"}

@@ -4,10 +4,9 @@
 "use client";
 
 import ButtonIconSVG from "@/public/icons/button-teeth.svg";
-import { defineButtonProps } from "@/shared/helpers/define-site-button-props";
 import type { RequiredField } from "@/shared/types/required-field.types";
-import Button from "@/shared/ui/button";
 import Picture from "@/shared/ui/picture";
+import SiteButton from "@/shared/ui/site-button";
 import type { StepsListProps } from "../../types/steps-section.types";
 import css from "./index.module.css";
 
@@ -34,13 +33,14 @@ export default function Steps({
 						/>
 					)}
 					{step.button && (
-						<Button
-							{...defineButtonProps(step.button)}
+						<SiteButton
+							button={step.button}
+							context={{ title: step.title, source: "cta" }}
 							className={css.button}
 							rightIcon={<ButtonIconSVG className={css.icon} />}
 						>
 							{step.button.title}
-						</Button>
+						</SiteButton>
 					)}
 					{step.mockup && (
 						<Picture poster={step.mockup} className={css.mockup} />

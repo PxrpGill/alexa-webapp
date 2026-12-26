@@ -5,9 +5,8 @@
 
 import ButtonIconSVG from '@/public/icons/button-teeth.svg';
 import MiniIconSVG from '@/public/icons/mini-logo.svg';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
 import { AnimationWrapper } from '@/shared/ui/animation-wrapper';
-import Button from '@/shared/ui/button';
+import SiteButton from '@/shared/ui/site-button';
 
 import css from './index.module.css';
 import type { TitleStickySectionProps } from './types/title-sticky-section.types';
@@ -52,15 +51,19 @@ export default function TitleStickySection({
                             />
                         )}
                         {card.button && (
-                            <Button
+                            <SiteButton
                                 className={css.cardButton}
                                 rightIcon={
                                     <ButtonIconSVG className={css.buttonIcon} />
                                 }
-                                {...defineButtonProps(card.button)}
+                                button={card.button}
+                                context={{
+                                    title: card.title ?? title,
+                                    source: 'cta',
+                                }}
                             >
                                 {card.button.title}
-                            </Button>
+                            </SiteButton>
                         )}
                     </AnimationWrapper>
                 ))}

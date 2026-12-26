@@ -113,6 +113,7 @@
     @mixin responsive gap, 5, 5;
     @mixin responsive padding-block-start, 15, 10;
 
+    flex-wrap: wrap;
     justify-content: space-between;
     margin-block-start: auto;
     display: flex;

@@ -20,7 +20,7 @@ export default function TitleBlock({
                     className={css.title}
                 />
             )}
-            {imageCard && <ImageCard {...imageCard} />}
+            {imageCard && <ImageCard {...imageCard} title={title} />}
         </AnimationWrapper>
     );
 }

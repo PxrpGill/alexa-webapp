@@ -4,7 +4,11 @@ import { APPOINTMENT_MODAL_TITLE_BLOCK } from '../../models/appointment-modal.co
 
 import css from './index.module.css';
 
-export default function ModalTitleBlock() {
+export default function ModalTitleBlock({
+    selectedService,
+}: {
+    selectedService?: string;
+}) {
     return (
         <div className={css.root}>
             <h2
@@ -19,6 +23,11 @@ export default function ModalTitleBlock() {
                 }}
                 className={css.description}
             />
+            {selectedService && (
+                <p className={css.description}>
+                    Выбранная услуга: {selectedService}
+                </p>
+            )}
         </div>
     );
 }

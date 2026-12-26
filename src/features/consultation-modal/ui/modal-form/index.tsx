@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { useLayoutContext } from '@/shared/config/layout-context';
@@ -9,6 +8,7 @@ import {
     FULL_NAME_VALIDATION,
     PHONE_VALIDATION,
 } from '@/shared/config/validation-rules';
+import { BRANCH_COOKIES_VALUES } from '@/shared/hooks/set-branch-in-cookies';
 import type { PostRequestType } from '@/shared/types/post-requests.types';
 import Button from '@/shared/ui/button';
 import Checkbox from '@/shared/ui/checkbox';
@@ -20,28 +20,30 @@ import type { ConsultationFormProps } from '../../types/consultation-modal.props
 import css from './index.module.css';
 
 export default function ModalForm({ toggleSuccess }: ConsultationFormProps) {
-    const { currentBranch } = useLayoutContext();
+    const { currentBranch, consultationContext } = useLayoutContext();
     const pathname = usePathname();
 
     const {
         register,
         formState: { isValid, errors },
         handleSubmit,
-        setValue,
     } = useForm<PostRequestType>({
         mode: 'onChange',
-        defaultValues: { page_url: pathname, branch_slug: currentBranch },
     });
     const { mutate, isPending } = usePostConsultaiton({ toggleSuccess });
-
-    useEffect(() => {
-        setValue('branch_slug', currentBranch ?? '');
-    }, [currentBranch, setValue]);
 
     return (
         <form
             className={css.root}
-            onSubmit={handleSubmit((data) => mutate(data))}
+            onSubmit={handleSubmit((data) =>
+                mutate({
+                    ...data,
+                    page_url: pathname,
+                    branch_slug:
+                        currentBranch ?? BRANCH_COOKIES_VALUES.landyshevaya,
+                    context: consultationContext,
+                })
+            )}
         >
             <div className={css.inputs}>
                 <Input

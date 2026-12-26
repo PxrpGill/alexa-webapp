@@ -15,8 +15,11 @@ import ModalTitleBlock from './ui/modal-title-block';
 import SuccessForm from './ui/success-form';
 
 export default function AppointmentModal() {
-    const { isAppointmentModalOpen, toggleAppointmentModal } =
-        useLayoutContext();
+    const {
+        isAppointmentModalOpen,
+        closeAppointmentModal,
+        appointmentContext,
+    } = useLayoutContext();
 
     const [isSuccess, toggleSuccess] = useState<boolean>(false);
 
@@ -31,14 +34,14 @@ export default function AppointmentModal() {
     return (
         <Modal
             isOpen={isAppointmentModalOpen}
-            toggleClose={() => toggleAppointmentModal(false)}
+            toggleClose={closeAppointmentModal}
             contentClassName={css.root}
             className={css.rootModal}
         >
             <div className={css.posterWrapper}>
                 <Picture poster={APPOINTMENT_MODAL_PICTURE} />
             </div>
-            <ModalTitleBlock />
+            <ModalTitleBlock selectedService={appointmentContext?.title} />
             <ModalForm toggleSuccess={toggleSuccessFormOpen} />
             <SuccessForm isOpen={isSuccess} />
         </Modal>

@@ -15,8 +15,11 @@ import ModalTitleBlock from './ui/modal-title-block';
 import SuccessForm from './ui/success-form';
 
 export default function ConsultationModal() {
-    const { isConsultationModalOpen, toggleConsultationModal } =
-        useLayoutContext();
+    const {
+        isConsultationModalOpen,
+        closeConsultationModal,
+        consultationContext,
+    } = useLayoutContext();
 
     const [isSuccess, toggleSuccess] = useState<boolean>(false);
 
@@ -31,14 +34,14 @@ export default function ConsultationModal() {
     return (
         <Modal
             isOpen={isConsultationModalOpen}
-            toggleClose={() => toggleConsultationModal(false)}
+            toggleClose={closeConsultationModal}
             contentClassName={css.root}
             className={css.rootModal}
         >
             <div className={css.posterWrapper}>
                 <Picture poster={CONSULTATION_MODAL_PICTURE} />
             </div>
-            <ModalTitleBlock />
+            <ModalTitleBlock selectedService={consultationContext?.title} />
             <ModalForm toggleSuccess={toggleSuccessFormOpen} />
             <SuccessForm isOpen={isSuccess} />
         </Modal>

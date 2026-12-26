@@ -3,7 +3,7 @@
 'use client';
 
 import ButtonIconSVG from '@/public/icons/button-teeth.svg';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
+import { useSiteButtonProps } from '@/shared/helpers/define-site-button-props';
 import Button from '@/shared/ui/button';
 
 import type { PromoCardProps } from '../../types/promo-section.types';
@@ -17,6 +17,8 @@ export default function PromoCard({
     button,
     theme = 'light',
 }: PromoCardProps) {
+    const buttonProps = useSiteButtonProps(button, { title, source: 'cta' });
+
     return (
         <article className={`${css.root} ${className} ${css[theme]}`}>
             {title && (
@@ -35,7 +37,7 @@ export default function PromoCard({
                 <Button
                     className={css.button}
                     rightIcon={<ButtonIconSVG className={css.icon} />}
-                    {...defineButtonProps(button)}
+                    {...buttonProps}
                 >
                     {button.title ?? 'Записаться на прием'}
                 </Button>
