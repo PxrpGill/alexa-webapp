@@ -97,7 +97,7 @@ export const CHILD_WHAT_INCLUDES_SERVICES: ChildWhatIncludesServicesProps = {
 
 export const RECOMMENDS_FOR_CHILDREN_DATA: RecommendsForChildrenProps = {
 	sectionHeader: {
-		title: "Когда ребёнку подойдёт «лечение во&nbsp;сне»?",
+		title: "Когда ребёнку подойдёт лечение «во&nbsp;сне»?",
 		description:
 			"Сон нужен не&nbsp;всем&nbsp;&mdash; решение принимает врач после осмотра. Но&nbsp;есть ситуации, в&nbsp;которых обычное лечение в&nbsp;кресле почти невозможно.",
 		mockup: "/mock/pediatric-surgery/recommend-for-children/alexik-doctor.png",
