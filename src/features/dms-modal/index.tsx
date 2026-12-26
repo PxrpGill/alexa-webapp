@@ -2,7 +2,7 @@
 
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 
 import { useLayoutContext } from '@/shared/config/layout-context';
 import Modal from '@/shared/ui/modal';
@@ -12,20 +12,10 @@ import css from './index.module.css';
 import { DMS_MODAL_PICTURE } from './models/dms-modal.constants';
 import ModalForm from './ui/modal-form';
 import ModalTitleBlock from './ui/modal-title-block';
-import SuccessForm from './ui/success-form';
 
 export default function DMSModal() {
-    const { isDMSModalOpen, closeDMSModal, dmsContext } = useLayoutContext();
-
-    const [isSuccess, toggleSuccess] = useState<boolean>(false);
-
-    const toggleSuccessFormOpen = useCallback(() => {
-        toggleSuccess(true);
-    }, []);
-
-    useEffect(() => {
-        if (!isDMSModalOpen) toggleSuccess(false);
-    }, [isDMSModalOpen]);
+    const { isDMSModalOpen, closeDMSModal, dmsContext, dmsOpeningId } =
+        useLayoutContext();
 
     useEffect(() => closeDMSModal, [closeDMSModal]);
 
@@ -40,8 +30,7 @@ export default function DMSModal() {
                 <Picture poster={DMS_MODAL_PICTURE} />
             </div>
             <ModalTitleBlock selectedService={dmsContext?.title} />
-            <ModalForm toggleSuccess={toggleSuccessFormOpen} />
-            <SuccessForm isOpen={isSuccess} />
+            <ModalForm key={dmsOpeningId} />
         </Modal>
     );
 }

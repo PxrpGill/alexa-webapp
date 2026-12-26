@@ -2,26 +2,24 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useRef } from 'react';
 import { useForm } from 'react-hook-form';
 
 import ButtonIconSVG from '@/public/icons/button-teeth.svg';
-import { APPOINTMENT_ID } from '@/shared/config/global-constants.constants';
 import { useLayoutContext } from '@/shared/config/layout-context';
 import { SITE_NAVIGATION } from '@/shared/config/site-navigation';
 import {
     FULL_NAME_VALIDATION,
     PHONE_VALIDATION,
 } from '@/shared/config/validation-rules';
-import { APPOINTMENT_LINK_EVENT } from '@/shared/helpers/handle-section-scroll';
 import { normalizeLeadTitle } from '@/shared/helpers/normalize-lead-title';
 import { BRANCH_COOKIES_VALUES } from '@/shared/hooks/set-branch-in-cookies';
-import type { LeadContext } from '@/shared/types/lead-context.types';
 import type { PostRequestType } from '@/shared/types/post-requests.types';
 import Button from '@/shared/ui/button';
 import Checkbox from '@/shared/ui/checkbox';
 import Input from '@/shared/ui/input';
+import LeadSubmitError from '@/shared/ui/lead-submit-error';
 
+import { useAppointmentLinkContext } from '../../hooks/use-appointment-link-context';
 import { usePostAppointmentScheduling } from '../../hooks/use-post-appointment-scheduling';
 import type { AppointmentFormProps } from '../../types/appointment-scheduling.types';
 
@@ -33,39 +31,10 @@ export default function AppointmentForm({
 }: AppointmentFormProps) {
     const pathname = usePathname();
     const { currentBranch } = useLayoutContext();
-    const formRef = useRef<HTMLFormElement>(null);
-    const linkContext = useRef<
-        | {
-              pathname: string;
-              context: LeadContext;
-          }
-        | undefined
-    >(undefined);
-
-    useEffect(() => {
-        const section = formRef.current?.closest(`#${APPOINTMENT_ID.source}`);
-        if (!section) return;
-
-        let wasVisible = false;
-        const receiveContext = (event: Event) => {
-            const context = (event as CustomEvent<LeadContext>).detail;
-            linkContext.current = context ? { pathname, context } : undefined;
-        };
-        const observer = new IntersectionObserver(([entry]) => {
-            if (wasVisible && !entry.isIntersecting)
-                linkContext.current = undefined;
-            wasVisible = entry.isIntersecting;
-        });
-
-        section.addEventListener(APPOINTMENT_LINK_EVENT, receiveContext);
-        observer.observe(section);
-
-        return () => {
-            section.removeEventListener(APPOINTMENT_LINK_EVENT, receiveContext);
-            observer.disconnect();
-            linkContext.current = undefined;
-        };
-    }, [pathname]);
+    const { formRef, context, clearContext } =
+        useAppointmentLinkContext(pathname);
+    const selectedService = context?.title;
+    const { submit, isPending, isError } = usePostAppointmentScheduling();
 
     const {
         register,
@@ -74,37 +43,35 @@ export default function AppointmentForm({
     } = useForm<PostRequestType>({
         mode: 'onChange',
     });
-    const { mutate, isPending } = usePostAppointmentScheduling({
-        toggleSucces: () => {
-            linkContext.current = undefined;
-            toggleSucces();
-        },
-    });
-
     return (
         <form
             className={`${css.root}`}
             ref={formRef}
             onSubmit={handleSubmit((data) => {
-                const linked =
-                    linkContext.current?.pathname === pathname
-                        ? linkContext.current.context
-                        : undefined;
-                mutate({
-                    ...data,
-                    page_url: pathname,
-                    branch_slug:
-                        currentBranch ?? BRANCH_COOKIES_VALUES.landyshevaya,
-                    context: {
-                        source: 'inline_form',
-                        ...linked,
-                        title:
-                            normalizeLeadTitle(linked?.title) ??
-                            normalizeLeadTitle(title),
+                submit(
+                    {
+                        ...data,
+                        page_url: pathname,
+                        branch_slug:
+                            currentBranch ?? BRANCH_COOKIES_VALUES.landyshevaya,
+                        context: {
+                            source: 'inline_form',
+                            ...context,
+                            title: selectedService ?? normalizeLeadTitle(title),
+                        },
                     },
-                });
+                    () => {
+                        clearContext();
+                        toggleSucces();
+                    }
+                );
             })}
         >
+            {selectedService && (
+                <p className={css.selectedService}>
+                    Выбранная услуга: {selectedService}
+                </p>
+            )}
             <div className={css.inputGroup}>
                 <Input
                     label="Имя"
@@ -155,10 +122,11 @@ export default function AppointmentForm({
                     {...register('is_privacy_agreement', { required: true })}
                 />
             </div>
+            {isError && <LeadSubmitError />}
             <Button
                 className={css.button}
                 type="submit"
-                disabled={!isValid}
+                disabled={!isValid || isPending}
                 isLoading={isPending}
                 rightIcon={<ButtonIconSVG className={css.icon} />}
             >
