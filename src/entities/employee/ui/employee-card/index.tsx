@@ -22,7 +22,6 @@ export default function EmployeeCard({
 	onAboutButtonClick,
 	onAccreditationButtonClick,
 }: EmployeeCardProps & { headingLevel?: 2 | 3 }) {
-	const { openAppointmentModal } = useLayoutContext();
 	const Heading = headingLevel === 2 ? "h2" : "h3";
 	return (
 		<article className={`${css.root} ${className}`}>
