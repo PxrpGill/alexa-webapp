@@ -2,7 +2,6 @@
 
 "use client";
 
-import { useLayoutContext } from "@/shared/config/layout-context";
 import Picture from "@/shared/ui/picture";
 
 import type { EmployeeCardProps } from "../../types/employee-card.types";
@@ -25,7 +24,9 @@ export default function EmployeeCard({
 	const Heading = headingLevel === 2 ? "h2" : "h3";
 	return (
 		<article className={`${css.root} ${className}`}>
-			<div className={css.wrap}>{poster && <Picture poster={poster} alt={fullname} />}</div>
+			<div className={css.wrap}>
+				{poster && <Picture poster={poster} alt={fullname} />}
+			</div>
 			<div className={css.titleBlock}>
 				<div className={css.titleWrap} ref={contentsRef} style={contentsStyle}>
 					{fullname && (
