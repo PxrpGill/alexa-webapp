@@ -572,12 +572,12 @@ export const OUR_WORK: OurWorkProps = {
 				webp: { src: "/mock/our-work/10-work.webp" },
 			},
 		},
-		{
-			size: "big",
-			poster: {
-				webp: { src: "/mock/our-work/7-work.webp" },
-			},
-		},
+		// {
+		// 	size: "big",
+		// 	poster: {
+		// 		webp: { src: "/mock/our-work/7-work.webp" },
+		// 	},
+		// },
 		{
 			size: "big",
 			poster: {
