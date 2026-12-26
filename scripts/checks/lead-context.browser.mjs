@@ -27,13 +27,9 @@ test('Lead Context в production-сборке', async (t) => {
         browserURL: `http://127.0.0.1:${chrome.port}`,
     });
     t.after(() => browser.disconnect());
-    const page = await browser.newPage();
-    await page.setViewport({ width: 1440, height: 900 });
-    await page.setRequestInterception(true);
-
     const sent = [];
     let reply = async () => 200;
-    page.on('request', async (request) => {
+    const intercept = async (request) => {
         const { origin, pathname } = new URL(request.url());
         if (!/^\/api\/v1\/(appointments|consultation|dms)$/.test(pathname)) {
             return origin === base ? request.continue() : request.abort();
@@ -56,7 +52,14 @@ test('Lead Context в production-сборке', async (t) => {
             contentType: 'application/json',
             body: JSON.stringify({ message: 'fixture' }),
         });
-    });
+    };
+    const preparePage = async (page) => {
+        await page.setViewport({ width: 1440, height: 900 });
+        await page.setRequestInterception(true);
+        page.on('request', intercept);
+        return page;
+    };
+    let page = await preparePage(await browser.newPage());
 
     const visit = async (path) => {
         await page.goto(base + path, { waitUntil: 'networkidle2' });
@@ -113,25 +116,33 @@ test('Lead Context в production-сборке', async (t) => {
             form.elements.patient_phone.value,
             form.elements.is_privacy_agreement.checked,
         ]);
-    const fill = async (scope) => {
+    const fill = async (scope, acceptPrivacy = true) => {
         await page.waitForSelector(`${scope} form`);
-        await page.$eval(`${scope} form`, (form) => {
-            const set = Object.getOwnPropertyDescriptor(
-                HTMLInputElement.prototype,
-                'value'
-            ).set;
-            for (const [name, value] of [
-                ['patient_name', 'Иван Иванов'],
-                ['patient_phone', '+79991234567'],
-            ]) {
-                const input = form.elements[name];
-                set.call(input, value);
-                input.dispatchEvent(new Event('input', { bubbles: true }));
-            }
-            if (!form.elements.is_privacy_agreement.checked)
-                form.elements.is_privacy_agreement.click();
-        });
-        await page.waitForSelector(`${scope} button[type="submit"]:enabled`);
+        await page.$eval(
+            `${scope} form`,
+            (form, accept) => {
+                const set = Object.getOwnPropertyDescriptor(
+                    HTMLInputElement.prototype,
+                    'value'
+                ).set;
+                for (const [name, value] of [
+                    ['patient_name', 'Иван Иванов'],
+                    ['patient_phone', '+79991234567'],
+                ]) {
+                    const input = form.elements[name];
+                    set.call(input, value);
+                    input.dispatchEvent(new Event('input', { bubbles: true }));
+                }
+                if (accept && !form.elements.is_privacy_agreement.checked)
+                    form.elements.is_privacy_agreement.click();
+            },
+            acceptPrivacy
+        );
+        if (acceptPrivacy) {
+            await page.waitForSelector(
+                `${scope} button[type="submit"]:enabled`
+            );
+        }
     };
     const send = (scope, times = 1) =>
         page.$eval(
@@ -331,6 +342,65 @@ test('Lead Context в production-сборке', async (t) => {
                         .getElementById('appointment')
                         .innerText.includes('Выбранная услуга:')
             );
+        }
+    );
+
+    await t.test(
+        'ДМС: видимые подписи согласий соответствуют полям payload',
+        async () => {
+            reply = async () => 200;
+            await page.close();
+            const context = await browser.createBrowserContext();
+            page = await preparePage(await context.newPage());
+            await visit('/dms');
+            const open = () =>
+                card('Узнайте, какие услуги входят именно в ваш полис!');
+            const toggleConsent = (text) =>
+                page.$eval(
+                    `${modal} form`,
+                    (form, labelText) => {
+                        const label = [...form.querySelectorAll('label')].find(
+                            (item) =>
+                                item.textContent
+                                    .replace(/\s+/g, ' ')
+                                    .includes(labelText)
+                        );
+                        if (!label?.control)
+                            throw new Error(`Нет согласия: ${labelText}`);
+                        label.control.click();
+                        return label.control.name;
+                    },
+                    text
+                );
+
+            const privacy = 'обработкой персональных данных';
+            const ads = 'Согласие на получение рассылки';
+            const submitButton = `${modal} button[type="submit"]`;
+
+            await open();
+            await fill(modal, false);
+            assert.equal(await toggleConsent(privacy), 'is_privacy_agreement');
+            await page.waitForSelector(`${submitButton}:enabled`);
+            await send(modal);
+            await success(modal, true);
+            assert.equal(latest('dms').is_privacy_agreement, true);
+            assert.equal(latest('dms').is_ad_agreement, false);
+
+            await closeModal();
+            await page.waitForSelector(modal, { hidden: true });
+            await open();
+            await fill(modal, false);
+            assert.equal(await toggleConsent(ads), 'is_ad_agreement');
+            assert.equal(
+                await page.$eval(submitButton, (button) => button.disabled),
+                true
+            );
+            await toggleConsent(privacy);
+            await page.waitForSelector(`${submitButton}:enabled`);
+            await send(modal);
+            await success(modal, true);
+            assert.equal(latest('dms').is_privacy_agreement, true);
+            assert.equal(latest('dms').is_ad_agreement, true);
         }
     );
 });

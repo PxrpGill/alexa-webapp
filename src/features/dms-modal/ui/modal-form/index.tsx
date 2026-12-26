@@ -67,7 +67,9 @@ export default function ModalForm() {
                 </div>
                 <div className={css.documents}>
                     <Checkbox
-                        {...register('is_ad_agreement')}
+                        {...register('is_privacy_agreement', {
+                            required: true,
+                        })}
                         label={
                             <p className={css.label}>
                                 Я&nbsp;согласен с&nbsp;
@@ -88,9 +90,7 @@ export default function ModalForm() {
                         }
                     />
                     <Checkbox
-                        {...register('is_privacy_agreement', {
-                            required: true,
-                        })}
+                        {...register('is_ad_agreement')}
                         label={
                             <p className={css.label}>
                                 <Link
