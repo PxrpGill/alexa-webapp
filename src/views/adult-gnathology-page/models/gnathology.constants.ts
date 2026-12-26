@@ -211,7 +211,7 @@ export const FIRST_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
 
 export const SECOND_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
     textBlock: {
-        title: 'Комфортная атмосфера:',
+        title: 'Комфортная атмосфера',
         description:
             'Мы&nbsp;делаем все возможное, чтобы ваше посещение было приятным и&nbsp;безопасным.',
     },
@@ -236,7 +236,7 @@ export const SECOND_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
 
 export const THIRD_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
     textBlock: {
-        title: 'Профессионализм:',
+        title: 'Профессионализм',
         description:
             'Наши врачи специализируются на&nbsp;диагностике и&nbsp;лечении нарушений работы височно-челюстного сустава.',
     },

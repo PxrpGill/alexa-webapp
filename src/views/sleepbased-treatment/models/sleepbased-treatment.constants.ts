@@ -528,7 +528,7 @@ export const SEVORAN_STEPS_SECTION: StepsSectionProps = {
 };
 
 export const NARKOZ_STEPS_SECTION: StepsSectionProps = {
-	title: "Введение в&nbsp;наркоз протекает в&nbsp;5&nbsp;этапов",
+	title: "Введение в&nbsp;наркоз протекает в&nbsp;4&nbsp;этапа",
 	steps: [
 		{
 			title:
