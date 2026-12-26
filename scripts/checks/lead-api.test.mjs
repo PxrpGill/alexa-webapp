@@ -31,6 +31,8 @@ test('POST заявок отклоняет ошибки API и допускае�
     );
     const { postDMSForm } = await import(`${SRC}/shared/api/post-dms-form.ts`);
 
+    const { requestToPromotion } = await import(`${SRC}/entities/promotion/api/request-to-promotion.ts`);
+
     const body = {
         patient_name: 'Иван Иванов',
         patient_phone: '+79991234567',
@@ -45,6 +47,7 @@ test('POST заявок отклоняет ошибки API и допускае�
         ['appointments', postAppointmentForm],
         ['consultation', postConsultationForm],
         ['dms', postDMSForm],
+        ['promotions/request', requestToPromotion],
     ]) {
         await t.test(endpoint, async () => {
             received.length = 0;

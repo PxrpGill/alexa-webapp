@@ -29,7 +29,9 @@ export default function ModalForm({ toggleSuccess }: PromotionsFormProps) {
     } = useForm<RequestToPromotionType>({
         mode: 'onChange',
     });
-    const { mutate, isPending } = usePostPromotionModal({ toggleSuccess });
+    const { submit, isPending, isError } = usePostPromotionModal({
+        toggleSuccess,
+    });
 
     useEffect(() => {
         setValue('slug', selectedPromotion?.slug ?? '');
@@ -38,7 +40,7 @@ export default function ModalForm({ toggleSuccess }: PromotionsFormProps) {
     return (
         <form
             className={css.root}
-            onSubmit={handleSubmit((data) => mutate(data))}
+            onSubmit={handleSubmit((data) => submit(data))}
         >
             <div className={css.inputs}>
                 <Input
@@ -90,9 +92,14 @@ export default function ModalForm({ toggleSuccess }: PromotionsFormProps) {
                     }
                 />
             </div>
+            {isError && (
+                <p role="alert">
+                    Не удалось отправить заявку. Попробуйте ещё раз.
+                </p>
+            )}
             <Button
                 className={css.button}
-                disabled={!isValid}
+                disabled={!isValid || isPending}
                 type="submit"
                 isLoading={isPending}
             >

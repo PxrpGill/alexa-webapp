@@ -1,29 +1,27 @@
 import { useMutation } from '@tanstack/react-query';
 import { useRef } from 'react';
 
-import type {
-    PostRequestResponseType,
-    PostRequestType,
-} from '../types/post-requests.types';
+import { type LeadGoal, submitWithGoals } from '@/shared/analytics';
 
-export function useLeadSubmission(
-    post: (data: PostRequestType) => Promise<PostRequestResponseType>
+export function useLeadSubmission<TData, TResponse>(
+    post: (data: TData) => Promise<TResponse>,
+    goal: LeadGoal
 ) {
     const submitting = useRef(false);
     const { mutate, isPending, isSuccess, isError } = useMutation({
-        mutationFn: post,
+        mutationFn: (data: TData) => submitWithGoals(() => post(data), goal),
         retry: false,
+        onSettled: () => {
+            submitting.current = false;
+        },
     });
 
-    function submit(data: PostRequestType, onSuccess?: () => void) {
+    function submit(data: TData, onSuccess?: () => void) {
         if (submitting.current || isPending) return;
 
         submitting.current = true;
         mutate(data, {
             onSuccess,
-            onSettled: () => {
-                submitting.current = false;
-            },
         });
     }
 

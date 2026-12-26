@@ -33,12 +33,14 @@ export default function RequestForm({
         mode: 'onChange',
         defaultValues: { slug },
     });
-    const { mutate, isPending } = usePostPromotionRequest({ toggleSuccess });
+    const { submit, isPending, isError } = usePostPromotionRequest({
+        toggleSuccess,
+    });
 
     return (
         <form
             className={css.root}
-            onSubmit={handleSubmit((data) => mutate(data))}
+            onSubmit={handleSubmit((data) => submit(data))}
         >
             <div className={css.inputGroup}>
                 <Input
@@ -91,10 +93,15 @@ export default function RequestForm({
                     {...register('is_privacy_agreement', { required: true })}
                 />
             </div>
+            {isError && (
+                <p role="alert">
+                    Не удалось отправить заявку. Попробуйте ещё раз.
+                </p>
+            )}
             <Button
                 className={css.button}
                 type="submit"
-                disabled={!isValid}
+                disabled={!isValid || isPending}
                 isLoading={isPending}
                 rightIcon={<ButtonIconSVG className={css.icon} />}
             >
