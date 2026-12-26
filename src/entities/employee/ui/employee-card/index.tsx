@@ -42,15 +42,6 @@ export default function EmployeeCard({
 						/>
 					)}
 					<div className={css.controls}>
-						<button
-							type="button"
-							className={css.aboutButton}
-							onClick={() =>
-								openAppointmentModal({ title: fullname, source: "doctor_card" })
-							}
-						>
-							Записаться
-						</button>
 						{aboutEmployee && (
 							<button
 								type="button"
