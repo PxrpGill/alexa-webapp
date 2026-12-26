@@ -6,9 +6,8 @@
 
 import ButtonIconSVG from '@/public/icons/button-teeth.svg';
 import { chunkArray } from '@/shared/helpers/chunk-array';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
 import { AnimationWrapper } from '@/shared/ui/animation-wrapper';
-import Button from '@/shared/ui/button';
+import SiteButton from '@/shared/ui/site-button';
 
 import type { BrickworkCardsProps } from '../../types/brickwork-section.types';
 
@@ -58,7 +57,7 @@ export default function SectionCards({
                                 />
                             )}
                             {card.button && (
-                                <Button
+                                <SiteButton
                                     className={css.button}
                                     theme={
                                         card.cardTheme === 'white'
@@ -70,10 +69,14 @@ export default function SectionCards({
                                             className={css.buttonIcon}
                                         />
                                     }
-                                    {...defineButtonProps(card.button)}
+                                    button={card.button}
+                                    context={{
+                                        title: card.title,
+                                        source: 'cta',
+                                    }}
                                 >
                                     {card.button.title ?? 'Записаться на прием'}
-                                </Button>
+                                </SiteButton>
                             )}
                         </AnimationWrapper>
                     ))}

@@ -8,15 +8,11 @@ import { API_URLS } from './api-urls';
 
 export const postConsultationForm = async (
     data: PostRequestType
-): Promise<PostRequestResponseType | unknown> => {
-    try {
-        const response = await apiInstance.post(
-            API_URLS.postConsultation,
-            data
-        );
+): Promise<PostRequestResponseType> => {
+    const response = await apiInstance.post<PostRequestResponseType>(
+        API_URLS.postConsultation,
+        data
+    );
 
-        return response.data;
-    } catch (error) {
-        return error;
-    }
+    return response.data;
 };

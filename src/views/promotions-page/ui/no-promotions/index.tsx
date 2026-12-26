@@ -2,7 +2,7 @@
 
 'use client';
 
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
+import { useSiteButtonProps } from '@/shared/helpers/define-site-button-props';
 import { AnimationWrapper } from '@/shared/ui/animation-wrapper';
 import Button from '@/shared/ui/button';
 
@@ -16,6 +16,8 @@ export default function NoPromotions({
     button,
     className,
 }: NoPromotionsProps) {
+    const buttonProps = useSiteButtonProps(button, { title, source: 'cta' });
+
     if (!title) return null;
 
     return (
@@ -35,10 +37,7 @@ export default function NoPromotions({
                     />
                 )}
                 {button && (
-                    <Button
-                        className={css.button}
-                        {...defineButtonProps(button)}
-                    >
+                    <Button className={css.button} {...buttonProps}>
                         {button.title ?? 'Записаться на консультацию'}
                     </Button>
                 )}

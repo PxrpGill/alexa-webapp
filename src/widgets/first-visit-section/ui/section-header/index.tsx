@@ -4,7 +4,7 @@
 'use client';
 
 import ButtonIconSVG from '@/public/icons/button-teeth.svg';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
+import { useSiteButtonProps } from '@/shared/helpers/define-site-button-props';
 import { useIntersectionObserver } from '@/shared/hooks/use-intersection-observer';
 import Button from '@/shared/ui/button';
 
@@ -23,6 +23,8 @@ export default function SectionHeader({
         freezeOnceVisible: true,
     });
 
+    const buttonProps = useSiteButtonProps(button, { title, source: 'cta' });
+
     if (!title) return null;
 
     return (
@@ -40,7 +42,7 @@ export default function SectionHeader({
                 <Button
                     className={css.button}
                     rightIcon={<ButtonIconSVG className={css.icon} />}
-                    {...defineButtonProps(button)}
+                    {...buttonProps}
                 >
                     {button.title}
                 </Button>

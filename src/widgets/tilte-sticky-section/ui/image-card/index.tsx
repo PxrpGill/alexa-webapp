@@ -1,19 +1,25 @@
 'use client';
 
 import ButtonIcon from '@/public/icons/button-teeth.svg';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
+import { useSiteButtonProps } from '@/shared/helpers/define-site-button-props';
 import Button from '@/shared/ui/button';
 import Picture from '@/shared/ui/picture';
 
-import type { ImageCardProps } from '../../types/title-sticky-section.types';
+import type {
+    ImageCardProps,
+    TitleBlockProps,
+} from '../../types/title-sticky-section.types';
 
 import css from './index.module.css';
 
 export default function ImageCard({
     button,
+    title,
     poster,
     className,
-}: ImageCardProps) {
+}: ImageCardProps & Pick<TitleBlockProps, 'title'>) {
+    const buttonProps = useSiteButtonProps(button, { title, source: 'cta' });
+
     return (
         <div className={`${css.root} ${className}`}>
             <div className={css.pictureWrapper}>
@@ -23,7 +29,7 @@ export default function ImageCard({
                 <Button
                     className={css.button}
                     rightIcon={<ButtonIcon className={css.buttonIcon} />}
-                    {...defineButtonProps(button)}
+                    {...buttonProps}
                 >
                     {button.title ?? 'Записаться на прием'}
                 </Button>

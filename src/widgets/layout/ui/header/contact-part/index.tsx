@@ -13,11 +13,13 @@ import {
 import { useLayoutContext } from '@/shared/config/layout-context';
 import { BRANCH_COOKIES_VALUES } from '@/shared/hooks/set-branch-in-cookies';
 import type { PropsWithClassName } from '@/shared/types/props-with-classname';
+import Button from '@/shared/ui/button';
 
 import css from './index.module.css';
 
 export default function ContactPart({ className }: PropsWithClassName) {
-    const { isMenuOpen, toggleMenuOpen, currentBranch } = useLayoutContext();
+    const { isMenuOpen, toggleMenuOpen, currentBranch, openAppointmentModal } =
+        useLayoutContext();
 
     return (
         <div className={`${css.root} ${className}`.trim()}>
@@ -57,6 +59,12 @@ export default function ContactPart({ className }: PropsWithClassName) {
             >
                 <PhoneSVG className={css.circleIcon} />
             </a>
+            <Button
+                className={css.button}
+                onClick={() => openAppointmentModal({ source: 'header' })}
+            >
+                Записаться
+            </Button>
             <button
                 className={css.menuButton}
                 type="button"

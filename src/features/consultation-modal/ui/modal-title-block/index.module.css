@@ -22,4 +22,6 @@
 
 .description {
     @mixin b2;
+
+    overflow-wrap: anywhere;
 }

@@ -4,7 +4,7 @@
 "use client";
 
 import ButtonIconSVG from "@/public/icons/button-teeth.svg";
-import { defineButtonProps } from "@/shared/helpers/define-site-button-props";
+import { useSiteButtonProps } from "@/shared/helpers/define-site-button-props";
 import { formatPrice } from "@/shared/helpers/format-price";
 import Button from "@/shared/ui/button";
 import Picture from "@/shared/ui/picture";
@@ -23,6 +23,11 @@ export default function OrthoPriceCard({
 	advantages,
 	button,
 }: OrthoPriceCardProps) {
+	const buttonProps = useSiteButtonProps(button, {
+		title,
+		source: "price_card",
+	});
+
 	return (
 		<article className={`${css.root} ${className}`}>
 			<div className={css.posterWrapper}>
@@ -104,7 +109,7 @@ export default function OrthoPriceCard({
 
 			<div className={css.controls}>
 				<Button
-					{...defineButtonProps(button)}
+					{...buttonProps}
 					className={css.button}
 					rightIcon={<ButtonIconSVG className={css.icon} />}
 				>

@@ -3,7 +3,7 @@
 'use client';
 
 import ButtonIconSvg from '@/public/icons/button-teeth.svg';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
+import { useSiteButtonProps } from '@/shared/helpers/define-site-button-props';
 import { AnimationWrapper } from '@/shared/ui/animation-wrapper';
 import Button from '@/shared/ui/button';
 import Picture from '@/shared/ui/picture';
@@ -18,6 +18,8 @@ export default function StillQuestions({
     button,
     className,
 }: StillQuestionProps) {
+    const buttonProps = useSiteButtonProps(button, { title, source: 'cta' });
+
     return (
         <AnimationWrapper
             as="section"
@@ -43,7 +45,7 @@ export default function StillQuestions({
                     <Button
                         className={css.button}
                         rightIcon={<ButtonIconSvg className={css.icon} />}
-                        {...defineButtonProps(button)}
+                        {...buttonProps}
                     >
                         {button.title ?? 'Оставить заявку'}
                     </Button>

@@ -12,6 +12,7 @@ export type AppointmentSchedulingProps = {
     SectionHeaderProps;
 
 export type AppointmentFormProps = {
+    title?: string;
     toggleSucces: () => void;
 };
 

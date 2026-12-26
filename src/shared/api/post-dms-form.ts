@@ -8,12 +8,11 @@ import { API_URLS } from './api-urls';
 
 export const postDMSForm = async (
     data: PostRequestType
-): Promise<PostRequestResponseType | unknown> => {
-    try {
-        const response = await apiInstance.post(API_URLS.postDMS, data);
+): Promise<PostRequestResponseType> => {
+    const response = await apiInstance.post<PostRequestResponseType>(
+        API_URLS.postDMS,
+        data
+    );
 
-        return response.data;
-    } catch (error) {
-        return error;
-    }
+    return response.data;
 };

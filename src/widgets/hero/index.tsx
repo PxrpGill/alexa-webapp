@@ -3,7 +3,7 @@
 "use client";
 
 import ButtonIconSVG from "@/public/icons/button-teeth.svg";
-import { defineButtonProps } from "@/shared/helpers/define-site-button-props";
+import { useSiteButtonProps } from "@/shared/helpers/define-site-button-props";
 import { AnimationWrapper } from "@/shared/ui/animation-wrapper";
 import Button from "@/shared/ui/button";
 import Picture from "@/shared/ui/picture";
@@ -21,6 +21,8 @@ export default function Hero({
 	alternativePicture,
 	posterWrapperClassname,
 }: HeroProps) {
+	const buttonProps = useSiteButtonProps(button, { title, source: "hero" });
+
 	return (
 		<AnimationWrapper
 			as="section"
@@ -48,7 +50,7 @@ export default function Hero({
 						<Button
 							className={css.button}
 							rightIcon={<ButtonIconSVG className={css.icon} />}
-							{...defineButtonProps(button)}
+							{...buttonProps}
 						>
 							{button.title}
 						</Button>

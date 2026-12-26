@@ -3,7 +3,7 @@
 'use client';
 
 import ButtonIconSVG from '@/public/icons/button-teeth.svg';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
+import { useSiteButtonProps } from '@/shared/helpers/define-site-button-props';
 import Button from '@/shared/ui/button';
 import type { SlideCardProps } from '@/widgets/hero-slider-section/types/hero-slider-section.types';
 
@@ -15,6 +15,8 @@ export default function SlideCard({
     button,
     className,
 }: SlideCardProps) {
+    const buttonProps = useSiteButtonProps(button, { title, source: 'hero' });
+
     return (
         <article className={`${css.root} ${className}`}>
             {title && (
@@ -33,7 +35,7 @@ export default function SlideCard({
                 <Button
                     className={css.button}
                     rightIcon={<ButtonIconSVG className={css.icon} />}
-                    {...defineButtonProps(button)}
+                    {...buttonProps}
                 >
                     {button.title ?? 'Записаться на прием'}
                 </Button>

@@ -1,3 +1,5 @@
+import type { LeadContext } from './lead-context.types';
+
 export type PostRequestType = {
     patient_name: string;
     patient_phone: string;
@@ -5,6 +7,7 @@ export type PostRequestType = {
     page_url: string;
     is_ad_agreement: boolean;
     is_privacy_agreement: boolean;
+    context?: LeadContext;
 };
 
 export type PostRequestResponseType = {

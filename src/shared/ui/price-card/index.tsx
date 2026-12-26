@@ -3,7 +3,7 @@
 'use client';
 
 import ButtonIconSvg from '@/public/icons/button-teeth.svg';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
+import { useSiteButtonProps } from '@/shared/helpers/define-site-button-props';
 import type { PriceCardProps } from '@/shared/types/price-card.types';
 
 import Button from '../button';
@@ -16,6 +16,11 @@ export default function PriceCard({
     button,
     className,
 }: PriceCardProps) {
+    const buttonProps = useSiteButtonProps(button, {
+        title,
+        source: 'price_card',
+    });
+
     return (
         <article className={`${css.root} ${className}`}>
             {title && (
@@ -35,7 +40,7 @@ export default function PriceCard({
                     theme="transparent"
                     className={css.button}
                     rightIcon={<ButtonIconSvg className={css.icon} />}
-                    {...defineButtonProps(button)}
+                    {...buttonProps}
                 >
                     {button.title ?? 'Консультация'}
                 </Button>

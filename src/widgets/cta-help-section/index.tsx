@@ -3,7 +3,7 @@
 'use client';
 
 import ButtonIconSVG from '@/public/icons/button-teeth.svg';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
+import { useSiteButtonProps } from '@/shared/helpers/define-site-button-props';
 import { AnimationWrapper } from '@/shared/ui/animation-wrapper';
 import Button from '@/shared/ui/button';
 
@@ -16,6 +16,8 @@ export default function CtaHelpSection({
     button,
     className,
 }: CtaHelpSectionProps) {
+    const buttonProps = useSiteButtonProps(button, { title, source: 'cta' });
+
     if (!(title || description)) return null;
 
     return (
@@ -44,7 +46,7 @@ export default function CtaHelpSection({
                             theme="white"
                             className={css.button}
                             rightIcon={<ButtonIconSVG className={css.icon} />}
-                            {...defineButtonProps(button)}
+                            {...buttonProps}
                         >
                             {button?.title}
                         </Button>

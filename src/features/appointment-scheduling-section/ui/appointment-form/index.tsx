@@ -11,21 +11,30 @@ import {
     FULL_NAME_VALIDATION,
     PHONE_VALIDATION,
 } from '@/shared/config/validation-rules';
+import { normalizeLeadTitle } from '@/shared/helpers/normalize-lead-title';
+import { BRANCH_COOKIES_VALUES } from '@/shared/hooks/set-branch-in-cookies';
 import type { PostRequestType } from '@/shared/types/post-requests.types';
 import Button from '@/shared/ui/button';
 import Checkbox from '@/shared/ui/checkbox';
 import Input from '@/shared/ui/input';
+import LeadSubmitError from '@/shared/ui/lead-submit-error';
 
+import { useAppointmentLinkContext } from '../../hooks/use-appointment-link-context';
 import { usePostAppointmentScheduling } from '../../hooks/use-post-appointment-scheduling';
 import type { AppointmentFormProps } from '../../types/appointment-scheduling.types';
 
 import css from './index.module.css';
 
 export default function AppointmentForm({
+    title,
     toggleSucces,
 }: AppointmentFormProps) {
     const pathname = usePathname();
     const { currentBranch } = useLayoutContext();
+    const { formRef, context, clearContext } =
+        useAppointmentLinkContext(pathname);
+    const selectedService = context?.title;
+    const { submit, isPending, isError } = usePostAppointmentScheduling();
 
     const {
         register,
@@ -33,17 +42,36 @@ export default function AppointmentForm({
         handleSubmit,
     } = useForm<PostRequestType>({
         mode: 'onChange',
-        defaultValues: { page_url: pathname, branch_slug: currentBranch },
     });
-    const { mutate, isPending } = usePostAppointmentScheduling({
-        toggleSucces,
-    });
-
     return (
         <form
             className={`${css.root}`}
-            onSubmit={handleSubmit((data) => mutate(data))}
+            ref={formRef}
+            onSubmit={handleSubmit((data) => {
+                submit(
+                    {
+                        ...data,
+                        page_url: pathname,
+                        branch_slug:
+                            currentBranch ?? BRANCH_COOKIES_VALUES.landyshevaya,
+                        context: {
+                            source: 'inline_form',
+                            ...context,
+                            title: selectedService ?? normalizeLeadTitle(title),
+                        },
+                    },
+                    () => {
+                        clearContext();
+                        toggleSucces();
+                    }
+                );
+            })}
         >
+            {selectedService && (
+                <p className={css.selectedService}>
+                    Выбранная услуга: {selectedService}
+                </p>
+            )}
             <div className={css.inputGroup}>
                 <Input
                     label="Имя"
@@ -94,10 +122,11 @@ export default function AppointmentForm({
                     {...register('is_privacy_agreement', { required: true })}
                 />
             </div>
+            {isError && <LeadSubmitError />}
             <Button
                 className={css.button}
                 type="submit"
-                disabled={!isValid}
+                disabled={!isValid || isPending}
                 isLoading={isPending}
                 rightIcon={<ButtonIconSVG className={css.icon} />}
             >

@@ -1,7 +1,9 @@
 /** biome-ignore-all lint/security/noDangerouslySetInnerHtml: intentional suppression */
 
+'use client';
+
 import ButtonIconSVG from '@/public/icons/button-teeth.svg';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
+import { useSiteButtonProps } from '@/shared/helpers/define-site-button-props';
 import { formatPrice } from '@/shared/helpers/format-price';
 import Button from '@/shared/ui/button';
 
@@ -17,6 +19,11 @@ export default function CostOfServicesCard({
     className,
     priceType,
 }: CostOfServicesCardProps) {
+    const buttonProps = useSiteButtonProps(button, {
+        title,
+        source: 'price_card',
+    });
+
     return (
         <article className={`${css.root} ${className}`}>
             <div className={css.contentPart}>
@@ -51,7 +58,7 @@ export default function CostOfServicesCard({
                 <Button
                     className={css.button}
                     rightIcon={<ButtonIconSVG className={css.icon} />}
-                    {...defineButtonProps(button)}
+                    {...buttonProps}
                 >
                     {button.title}
                 </Button>

@@ -1,7 +1,9 @@
 /** biome-ignore-all lint/security/noDangerouslySetInnerHtml: intentional suppression */
 
+'use client';
+
 import ButtonIconSVG from '@/public/icons/button-teeth.svg';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
+import { useSiteButtonProps } from '@/shared/helpers/define-site-button-props';
 import Button from '@/shared/ui/button';
 import type { SectionHeaderCardProps } from '@/widgets/quadro-section/types/quadro-section.types';
 
@@ -13,6 +15,8 @@ export default function Card({
     description,
     className,
 }: SectionHeaderCardProps) {
+    const buttonProps = useSiteButtonProps(button, { title, source: 'cta' });
+
     return (
         <article className={`${css.root} ${className}`}>
             <div className={css.textContent}>
@@ -33,7 +37,7 @@ export default function Card({
                 <Button
                     rightIcon={<ButtonIconSVG className={css.icon} />}
                     className={css.button}
-                    {...defineButtonProps(button)}
+                    {...buttonProps}
                 >
                     {button.title ?? 'Записаться  на прием'}
                 </Button>

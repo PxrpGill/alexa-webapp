@@ -39,7 +39,9 @@ export default function SolutionCard({
 				<Link
 					href={href}
 					className={css.link}
-					onClick={handleSectionScroll}
+					onClick={(event) =>
+						handleSectionScroll(event, { title, source: "cta" })
+					}
 					aria-label="Оставить заявку"
 				/>
 			)}

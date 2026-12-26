@@ -1,0 +1,5 @@
+.root {
+    @mixin b2;
+
+    color: var(--color-error);
+}

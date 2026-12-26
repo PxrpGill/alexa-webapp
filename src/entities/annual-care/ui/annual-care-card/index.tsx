@@ -5,7 +5,7 @@
 
 import ButtonLogoSVG from '@/public/icons/button-teeth.svg';
 import CheckSVG from '@/public/icons/check.svg';
-import { defineButtonProps } from '@/shared/helpers/define-site-button-props';
+import { useSiteButtonProps } from '@/shared/helpers/define-site-button-props';
 import { formatPrice } from '@/shared/helpers/format-price';
 import { useIntersectionObserver } from '@/shared/hooks/use-intersection-observer';
 import Button from '@/shared/ui/button';
@@ -29,6 +29,11 @@ export default function AnnualCareCard({
     const { ref, isIntersecting } = useIntersectionObserver({
         freezeOnceVisible: true,
         threshold: 0.3,
+    });
+
+    const buttonProps = useSiteButtonProps(button, {
+        title,
+        source: 'price_card',
     });
 
     return (
@@ -95,7 +100,7 @@ export default function AnnualCareCard({
                     <Button
                         rightIcon={<ButtonLogoSVG className={css.icon} />}
                         className={css.button}
-                        {...defineButtonProps(button)}
+                        {...buttonProps}
                     >
                         {button.title}
                     </Button>
