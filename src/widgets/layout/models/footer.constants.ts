@@ -36,7 +36,7 @@ export const CHILD_STOM_NAV: FooterNavListProps = {
             ],
         },
         {
-            title: 'Гигиена и&nbsp;Профилактика',
+            title: 'Гигиена и&nbsp;профилактика',
             href: SITE_NAVIGATION.landyshevayaServices[
                 'gigiena-i-profilaktika'
             ],

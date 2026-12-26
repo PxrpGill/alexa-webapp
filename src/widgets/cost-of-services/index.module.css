@@ -11,6 +11,8 @@
 }
 
 .sectionHeader {
+    display: flex;
+    justify-content: space-between;
     width: 100%;
 }
 
@@ -43,4 +45,18 @@
     @media (max-width: $mobile) {
         justify-content: space-between;
     }
+}
+
+.headerButton.headerButton[class] {
+    width: max-content;
+    flex-shrink: 0;
+
+    @media (max-width: $mobile) {
+        display: none;
+    }
+}
+
+.icon {
+    @mixin responsive width, 20, 25;
+    @mixin responsive height, 20, 25;
 }

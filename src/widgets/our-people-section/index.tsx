@@ -54,6 +54,7 @@ export default function OurPeopleSection({
 					modules={[Navigation]}
 					setWrapperSize
 					navigation
+					grabCursor
 					className={`${css.slider} container`}
 				>
 					{employees.map((employee, employeeIndex) => (
