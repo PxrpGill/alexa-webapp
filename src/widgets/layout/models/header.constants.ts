@@ -94,7 +94,7 @@ export const HEADER_NAVIGATION_PEDIATRIC_DENTISTRY: HeaderMenuLinksType = [
 		IconSvg: DoctorSVG,
 	},
 	{
-		title: "Гигиена и&nbsp;Профилактика",
+		title: "Гигиена и&nbsp;профилактика",
 		description: "Бережный уход за&nbsp;молочными и&nbsp;постоянными зубами",
 		href: SITE_NAVIGATION.landyshevayaServices["gigiena-i-profilaktika"],
 		IconSvg: BubblesSVG,
