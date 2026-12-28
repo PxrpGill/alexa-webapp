@@ -50,11 +50,6 @@ export const TITLE_STICKY_SECTION: TitleStickySectionProps = {
 		{
 			title: "Ощущение, что зубы стали &laquo;длиннее&raquo;",
 		},
-		{
-			title:
-				"Даже лёгкая кровоточивость&nbsp;&mdash; это уже признак воспаления",
-			theme: "green",
-		},
 	],
 	lastCard: {
 		poster: {
@@ -205,7 +200,7 @@ export const DIAGNOSTICS_SECTION_MOCK: DiagnosticProcessSectionProps = {
 			},
 		},
 		{
-			title: "2. Глубокая очистка верхней челюсти",
+			title: "2. Глубокая профчистка верхней челюсти",
 			description:
 				"Удаление поддесневых зубных отложений в&nbsp;области верхней челюсти с&nbsp;использованием стоматологического микроскопа.",
 			poster: {
@@ -215,7 +210,7 @@ export const DIAGNOSTICS_SECTION_MOCK: DiagnosticProcessSectionProps = {
 			},
 		},
 		{
-			title: "3. Глубокая очистка нижней челюсти",
+			title: "3. Глубокая профчистка нижней челюсти",
 			description:
 				"Аналогичная процедура для нижней челюсти, позволяющая тщательно очистить пародонтальные карманы.",
 			poster: {
@@ -425,7 +420,7 @@ export const THIRD_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
 	textBlock: {
 		title: "Сохранение зубов",
 		description:
-			"Останавливаем воспаление и&nbsp;подвижность&nbsp;&mdash; сохраняем зубы на&nbsp;долгие годы без удаления.",
+			"Предотвращаем воспаление десен и&nbsp;подвижность зубов, сохраняем здоровую улыбку на&nbsp;долгие годы.",
 	},
 	posters: [
 		{

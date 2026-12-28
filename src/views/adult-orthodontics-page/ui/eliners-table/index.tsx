@@ -18,11 +18,11 @@ type FieldDef = {
 };
 
 const FIELDS: Array<FieldDef> = [
-    { key: 'country', label: 'Производитель' },
-    { key: 'deliveryTime', label: 'Гарантия' },
-    { key: 'stepsTime', label: 'Скорость приживаемости' },
-    { key: 'wearingComfort', label: 'Немедленная имплантация' },
-    { key: 'specialCases', label: 'Костная пластика' },
+    { key: 'country', label: 'Страна' },
+    { key: 'deliveryTime', label: 'Срок ожидания доставки' },
+    { key: 'stepsTime', label: 'Сроки этапов' },
+    { key: 'wearingComfort', label: 'Комфорт ношения' },
+    { key: 'specialCases', label: 'Особые случаи' },
 ];
 
 export default function ElinersTable({

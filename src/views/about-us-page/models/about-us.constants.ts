@@ -4,9 +4,8 @@ import type { StillQuestionProps } from '@/widgets/still-questions/types/still-q
 import type { TitleDescriptionSliderProps } from '@/widgets/title-description-slider/types/title-description-slider.types';
 
 export const MOCK_DESCRIPTION_SECTION: DescriptionSectionProps = {
-    title: 'Высочайшее качество лечения&nbsp;&mdash; наш приоритет!',
-    description:
-        'Более 10&nbsp;000 пациентов стали нашими постоянными клиентами',
+	title: "Высочайшее качество лечения&nbsp;&mdash; наш приоритет!",
+	description: "Более 10&nbsp;000 человек стали нашими постоянными пациентами",
 };
 
 export const FIRST_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
@@ -111,7 +110,7 @@ export const THIRD_TITLE_DESCRIPTION_SLIDER: TitleDescriptionSliderProps = {
 
 export const COMPANY_STATS_MOCK: CompanyStatsSectionProps = {
     sectionHeader: {
-        title: 'Более 10&nbsp;000 пациентов стали нашими постоянными клиентами',
+        title: 'Более 10&nbsp;000 человек стали нашими постоянными пациентами',
     },
     cards: [
         {
