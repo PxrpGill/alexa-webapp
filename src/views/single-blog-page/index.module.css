@@ -41,6 +41,21 @@
         list-style: disc;
     }
 
+    a {
+        @mixin transitionOptions;
+
+        transition-property: color, opacity;
+        color: var(--color-green-1);
+        text-decoration: underline;
+
+        @media (hover:hover) {
+            &:hover {
+                color: var(--color-black-1);
+                opacity: 0.6;
+            }
+        }
+    }
+
     p:has(+ h2) {
         @mixin responsive padding-block-end, 60, 60;
     }
