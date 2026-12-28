@@ -8,6 +8,7 @@
 
 .content {
     @mixin responsive padding-inline, 0, 120;
+    @mixin responsive padding-block-end, 20, 30;
 
     h2 {
         @mixin h3;
@@ -66,6 +67,27 @@
         &::-webkit-scrollbar {
             display: none;
         }
+    }
+
+    figure:has(> img),
+    figure:has(> picture) {
+        width: 100%;
+        display: flex;
+
+        picture,
+        picture > img {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    :global(.cta) {
+        @mixin responsive padding-inline, 20, 30;
+        @mixin responsive padding-block, 40, 50;
+        @mixin responsive border-radius, 30, 30;
+        @mixin responsive margin-block-end, 30, 40;
+
+        background-color: var(--color-white-0);
     }
 
     table {
