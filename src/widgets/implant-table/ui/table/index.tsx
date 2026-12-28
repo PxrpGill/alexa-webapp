@@ -16,17 +16,16 @@ type FieldDef = {
 };
 
 const FIELDS: Array<FieldDef> = [
-    { key: 'manufacturer', label: 'Производитель' },
-    { key: 'guarantee', label: 'Гарантия' },
-    { key: 'rateOfEngraftment', label: 'Скорость приживаемости' },
-    { key: 'immediateImplantation', label: 'Немедленная имплантация' },
-    { key: 'boneGrafting', label: 'Костная пластика' },
-    { key: 'aesthetics', label: 'Эстетика' },
-    {
-        key: 'optionFullProstheticRestoration',
-        label: 'Возможность полного протезирования',
-    },
-    { key: 'uniqueFeatures', label: 'Уникальные особенности' },
+	{ key: "manufacturer", label: "Производитель" },
+	{ key: "guarantee", label: "Гарантия" },
+	{ key: "rateOfEngraftment", label: "Скорость приживаемости" },
+	{ key: "immediateImplantation", label: "Одномоментная имплантация" },
+	{ key: "boneGrafting", label: "Костная пластика" },
+	{
+		key: "optionFullProstheticRestoration",
+		label: "Полная реабилитация",
+	},
+	{ key: "uniqueFeatures", label: "Показания" },
 ];
 
 export default function Table({ implants, className }: TableProps) {

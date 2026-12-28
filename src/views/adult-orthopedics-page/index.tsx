@@ -48,22 +48,18 @@ export default function AdultOrthopedicsPage({
 				className="section-sm"
 			/>
 			<TitleDescriptionSlider
-				{...SECOND_TITLE_DESCRIPTION_SLIDER}
-				className="section-sm"
-				textBlockPosition="right"
-			/>
-			<TitleDescriptionSlider
 				{...THIRD_TITLE_DESCRIPTION_SLIDER}
 				className="section-sm"
+				textBlockPosition="right"
 			/>
 			<TitleDescriptionSlider
 				{...FOURTH_TITLE_DESCRIPTION_SLIDER}
 				className="section-sm"
-				textBlockPosition="right"
 			/>
 			<TitleDescriptionSlider
 				{...FIFTH_TITLE_DESCRIPTION_SLIDER}
 				className="section"
+				textBlockPosition="right"
 			/>
 			<OurPeopleSection
 				className="section"
