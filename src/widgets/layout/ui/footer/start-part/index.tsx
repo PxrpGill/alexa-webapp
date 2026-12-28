@@ -17,13 +17,12 @@ import {
 import { useLayoutContext } from "@/shared/config/layout-context";
 import { SITE_NAVIGATION } from "@/shared/config/site-navigation";
 import { BRANCH_COOKIES_VALUES } from "@/shared/hooks/set-branch-in-cookies";
-import Button from "@/shared/ui/button";
 import { FOOTER_DOCUMENTS_NAVIGATION } from "@/widgets/layout/models/footer.constants";
 
 import css from "./index.module.css";
 
 export default function StartPart() {
-	const { currentBranch, openConsultationModal } = useLayoutContext();
+	const { currentBranch } = useLayoutContext();
 
 	return (
 		<div className={css.root}>
